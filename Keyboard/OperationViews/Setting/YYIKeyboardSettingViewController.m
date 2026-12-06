@@ -1,0 +1,102 @@
+//
+//  YYIKeyboardSettingView.m
+//  Keyboard
+//
+//
+
+#import "YYIKeyboardSettingViewController.h"
+#import "YYIKeyboardSettingCell.h"
+#import "YYIKeyboardSettingModel.h"
+#import "UIColor+YYIColorStandard.h"
+@interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
+    NSArray <YYIKeyboardSettingModel *> *_dataArray;
+    NSInteger _pageCount;
+}
+
+@property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
+@property (weak, nonatomic) IBOutlet UICollectionView *collectionView;
+@end
+
+
+static NSInteger kNumberForPage = 8;
+@implementation YYIKeyboardSettingViewController
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    _dataArray = @[
+        [YYIKeyboardSettingModel modelWithImageName:@"yyi_emoji" title:@"表情" operation:YYIKeyboardOperationEmoji],
+        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_keyboard" title:@"键盘选择" operation:YYIKeyboardOperationSelectKeyboardLayout],
+        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
+        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_short" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
+        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_more" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
+    ];
+    [self configCollectionView];
+
+    _pageCount = _dataArray.count / kNumberForPage + (_dataArray.count % kNumberForPage == 0 ? 0 : 1);
+    _pageControl.numberOfPages = 1;
+    _pageControl.currentPageIndicatorTintColor = [UIColor gray_2];
+}
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    
+}
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    [self.collectionView.collectionViewLayout invalidateLayout];
+}
+
+#pragma mark - UIs
+- (void)configCollectionView {
+    [_collectionView registerNib:[UINib nibWithNibName:@"YYIKeyboardSettingCell" bundle:[NSBundle mainBundle]] forCellWithReuseIdentifier:@"cell"];
+
+    UICollectionViewFlowLayout *layout = (UICollectionViewFlowLayout *)_collectionView.collectionViewLayout;
+    layout.minimumLineSpacing = 0;
+    layout.minimumInteritemSpacing = 0;
+}
+
+#pragma mark - Actions
+
+- (IBAction)pageControlValueChanged:(UIPageControl *)sender {
+    [_collectionView setContentOffset:CGPointMake(sender.currentPage * CGRectGetWidth(_collectionView.bounds), 0) animated:YES];
+}
+#pragma mark - delegate
+#pragma mark ---UICollectionView
+- (__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
+    YYIKeyboardSettingCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"cell" forIndexPath:indexPath];
+    if (indexPath.row >= _dataArray.count) {
+        cell.titleLabel.text = nil;
+        cell.imageView.image = nil;
+        return cell;
+    }
+    YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
+    cell.titleLabel.text = model.title;
+    cell.imageView.image = [UIImage imageNamed:model.imageName];
+
+    return cell;
+}
+
+- (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
+    return _pageCount * kNumberForPage;
+}
+
+- (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
+    return CGSizeMake(CGRectGetWidth(collectionView.frame)/4, CGRectGetHeight(collectionView.frame)/2);
+}
+
+- (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.row >= _dataArray.count) {
+        return;
+    }
+    YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
+    [self.delegate operationView:self shouldDoAction:model.operation];
+}
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
+    NSInteger index = (NSInteger) scrollView.contentOffset.x / CGRectGetWidth(scrollView.bounds);
+    _pageControl.currentPage = index;
+}
+
+@end
+
+
+
+

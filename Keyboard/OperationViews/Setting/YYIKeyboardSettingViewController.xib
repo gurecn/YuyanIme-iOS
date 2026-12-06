@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIKeyboardSettingViewController">
+            <connections>
+                <outlet property="collectionView" destination="xWr-3S-2tK" id="dYj-CY-eC5"/>
+                <outlet property="pageControl" destination="EJq-ZC-Gr7" id="Hph-ti-QgF"/>
+                <outlet property="view" destination="iN0-l3-epB" id="Of4-V5-NxB"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="896" height="666"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="xWr-3S-2tK">
+                    <rect key="frame" x="0.0" y="0.0" width="896" height="610"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="llD-EP-CLe">
+                        <size key="itemSize" width="128" height="128"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="S1D-0P-2nx"/>
+                        <outlet property="delegate" destination="-1" id="Uf6-PH-7iA"/>
+                    </connections>
+                </collectionView>
+                <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="1" translatesAutoresizingMaskIntoConstraints="NO" id="EJq-ZC-Gr7">
+                    <rect key="frame" x="0.0" y="625" width="896" height="26"/>
+                    <color key="pageIndicatorTintColor" red="0.84705882352941175" green="0.84705882352941175" blue="0.84705882352941175" alpha="1" colorSpace="calibratedRGB"/>
+                    <color key="currentPageIndicatorTintColor" name="gray_2"/>
+                    <connections>
+                        <action selector="pageControlValueChanged:" destination="-1" eventType="valueChanged" id="nCG-lR-4ao"/>
+                    </connections>
+                </pageControl>
+            </subviews>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="EJq-ZC-Gr7" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="G4G-Ot-Pd6"/>
+                <constraint firstItem="EJq-ZC-Gr7" firstAttribute="top" secondItem="xWr-3S-2tK" secondAttribute="bottom" constant="15" id="MLD-C3-Lgv"/>
+                <constraint firstAttribute="bottom" secondItem="EJq-ZC-Gr7" secondAttribute="bottom" constant="15" id="bYY-H2-w6X"/>
+                <constraint firstItem="xWr-3S-2tK" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="g5S-p0-TRU"/>
+                <constraint firstAttribute="trailing" secondItem="xWr-3S-2tK" secondAttribute="trailing" id="lFF-Ml-rEB"/>
+                <constraint firstAttribute="trailing" secondItem="EJq-ZC-Gr7" secondAttribute="trailing" id="lUI-Nn-HMM"/>
+                <constraint firstItem="xWr-3S-2tK" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="o7I-bs-FpQ"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="486.95652173913049" y="199.55357142857142"/>
+        </view>
+    </objects>
+    <resources>
+        <namedColor name="gray_2">
+            <color red="0.36470588235294116" green="0.36470588235294116" blue="0.36470588235294116" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>data</key>
+	<array>
+		<dict>
+			<key>type</key>
+			<string>常用</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>. 。 ？ @ - + &amp; ， ！ ～ # , 、 com : www / _ 「 」</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>中文</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>， 。 ？ ！ ～ 、 ： ＃ ； ％ ＊ — — …… ＆ · ￥ （ ） ‘ ’ “ ” [ ] 『 』 〔 〕 ｛ ｝ 【 】 ‖ 〖 〗 《 》 「 」 ｜ 〈 〉 « » ‹ ›</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>英文</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>, . ? ! : ; ~ - * _ # @ / = + &amp; ^ % … ( ) \ .. &lt; &gt; | ` · ¥ [ ] &quot; &quot; { } – &apos; ＂ ＂ ＇ £ ¢ $ €</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>数学</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>= + - · / × ÷ ^ ＞ ＜ ≥ ≤ ≮ ≯ ≡ ≠ ≈ ≒ ± √ ³√ π % ‰ ％ ℅ ½ ⅓ ⅔ ¼ ¾ ∶ ∵ ∴ ∷ ㏒ ㏑ ∫ ∬ ∭ ∮ ∯ ∰ ∂ ∑ ∏ ∈ ∉∅ ⊂ ⊃ ⊆ ⊇ ⊄ ⊅ ⊊ ⊈ ⫋ ⫌ ∀ ∃ ∩ ∪ ∧ ∨ ⊙ ⊕ ∥ ⊥ ⌒ ∟ ∠ △ ⊿ ∝ ∽ ∞ ≌° ℃ ℉ ㎎ ㎏ μm ㎜ ㎝ ㎞ ㎡ m³ ㏄ ml mol ㏕ sin cos tan cot lim</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>部首</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>一 丨 丿 丶 冫 氵 亻 屮 卩 阝 糸 彐 艹 廾 幺 囗 灬 厶 乚 巳 凵 匚 冂 勹 乛 亠 冖 宀 彳 刂 辶 廴 讠 饣 扌 忄 钅 纟 彡 巛 礻 衤 丷 爫 攴 夂 攵 殳 彑 孑 尢 爿 牜 犭 豸 疋 罒 癶 疒 肀 氺 耒 虍 隹</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>网络</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>. / @ - .com .cn .net .edu www. http:// https:// ftp:// news. @sohu.com @qq.com @sina.com @sina.cn @gmail.com @163.com @126.com @aliyun.com @yeah.net @aliyun.com @outlook.com @hotmail.com @live.cn @foxmail.com</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>序号</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩ ❶ ❷ ❸ ❹ ❺ ❻ ❼ ❽ ❾ ❿ ⒈ ⒉ ⒊ ⒋ ⒌ ⒍ ⒎ ⒏ ⒐ ⒑ ⑴ ⑵ ⑶ ⑷ ⑸ ⑹ ⑺ ⑻ ⑼ ⑽ ㈠ ㈡ ㈢ ㈣ ㈤ ㈥ ㈦ ㈧ ㈨ ㈩ 壹 贰 叁 肆 伍 陆 柒 捌 玖 拾 佰 仟 萬 億 ⅰ ⅱ ⅲ ⅳ ⅴ ⅵ ⅶ ⅷ ⅸ ⅹ Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ Ⅸ Ⅹ Ⅺ Ⅻ</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>音标</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>ɑː ɔ: ɜː i: u: ʌ ɒ ə ɪ ʊ e æ eɪ aɪ ɔɪ ɪə eə ʊə əʊ aʊ p t k f θ s b d g v ð z ʃ h ts tʃ j tr ʒ r dz dʒ dr w m n ŋ l</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>拼音</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>ā á ǎ à ō ó ǒ ò ē é ě è ī í ǐ ì ū ú ǔ ù ǖ ǘ ǚ ǜ ü</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>日文</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>あ い う え お ぁ ぃ ぅ ぇ ぉ か き く け こ が ぎ ぐ げ ご さ し す せ そ ざ じ ず ぜ ぞ た ち つ て と だ ぢ づ で ど っ な に ぬ ね の は ひ ふ へ ほ ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ ま み む め も や ゆ よ ゃ ゅ ょ ら り る れ ろ わ を ん ゎ ア イ ウ エ オ ァ ィ ゥ ェ ォ カ キ ク ケ コ ガ ギ グ ゲ ゴ サ シ ス セ ソ ザ ジ ズ ゼ ゾ タ チ ツ テ ト ダ ヂ ヅ デ ド ッ ナ ニ ヌ ネ ノ ハ ヒ フ ヘ ホ バ ビ ブ ベ ボ パ ピ プ ペ ポ マ ミ ム メ モ ヤ ユ ヨ ャ ュ ョ ラ リ ル レ ロ ワ ヲ ン ヮ</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>希腊</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ Ψ Ω α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω</string>
+		</dict>
+		<dict>
+			<key>type</key>
+			<string>其他</string>
+			<key>kbType</key>
+			<string>4</string>
+			<key>symbols</key>
+			<string>○ ◇ □ ♢ ● ◆ ■ ♡ ♤ ♧ ☆ 囍 ★ △ ▽ ▲ ▼ ◢ ◣ ◤ ◥ ♟ ♚ ♛ ♞ ♝ ✘ ✔ ↣ ↑ ← ↓ → ↔ ⇔ ↹ ↕ ♀ ♂ ☜ ☞ ¿ ♪ ♫ ♬</string>
+		</dict>
+	</array>
+</dict>
+</plist>

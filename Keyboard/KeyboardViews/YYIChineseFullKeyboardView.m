@@ -1,0 +1,317 @@
+//
+//  YYIFullKeyboardView.m
+//  Keyboard
+//
+//
+
+#import "YYIChineseFullKeyboardView.h"
+#import "YYISymbolManager.h"
+#import "YYIKeyButton.h"
+#import "UIColor+YYIColor.h"
+#import "YYIFullKeyboardView.h"
+#import "NSString+YYIHepler.h"
+#import "YYIBubbleView.h"
+#import "YYIRimeContext.h"
+#import <YYIRime.h>
+
+@interface YYIChineseFullKeyboardView ()<YYIFullKeyboardViewDelegate, YYIRimeDelegate> {
+    NSString *_previewText;
+    NSString *_recommendWords;
+    BOOL _needsInputModeSwitchKey; /// 全面屏的键盘，自带输入法切换按钮
+    YYIKeyButton *_sendButton;
+    NSArray <NSArray *> *_dataArray;
+
+    YYIRime *_engine;
+}
+@property (nonatomic, strong) YYIFullKeyboardView *keyboardView;
+@end
+
+
+
+@implementation YYIChineseFullKeyboardView
+#pragma mark - overwrite
+- (instancetype)init {
+    return [self init:NO];
+}
+
+- (instancetype)init:(BOOL)needsInputModeSwitchKey {
+    self = [super init];
+    if (self) {
+        _needsInputModeSwitchKey = needsInputModeSwitchKey;
+        [self initData];
+    }
+    return self;
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    [self updateFrame];
+}
+
+- (void)selectCandidateAt:(NSInteger)index {
+
+    [_engine selectCandidateAtIndex:index];
+
+}
+
+- (BOOL)isUserDictCandidateAtIndex:(NSInteger)index {
+    return [_engine isUserDictCandidateAtIndex:index];
+}
+
+- (BOOL)deleteUserDictCandidateAtIndex:(NSInteger)index {
+    return [_engine deleteUserDictCandidateAtIndex:index];
+}
+
+- (void)reset {
+    [_engine reset];
+}
+
+- (void)backDelete {
+    [_engine backspace];
+}
+
+- (void)setNeedsInputModeSwitchKey:(BOOL)needsInputModeSwitchKey {
+    if (_needsInputModeSwitchKey == needsInputModeSwitchKey) {
+        return;
+    }
+    _needsInputModeSwitchKey = needsInputModeSwitchKey;
+    _dataArray = [NSMutableArray arrayWithArray:[YYISymbolManager allChineseKeyboardSymbol:_needsInputModeSwitchKey]];
+    [self.keyboardView reloadData];
+}
+
+- (NSArray *)loadMoreCandidateWordsFromIndex:(NSInteger)index {
+    return [_engine candidateListFromIndex:index];
+}
+
+- (void)inputTextDidChange:(NSString *)keyword {
+    if (!self.showAssociateWords || _previewText.length > 0) {
+        return;
+    }
+    NSArray *associateList = [_engine associateListForWord:keyword fromIndex:0];
+    _recommendWords = associateList.firstObject;
+    [self.delegate keyboardView:self candidateWords:associateList pinyin:nil confirmingPinyin:nil underLineRange:NSMakeRange(0, 0)];
+}
+
+#pragma mark - Data
+- (void)initData {
+
+    _engine = [[YYIRime alloc] initWithSchema:YYIRimeSchemaFullPinyin];
+    _engine.delegate = self;
+    
+    _dataArray = [NSMutableArray arrayWithArray:[YYISymbolManager allChineseKeyboardSymbol:_needsInputModeSwitchKey]];
+    [self setupUI];
+
+}
+
+#pragma mark - UIs
+- (void)setupUI {
+    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#D5D8DC"];
+    [self.keyboardView registerButton:[YYIKeyButton class]];
+    [self addSubview:self.keyboardView];
+
+}
+
+- (void)updateFrame {
+    self.keyboardView.frame = self.bounds;
+}
+
+- (void)setReturnKeyType:(UIReturnKeyType)returnKeyType {
+    [super setReturnKeyType:returnKeyType];
+
+    switch (self.returnKeyType) {
+        case UIReturnKeySend:
+        case UIReturnKeySearch:
+        case UIReturnKeyGo:
+            _sendButton.model.highlightedImageName = nil;
+            _sendButton.model.imageName = nil;
+            [_sendButton setImage:nil forState:UIControlStateNormal];
+            _sendButton.displayType = YYIKeyButtonTypeSend;
+            [self changeButtonText];
+            break;
+        default:
+            _sendButton.displayType = YYIKeyButtonTypeSend;
+            break;
+    }
+
+}
+#pragma mark - Actions
+
+- (void)handleKeyButtonClick:(YYIKeyButton *)button {
+    [self handleKeyboardModel:button.model];
+}
+
+- (void)handleKeyboardModel:(YYISymbolsModel *)model {
+
+    switch (model.keyAction) {
+        case YYIKeyActionParticiple: // 分词
+            [_engine separateWord];
+
+            break;
+        case YYIKeyActionCharacter:
+            if (model.code) { //
+                [_engine inputKeyWithKeyCode:[model.code intValue]];
+            } else {
+                NSString *text = model.symbol;
+                // 如果预览区无内容 说明_recommendWords 是引擎【联想】的词， 则无需拼接，直接上屏符号
+                if (_previewText.length > 0 && _recommendWords.length > 0) {
+                    text = [NSString stringWithFormat:@"%@%@", _recommendWords ? : @"", text];
+                }
+
+                [self.delegate keyboardView:self confirmText:text];
+                [_engine reset];
+            }
+            break;
+        case YYIKeyActionSpace: {
+            if (_previewText.length > 0 && _recommendWords.length > 0) {
+                [_engine selectCandidateAtIndex:0];
+            } else if (self.spaceSelectedCandidateWords && _recommendWords.length > 0) {
+                [_engine selectCandidateAtIndex:0];
+            } else {
+                [self.delegate keyboardView:self confirmText:@" "];
+                [_engine reset];
+            }
+            break;
+        }
+        case YYIKeyActionDelete: {
+            if (![_engine backspace]) {
+                [self.delegate keyboardView:self shouldDoAction:YYIKeyActionDelete];
+            }
+            break;
+        }
+        case YYIKeyActionClear:
+            if (self.returnKeyType == UIReturnKeySend && [NSString isEmpty:_previewText]) {
+                [self.delegate keyboardView:self confirmText:@"\r"];
+            } else {
+                [_engine reset];
+            }
+            break;
+        case YYIKeyActionSend:
+            if (_previewText.length > 0) {
+                // 如果预览区有内容，直接上屏输入内容
+                [self.delegate keyboardView:self confirmText:[_previewText stringByReplacingOccurrencesOfString:@"\'" withString:@""]];
+                [_engine reset];
+            } else {
+                [self.delegate keyboardView:self shouldDoAction:YYIKeyActionSend];
+            }
+            break;
+            
+        case YYIKeyActionToNum:
+        case YYIKeyActionToSymbol:
+            if (_previewText.length > 0) {
+                [self.delegate keyboardView:self confirmText:[_previewText stringByReplacingOccurrencesOfString:@"\'" withString:@""]];
+                [_engine reset];
+            }
+        default:
+            [self.delegate keyboardView:self shouldDoAction:model.keyAction];
+            break;
+    }
+}
+
+- (void)handleCharacter:(NSString *)character {
+    NSString *text = character;
+    if (_previewText.length > 0 && _recommendWords.length > 0) {
+        text = [NSString stringWithFormat:@"%@%@", _recommendWords ? : @"", text];
+    }
+    [self.delegate keyboardView:self confirmText:text];
+    [_engine reset];
+}
+- (void)changeButtonText {
+    BOOL hasCandidateWords = ![NSString isEmpty:_previewText];
+//    [_clearButton setTitle:(self.returnKeyType == UIReturnKeySend && !hasCandidateWords) ? @"换行" : @"重输" forState:UIControlStateNormal];
+    switch (self.returnKeyType) {
+        case UIReturnKeySend: {
+            [_sendButton setTitle:hasCandidateWords ? @"确认" : @"发送" forState:UIControlStateNormal];
+            break;
+        }
+
+        case UIReturnKeySearch: {
+            [_sendButton setTitle:hasCandidateWords ? @"确认" : @"搜索" forState:UIControlStateNormal];
+            break;
+        }
+
+        case UIReturnKeyGo: {
+            [_sendButton setTitle:hasCandidateWords ? @"确认" : @"前往" forState:UIControlStateNormal];
+            break;
+        }
+        default:
+            break;
+    }
+}
+#pragma mark - delegate
+
+#pragma mark ---engine
+- (void)didFetchResult:(YYIRimeContext *)rimeContext candidateWords:(NSArray<NSString *> *)candidateWords onScreenText:(NSString *)onScreenText {
+
+    _previewText = [rimeContext.composition.preeditedText stringByReplacingOccurrencesOfString:@" " withString:@"\'"];
+    _recommendWords = candidateWords.firstObject;
+
+    [self.delegate keyboardView:self candidateWords:candidateWords pinyin:nil confirmingPinyin:_previewText underLineRange:NSMakeRange(0, 0)];
+
+
+    if (onScreenText != nil && [self.delegate respondsToSelector:@selector(keyboardView:confirmText:)]) {
+        [self.delegate keyboardView:self confirmText:onScreenText];
+
+    }
+}
+
+- (void)fullKeyboardView:(YYIFullKeyboardView *)fullKeyboardView updateView:(__kindof UIView *)view atIndexPath:(NSIndexPath *)indexPath {
+    YYIKeyButton *button = view;
+    if (indexPath.section < _dataArray.count) {
+        YYISymbolsModel *model = _dataArray[indexPath.section][indexPath.row];
+        button.model = model;
+        button.showTapBubble = YES;
+        button.delegate = self.bubbleView;
+        [button.titleLabel setFont:[UIFont systemFontOfSize:model.displayType == 0 ? 20 : 18]];
+        [button addTarget:self action:@selector(handleKeyButtonClick:) forControlEvents:UIControlEventTouchUpInside];
+        if (model.keyAction == YYIKeyActionNext) {
+            self.nextButton = button;
+        }
+        if (model.keyAction == YYIKeyActionSend) {
+            _sendButton = button;
+        }
+        __weak typeof(self)wSelf = self;
+        button.gestureComplete = ^(NSString *contet) {
+            [wSelf handleCharacter:contet];
+        };
+    }
+}
+
+- (void)setBubbleView:(YYIBubbleView *)bubbleView {
+    [super setBubbleView:bubbleView];
+    [self.keyboardView reloadData];
+}
+
+#pragma mark - setter && getter
+- (YYIFullKeyboardView *)keyboardView {
+    if (!_keyboardView) {
+        _keyboardView = [[YYIFullKeyboardView alloc] init];
+        _keyboardView.delegate = self;
+    }
+    return _keyboardView;
+}
+- (void)setShowAssociateWords:(BOOL)showAssociateWords {
+    [super setShowAssociateWords:showAssociateWords];
+    _engine.showAssociateWords = showAssociateWords;
+}
+
+- (void)setShowEmoji:(BOOL)showEmoji {
+    [super setShowEmoji:showEmoji];
+    _engine.showEmoji = showEmoji;
+}
+
+- (void)setTraditionalInput:(BOOL)traditionalInput {
+    [super setTraditionalInput:traditionalInput];
+    _engine.traditionalInput = traditionalInput;
+}
+
+- (void)setCnEnInput:(BOOL)cnEnInput {
+    [super setCnEnInput:cnEnInput];
+    _engine.cnEnInput = cnEnInput;
+}
+
+- (void)setDatePredict:(BOOL)datePredict {
+    [super setDatePredict:datePredict];
+    _engine.datePredict = datePredict;
+}
+
+@end

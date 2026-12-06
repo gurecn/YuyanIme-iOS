@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>StringsTable</key>
+	<string>Root</string>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>如何安装语燕输入法
+①点击👆👆👆上面的“键盘”;
+②打开“语燕输入法”、“允许完全访问”开关。
+
+
+❗️❗️❗️❗️如果没有显示“键盘”
+①切换到系统多任务界面，上滑清除“设置”
+②重新打开“设置”，再次进入此页面。
+
+*允许完全访问后可使用剪贴板、常用语等完整功能。
+
+*我们不会收集您的敏感信息(如密码和银行卡号)。</string>
+		</dict>
+	</array>
+</dict>
+</plist>

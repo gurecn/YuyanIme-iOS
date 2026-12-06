@@ -1,0 +1,364 @@
+//
+//  YYIButtonContainerView.m
+//  Keyboard
+//
+//
+
+#import "YYIKeyButton.h"
+#import "YYISymbolsModel.h"
+#import "UIColor+YYIColor.h"
+#import "YYITimerManager.h"
+#import "YYIKeyboardFeedbackManager.h"
+
+@interface YYIKeyButton (){
+    BOOL _isLongPress;
+    CGPoint _touchBeginPoint;
+    SEL _action;
+    BOOL _isUpSwipe;
+    NSInteger _longPressSelectedIndex;
+    CGPoint _longPressStartPoint;
+
+    UIView *_bubbleView;
+}
+@property (nonatomic, strong) CAGradientLayer *gradientLayer;
+@property (nonatomic, weak) id target;
+@property (nonatomic, strong) UILabel *subTitleLabel;
+
+@end
+
+NSString *kDeleteTimer = @"kDeleteTimer";
+@implementation YYIKeyButton
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+        [self setupUI];
+    }
+    return self;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder {
+    self = [super initWithCoder:coder];
+    if (self) {
+        [self setupUI];
+    }
+    return self;
+}
+
+- (void)setHighlighted:(BOOL)highlighted {
+    [super setHighlighted:highlighted];
+    if (_isLongPress || _isUpSwipe) {
+        return;
+    }
+
+    if (highlighted) {
+        if (_model.highlightedImageName) {
+            [self setImage:[UIImage imageNamed:_model.highlightedImageName] forState:UIControlStateNormal];
+        }
+
+        BOOL isCharacter = _model.displayType == YYIKeyButtonTypeCharacter;
+        self.backgroundColor = isCharacter ? [UIColor yyi_colorWithHexString:@"#A9B1C1"] : [UIColor whiteColor];
+        self.layer.shadowColor = [UIColor yyi_colorWithHexString:isCharacter ? @"#8B98AA" : @"#B1B6C8"].CGColor;
+        self.gradientLayer.hidden = YES;
+        [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
+    } else {
+        if (_model.imageName) {
+            [self setImage:[UIImage imageNamed:_model.imageName] forState:UIControlStateNormal];
+        }
+        if (self.displayType == YYIKeyButtonTypeSend) {
+            self.gradientLayer.hidden = NO;
+            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#4376DD"].CGColor;
+            [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+        } else {
+            BOOL isCharacter = _model.displayType == YYIKeyButtonTypeCharacter;
+            self.backgroundColor = isCharacter ? [UIColor whiteColor] : [UIColor yyi_colorWithHexString:@"#B4B6BA"];
+            self.layer.shadowColor = [UIColor yyi_colorWithHexString:isCharacter ? @"#B1B6C8" : @"#888888"].CGColor;
+            [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
+        }
+    }
+
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    _subTitleLabel.frame = CGRectMake(0, 0, CGRectGetWidth(self.bounds), 12);
+    [CATransaction begin];
+    [CATransaction setDisableActions:YES];
+    self.gradientLayer.frame = self.bounds;
+    [CATransaction commit];
+}
+
+- (void)dealloc {
+    [[YYITimerManager sharedInstance] cancelTimerWithName:kDeleteTimer];
+}
+
+#pragma mark - Actions
+
+- (void)addTarget:(id)target action:(SEL)action forControlEvents:(UIControlEvents)controlEvents {
+    if (controlEvents == UIControlEventTouchUpInside) {
+        self.target = target;
+        _action = action;
+    }
+    [super addTarget:target action:action forControlEvents:controlEvents];
+}
+
+- (void)handleLongPress:(UILongPressGestureRecognizer *)longPress {
+    if ([longPress.view isKindOfClass:[YYIKeyButton class]]) {
+        YYISymbolsModel *model = ((YYIKeyButton *)(longPress.view)).model;
+        if (model.keyAction == YYIKeyActionDelete) {
+            [self handleLongDelete:longPress];
+        } else {
+            switch (longPress.state) {
+                case UIGestureRecognizerStateBegan: {
+                    _isLongPress = YES;
+                    _longPressSelectedIndex = 0;
+                    [self setHighlighted:YES];
+                    if ([self.delegate respondsToSelector:@selector(showBubbleWithContent:fromSourceView:type:)]) {
+                        NSArray *contents = [model.chars componentsSeparatedByString:@","];
+
+                        if (model.charsAligment == -1) {
+                            _longPressSelectedIndex = 0;
+                        } else if (model.charsAligment == 1) {
+                            _longPressSelectedIndex = contents.count - 1;
+                        } else {
+                            _longPressSelectedIndex = contents.count / 2;
+                        }
+                        _bubbleView = [self.delegate showLongpressBubbleWithContent:contents fromSourceView:self index:_longPressSelectedIndex];
+                    }
+                    _longPressStartPoint = [longPress locationInView:self];
+
+                }
+                case UIGestureRecognizerStateChanged:
+                    if (!CGPointEqualToPoint(_longPressStartPoint, [longPress locationInView:self])) {
+                        if ([self.delegate respondsToSelector:@selector(bubbleViewSelectAtPotion:fromSourceView:)]) {
+                            _longPressSelectedIndex = [self.delegate bubbleViewSelectAtPotion:[longPress locationInView:self] fromSourceView:self];
+                        }
+                    }
+                    break;
+
+                default:
+                    _isLongPress = NO;
+                    if (_longPressSelectedIndex >= 0 && !_bubbleView.hidden) {
+                        if (self.gestureComplete) {
+                            NSArray *chars = [model.chars componentsSeparatedByString:@","];
+                            if (_longPressSelectedIndex < chars.count) {
+                                self.gestureComplete(chars[_longPressSelectedIndex]);
+                            }
+                        }
+                    }
+                    [self setHighlighted:NO];
+                    if ([self.delegate respondsToSelector:@selector(hideBubble)]) {
+                        [self.delegate hideBubble];
+                    }
+                    break;
+            }
+
+        }
+    }
+}
+
+- (void)handleLongDelete:(UILongPressGestureRecognizer *)longPress {
+    switch (longPress.state) {
+        case UIGestureRecognizerStateBegan: {
+            _isLongPress = YES;
+            [self setHighlighted:YES];
+            [[YYITimerManager sharedInstance] scheduledTimerWithName:kDeleteTimer timeInterval:0.05 queue:dispatch_get_main_queue() repeats:YES action:^{
+                [self startDel];
+            }];
+        }
+        case UIGestureRecognizerStateChanged:
+            break;
+
+        default:
+            [[YYITimerManager sharedInstance] cancelTimerWithName:kDeleteTimer];
+            _isLongPress = NO;
+            [self setHighlighted:NO];
+            break;
+    }
+}
+
+- (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    [super touchesBegan:touches withEvent:event];
+    [[YYIKeyboardFeedbackManager share] play];
+    _isUpSwipe = NO;
+    if (_model.keyAction == YYIKeyActionCharacter) {
+        _touchBeginPoint = [[touches anyObject] locationInView:self];
+        if (_showTapBubble && [self.delegate respondsToSelector:@selector(showBubbleWithContent:fromSourceView:type:)]) {
+            NSString *content = [self titleForState:UIControlStateNormal] ? : @"";
+            [self.delegate showBubbleWithContent:@[content] fromSourceView:self type:YYIBubbleTypeTap];
+        }
+    }
+
+}
+
+- (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    [super touchesMoved:touches withEvent:event];
+    if (_model.subSymbol.length > 0) {
+        CGPoint point = [[touches anyObject] locationInView:self];
+        if (point.y < 0 && point.y < _touchBeginPoint.y) {
+            _isUpSwipe = YES;
+            if ([self.delegate respondsToSelector:@selector(showBubbleWithContent:fromSourceView:type:)]) {
+                [self.delegate showBubbleWithContent:@[_model.subSymbol ? : @""] fromSourceView:self type:YYIBubbleTypeSwipeUp];
+            }
+
+
+        }
+    }
+
+}
+
+- (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    if ([self.delegate respondsToSelector:@selector(hideBubble)]) {
+        [self.delegate hideBubble];
+    }
+
+    if (_isUpSwipe) {
+        if (self.gestureComplete) {
+            self.gestureComplete(_model.subSymbol);
+        }
+        _isUpSwipe = NO;
+    } else {
+        [super touchesEnded:touches withEvent:event];
+    }
+
+    [self setHighlighted:NO];
+}
+
+- (void)startDel {
+    if (_action && [_target respondsToSelector:_action]) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+        NSInteger numberOfArguments = [[_target methodSignatureForSelector:_action] numberOfArguments];
+        // 自带两个参数 self 和 _cmd
+        if (numberOfArguments == 3) {
+            [_target performSelector:_action withObject:self];
+        } else if (numberOfArguments == 2) {
+            [_target performSelector:_action];
+        }
+#pragma clang diagnostic pop
+
+    }
+}
+
+#pragma mark - UIs
+- (void)setupUI {
+    self.backgroundColor = [UIColor whiteColor];
+    [self.layer insertSublayer:self.gradientLayer atIndex:0];
+    [self bringSubviewToFront:self.imageView];
+    self.layer.cornerRadius = 6;
+    self.titleLabel.adjustsFontSizeToFitWidth = YES;
+    self.titleLabel.minimumScaleFactor = 0.5f;
+
+    self.layer.shadowOffset = CGSizeMake(0, 1);
+    self.layer.shadowRadius = 0;
+    self.layer.shadowOpacity = 0.9;
+    [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
+    self.titleLabel.font = [UIFont systemFontOfSize:18];
+
+    [self addSubview:self.subTitleLabel];
+    // 加上之后会有丢键的问题
+    //self.exclusiveTouch = YES;
+}
+
+#pragma mark - setter && getter
+- (void)setModel:(YYISymbolsModel *)model {
+    _model = model;
+    if (model.imageName.length > 0) {
+        [self setImage:[UIImage imageNamed:model.imageName] forState:UIControlStateNormal];
+        [self setTitle:nil forState:UIControlStateNormal];
+    } else {
+        NSRange range = [model.symbol rangeOfString:@"/"];
+        NSDictionary *lowercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:18], NSForegroundColorAttributeName:[UIColor yyi_colorWithHexString:@"#131415"]};
+        NSDictionary *uppercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:12], NSForegroundColorAttributeName:[UIColor yyi_colorWithHexString:@"#5D5D5D"]};
+
+        if (model.keyAction == YYIKeyActionToEn && range.location != NSNotFound) {
+
+            NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:model.symbol];
+            [string setAttributes:lowercasedAttributes range:NSMakeRange(0, range.location)];
+            [string setAttributes:uppercasedAttributes range:NSMakeRange(range.location, string.length - range.location)];
+            [self setAttributedTitle:string forState:UIControlStateNormal];
+
+        } else if (model.keyAction == YYIKeyActionToZh && range.location != NSNotFound) {
+
+            NSMutableAttributedString *string = [[NSMutableAttributedString alloc] initWithString:model.symbol];
+            [string setAttributes:uppercasedAttributes range:NSMakeRange(0, range.location + 1)];
+            [string setAttributes:lowercasedAttributes range:NSMakeRange(range.location + 1, string.length - range.location - 1)];
+            [self setAttributedTitle:string forState:UIControlStateNormal];
+
+        } else {
+
+            NSString *title = model.symbol;
+            if (model.isFullWidth && ![title hasPrefix:@" "]) {
+                title = [@" " stringByAppendingString:title];
+            }
+
+            [self setTitle:title forState:UIControlStateNormal];
+            [self setImage:nil forState:UIControlStateNormal];
+        }
+    }
+    self.displayType = model.displayType;
+    if (_model.fontSize > 0) {
+        [self.titleLabel setFont:[UIFont systemFontOfSize:_model.fontSize]];
+    } else {
+        [self.titleLabel setFont:[UIFont systemFontOfSize:20]];
+    }
+
+
+
+    if (model.chars.length > 0 || model.keyAction == YYIKeyActionDelete) {
+        UILongPressGestureRecognizer *longpress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
+        [self addGestureRecognizer:longpress];
+    }
+
+    self.subTitleLabel.text = _model.subSymbol;
+}
+
+- (void)setDisplayType:(YYIKeyButtonDisplayType)displayType {
+    _displayType = displayType;
+
+    self.gradientLayer.hidden = displayType != YYIKeyButtonTypeSend;
+    switch (displayType) {
+        case YYIKeyButtonTypeSend:
+        {
+            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#4376DD"].CGColor;
+            [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+            break;
+        }
+        case YYIKeyButtonTypeAction: {
+            self.backgroundColor = [UIColor yyi_colorWithHexString:@"#B4B6BA"];
+            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#888888"].CGColor;
+            [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
+            break;
+        }
+        default:
+        {
+            self.backgroundColor = [UIColor whiteColor];
+            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#B1B6C8"].CGColor;
+            [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
+            break;
+        }
+    }
+}
+
+- (UILabel *)subTitleLabel {
+    if (!_subTitleLabel) {
+        _subTitleLabel = [[UILabel alloc] init];
+        _subTitleLabel.font = [UIFont systemFontOfSize:9];
+        _subTitleLabel.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        _subTitleLabel.textAlignment = NSTextAlignmentCenter;
+    }
+    return _subTitleLabel;
+}
+
+- (CAGradientLayer *)gradientLayer {
+    if (!_gradientLayer) {
+        _gradientLayer = [CAGradientLayer layer];
+        _gradientLayer.startPoint = CGPointMake(0.5, 0);
+        _gradientLayer.endPoint = CGPointMake(0.5, 1);
+        _gradientLayer.colors = @[(id)[UIColor yyi_colorWithHexString:@"#2891FF"].CGColor, (id)[UIColor yyi_colorWithHexString:@"#2869FF"].CGColor];
+        _gradientLayer.cornerRadius = 6;
+    }
+    return _gradientLayer;
+}
+
+@end

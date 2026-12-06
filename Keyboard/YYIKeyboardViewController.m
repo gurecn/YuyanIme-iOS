@@ -1,0 +1,418 @@
+//
+//  KeyboardViewController.m
+//  Keyboard
+//
+//
+
+#import "YYIKeyboardViewController.h"
+#import "YYIKeyButton.h"
+#import "YYIInputView.h"
+#import "YYIKeyboardView.h"
+#import "YYIOperationViewController.h"
+#import "YYIPasteboardMonitor.h"
+#import "UIResponder+OpenURL.h"
+#import "YYIKeyboardLocalStorage.h"
+#import "YYILocalStorageManager.h"
+#import <YYIRime.h>
+#import "YYIGroupFileManager.h"
+#import "YYIPhraseStore.h"
+#import "YYIInputView+Keyboard.h"
+#import "YYIKeyboardFeedbackManager.h"
+#import "YYINumKeyboardView.h"
+#import "YYIPrivacyManager.h"
+
+@interface YYIKeyboardViewController ()<YYIPasteboardMonitorDelegate> {
+    YYIInputView *_inputContentView;
+    NSMutableArray *_keyboardRecoderArray;
+    NSString *_documentIdentifier;
+    
+}
+@end
+static BOOL kNeedsInputModeSwitchKey;
+@implementation YYIKeyboardViewController
+- (void)dealloc {
+    YYILOG(@"键盘controller dealloc ==%@", self);
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self setupData];
+    [self setupUIs];
+}
+
+- (void)setupData {
+    
+    _keyboardRecoderArray = [NSMutableArray array];
+    [YYIGroupFileManager markKeyboardAlive];
+    [YYIKeyboardFeedbackManager share].enable = self.hasFullAccess;
+    [YYILocalStorageManager share].hasFullAccess = self.hasFullAccess;
+    if (self.hasFullAccess) {
+        [[YYILocalStorageManager share] createDB];
+        [[YYIPasteboardMonitor share] start];
+        [[YYIPasteboardMonitor share] addDelegate:self];
+    }
+    [[YYILocalStorageManager share] reloadUserDefaults];
+    [self setupRimeWithPrivacy];
+}
+
+- (void)setupRimeWithPrivacy {
+    BOOL hasPending = [YYIPrivacyManager hasPendingCleanup];
+    YYIPrivacyMode mode = [YYIPrivacyManager mode];
+    if (hasPending) {
+        [YYIRime cleanupRime];
+        [YYIPrivacyManager removeUserDictionaryFiles];
+        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
+        if (mode == YYIPrivacyModeIncognito) {
+            [YYIPhraseStore clearAll];
+        }
+        [YYIPrivacyManager markCleanupApplied:[YYIPrivacyManager pendingCleanupToken]];
+    } else {
+        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
+    }
+    [YYIRime setPrivacyMode:(mode != YYIPrivacyModeNormal)];
+}
+
+- (void)setupUIs {
+    [self reloadKeyboard];
+    self.view.backgroundColor = [UIColor clearColor];
+}
+    
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    YYILOG(@"键盘controller viewWillDisappear ==%@", self);
+
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    if ([YYIPrivacyManager hasPendingCleanup]) {
+        [self setupRimeWithPrivacy];
+        [self reloadKeyboard];
+    } else {
+        [YYIRime setPrivacyMode:[YYIPrivacyManager isPrivacyEnabled]];
+    }
+}
+
+static NSString *documentIdentifier = nil;
+- (void)textDidChange:(id<UITextInput>)textInput {
+    [self reloadAssociateWord];
+    if (!_documentIdentifier || [_documentIdentifier isEqualToString:self.textDocumentProxy.documentIdentifier.UUIDString]) {
+        return;
+    }
+    _documentIdentifier = self.textDocumentProxy.documentIdentifier.UUIDString;
+    _inputContentView.keyboardView.returnKeyType = self.textDocumentProxy.returnKeyType;
+    switch (self.textDocumentProxy.keyboardType) {
+        case UIKeyboardTypeNumberPad:
+        case UIKeyboardTypePhonePad:
+        case UIKeyboardTypeDecimalPad:
+        case UIKeyboardTypeNumbersAndPunctuation:
+        case UIKeyboardTypeASCIICapableNumberPad:
+            [self handleInput:nil action:YYIKeyActionToNum];
+            break;
+        case UIKeyboardTypeEmailAddress:
+        case UIKeyboardTypeURL:
+            [self handleInput:nil action:YYIKeyActionToEn];
+            break;
+        default:
+            switch ([YYIKeyboardLocalStorage share].keyboardType) {
+                case YYIDefaultKeyboardTypeNineZh:
+                    [self handleInput:nil action:YYIKeyActionToNineZh];
+                    break;
+                case YYIDefaultKeyboardTypeFullZh:
+                    [self handleInput:nil action:YYIKeyActionToZh];
+                    break;
+                case YYIDefaultKeyboardTypeFullEn:
+                    [self handleInput:nil action:YYIKeyActionToEn];
+                    break;
+                default:
+                    break;
+            }
+            break;
+    }
+
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+
+    [self closeGestureDelay];
+
+}
+
+- (void)viewWillLayoutSubviews {
+    [super viewWillLayoutSubviews];
+    _inputContentView.keyboardView.returnKeyType = self.textDocumentProxy.returnKeyType;
+
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        kNeedsInputModeSwitchKey = self.needsInputModeSwitchKey;
+    });
+    _inputContentView.needsInputModeSwitchKey = kNeedsInputModeSwitchKey;
+    [_inputContentView.keyboardView.nextButton addTarget:self action:@selector(handleInputModeListFromView:withEvent:) forControlEvents:UIControlEventAllTouchEvents];
+}
+
+- (void)closeGestureDelay {
+    for (UIGestureRecognizer *gesture in self.view.window.gestureRecognizers) {
+        gesture.delaysTouchesBegan = NO;
+    }
+}
+
+- (void)freeSubviews {
+    [_inputContentView removeFromSuperview];
+    _inputContentView = nil;
+}
+
+#pragma mark - request && response
+- (void)queryUserdetail {
+}
+
+#pragma mark - Actions
+
+- (void)reloadAssociateWord {
+    NSString *keyword = self.textDocumentProxy.documentContextBeforeInput;
+    [_inputContentView reloadAssociateWord:keyword];
+}
+
+- (void)handleLogout:(NSNotification *)notification {
+
+    [self reloadKeyboard];
+}
+
+- (void)reloadKeyboard {
+    _inputContentView = [[YYIInputView alloc] init];
+    _inputContentView.inputVC = self;
+
+    switch ([YYIKeyboardLocalStorage share].keyboardType) {
+        case YYIDefaultKeyboardTypeNineZh:
+            [self handleInput:nil action:YYIKeyActionToNineZh];
+            break;
+        case YYIDefaultKeyboardTypeFullZh:
+            [self handleInput:nil action:YYIKeyActionToZh];
+            break;
+        case YYIDefaultKeyboardTypeFullEn:
+            [self handleInput:nil action:YYIKeyActionToEn];
+            break;
+        default:
+            break;
+    }
+
+    __weak typeof(self)weakSelf = self;
+    _inputContentView.keyButtonClick = ^(NSString *text, YYIKeyAction action) {
+        [weakSelf handleInput:text action:action];
+    };
+    _inputContentView.shouldDoAction = ^(YYIKeyboardOperation action) {
+        [weakSelf handleKeyboardOperation:action];
+    };
+}
+
+- (BOOL)isNumberKeyboardActive {
+    return [_inputContentView.keyboardView isKindOfClass:[YYINumKeyboardView class]];
+}
+
+// 数字键盘的按键直接写入输入框，宿主应用把这次插入真正应用后 documentContextBeforeInput 才会更新；
+// 因此延后一个 runloop 再读光标前文本，才能扫到包含最新按键的完整算式
+- (void)reloadExpressionCandidatesAfterCommit {
+    if (![self isNumberKeyboardActive]) {
+        return;
+    }
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [weakSelf reloadAssociateWord];
+    });
+}
+
+- (void)handleInput:(NSString *)text action:(YYIKeyAction)action {
+
+    // 面板内自托管输入（如键盘内新增常用语）：上屏与退格改投到面板，不写进宿主输入框
+    YYIOperationViewController *localEditor = _inputContentView.operationViewController;
+    if (localEditor.isLocalTextEditing) {
+        switch (action) {
+            case YYIKeyActionCharacter:
+                if (text.length == 0) {
+                    return;
+                }
+                if ([text isEqualToString:@"\r"] || [text isEqualToString:@"\n"]) {
+                    [localEditor submitLocalText];
+                } else {
+                    [localEditor insertLocalText:text];
+                }
+                return;
+            case YYIKeyActionDelete:
+                [localEditor deleteLocalText];
+                return;
+            case YYIKeyActionSend:
+                [localEditor submitLocalText];
+                return;
+            default:
+                break;
+        }
+    }
+
+/// 按键处理
+    switch (action) {
+        case YYIKeyActionCharacter:
+        {
+            if (text) {
+                [self.textDocumentProxy insertText:text];
+            }
+            [self reloadExpressionCandidatesAfterCommit];
+            break;
+        }
+
+        case YYIKeyActionDelete: {
+            [self deleteBackward];
+            [self reloadAssociateWord];
+            [self reloadExpressionCandidatesAfterCommit];
+            break;
+        }
+        case YYIKeyActionSend: {
+
+            [self.textDocumentProxy insertText:@"\n"];
+            break;
+        }
+
+        case YYIKeyActionBack: {
+            [self backToLastKeyboard];
+            break;
+        }
+
+        default:
+            break;
+    }
+
+    if ([self handleKeyboardChange:action]) {
+        [_keyboardRecoderArray addObject:@(action)];
+    }
+}
+
+- (BOOL)handleKeyboardChange:(YYIKeyAction)action {
+
+    YYIKeyboardView *keyboard;
+
+    switch (action) {
+        case YYIKeyActionToZh: { // 中文全键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeZh needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullZh;
+                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeFullZh;
+            }
+            break;
+        }
+
+        case YYIKeyActionToNineZh: { // 中文九键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeNineZh needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeNineZh;
+                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeNineZh;
+            }
+            break;
+        }
+        case YYIKeyActionToEn: { // 英文全键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeEn needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullEn;
+            }
+            break;
+        }
+        case YYIKeyActionToNum: {// 数字键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeNum needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            break;
+        }
+
+        case YYIKeyActionToSymbol: { // 符号键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeSymbol needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            break;
+        }
+        default:
+            break;
+    }
+    if (!keyboard) {
+        return NO;
+    }
+    [_inputContentView setupKeyboard:keyboard];
+    keyboard.returnKeyType = self.textDocumentProxy.returnKeyType;
+    [_inputContentView.keyboardView.nextButton addTarget:self action:@selector(handleInputModeListFromView:withEvent:) forControlEvents:UIControlEventAllTouchEvents];
+    return YES;
+}
+
+- (void)backToLastKeyboard {
+    [_keyboardRecoderArray removeLastObject];
+    YYIKeyAction action = [[_keyboardRecoderArray lastObject] intValue];
+    [self handleKeyboardChange:action];
+}
+
+- (void)deleteBackward {
+    NSString *beforeInputStr = self.textDocumentProxy.documentContextBeforeInput;
+    [beforeInputStr enumerateSubstringsInRange:NSMakeRange(0, [beforeInputStr length]) options:NSStringEnumerationByComposedCharacterSequences | NSStringEnumerationReverse usingBlock:^(NSString *substring, NSRange subrange, NSRange enclosingRange, BOOL *stop) {
+        if ([substring isEqualToString:@"\u200E"] || [substring isEqualToString:@"\u200B"] || [substring isEqualToString:@"\u200C"]) {
+            [self.textDocumentProxy deleteBackward];
+        } else {
+            *stop = YES;
+        }
+    }];
+    [self.textDocumentProxy deleteBackward];
+}
+
+- (void)handleKeyboardOperation:(YYIKeyboardOperation)action {
+    switch (action) {
+        case YYIKeyboardOperationBackDelete: {
+            [self deleteBackward];
+            break;
+        }
+        case YYIKeyboardOperationShowMoreSetting: {
+            [self openMoreSetting];
+            break;
+        }
+
+        case YYIKeyboardOperationDismissKeyboard: {
+            [self dismissKeyboard];
+            break;
+        }
+        /// 切换键盘
+        case YYIKeyboardOperationToFullEn: {
+            [self handleInput:nil action:YYIKeyActionToEn];
+            break;
+        }
+        case YYIKeyboardOperationToFullZh: {
+            [self handleInput:nil action:YYIKeyActionToZh];
+            break;
+        }
+        case YYIKeyboardOperationToNineZh: {
+            [self handleInput:nil action:YYIKeyActionToNineZh];
+            break;
+        }
+        default: {
+            // TODO: 设计不合理
+            if (_inputContentView.operationViewController.operation == action) {
+                [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
+            } else {
+                [_inputContentView setupOperationViewControllerWithOperation:action];
+            }
+            break;
+        }
+    }
+}
+
+#pragma mark - delegate
+#pragma mark ---YYIPasteboardMonitorDelegate
+- (void)pasteboardDidChanged:(NSString *)string {
+    if ([YYIPrivacyManager isIncognito]) {
+        return;
+    }
+    if ([string isEqualToString:[YYIKeyboardLocalStorage share].lastPasteboardContent]) {
+        return;
+    }
+    [YYIKeyboardLocalStorage share].lastPasteboardContent = string;
+    [[YYILocalStorageManager share] savePasteboardContent:string];
+}
+
+#pragma mark - setter && getter
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey, id> *)change context:(void *)context {
+    [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
+}
+
+@end
+
+
+
+

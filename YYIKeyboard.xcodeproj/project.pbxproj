@@ -1,0 +1,1693 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 150966282645051A00888907 /* YYIPasteboardViewController.m */; };
+		1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 150966292645051A00888907 /* YYIPasteboardViewController.xib */; };
+		150AC7872625270A00307B1D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7862625270A00307B1D /* AppDelegate.m */; };
+		150AC7922625270B00307B1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7912625270B00307B1D /* Assets.xcassets */; };
+		150AC7952625270B00307B1D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7932625270B00307B1D /* LaunchScreen.storyboard */; };
+		150AC7982625270B00307B1D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7972625270B00307B1D /* main.m */; };
+		150AC7A92625280E00307B1D /* YYIKeyboardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7A82625280E00307B1D /* YYIKeyboardViewController.m */; };
+		150AC7AD2625280E00307B1D /* Keyboard.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 150AC7A52625280E00307B1D /* Keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		150AC81C2625313000307B1D /* YYIChineseFullKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC81B2625313000307B1D /* YYIChineseFullKeyboardView.m */; };
+		150AC821262532E800307B1D /* YYIKeyButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC820262532E800307B1D /* YYIKeyButton.m */; };
+		150C842326DE0117005E1511 /* YYIKeyboardContainer.m in Sources */ = {isa = PBXBuildFile; fileRef = 150C842226DE0117005E1511 /* YYIKeyboardContainer.m */; };
+		150C842826DE0146005E1511 /* YYIOperationContainerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 150C842726DE0146005E1511 /* YYIOperationContainerView.m */; };
+		1517315027D1DD6F002DF0AE /* YYIInputView+Keyboard.m in Sources */ = {isa = PBXBuildFile; fileRef = 1517314F27D1DD6F002DF0AE /* YYIInputView+Keyboard.m */; };
+		151832542630111000209E97 /* YYISymbolKeyboardCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 151832522630111000209E97 /* YYISymbolKeyboardCell.m */; };
+		151832552630111000209E97 /* YYISymbolKeyboardCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 151832532630111000209E97 /* YYISymbolKeyboardCell.xib */; };
+		151D930D27DAFA4D00C0A3B1 /* YYISlider.m in Sources */ = {isa = PBXBuildFile; fileRef = 151D930C27DAFA4D00C0A3B1 /* YYISlider.m */; };
+		151F8B7027D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */; };
+		151F8B7227D9CA99004FA0BB /* 1317.caf in Resources */ = {isa = PBXBuildFile; fileRef = 151F8B7127D9CA99004FA0BB /* 1317.caf */; };
+		151F8B7627D9D1D4004FA0BB /* YYIKeyboardSetting.m in Sources */ = {isa = PBXBuildFile; fileRef = 151F8B7427D9D1D4004FA0BB /* YYIKeyboardSetting.m */; };
+		151F8B7727D9D1D4004FA0BB /* YYIKeyboardSetting.xib in Resources */ = {isa = PBXBuildFile; fileRef = 151F8B7527D9D1D4004FA0BB /* YYIKeyboardSetting.xib */; };
+		15219BD2265C9DC500F81932 /* YYIVerticalScrollViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15219BD0265C9DC500F81932 /* YYIVerticalScrollViewCell.m */; };
+		15219BD3265C9DC500F81932 /* YYIVerticalScrollViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15219BD1265C9DC500F81932 /* YYIVerticalScrollViewCell.xib */; };
+		152D055D26E5DFC800EBC16A /* YYITapBubbleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 152D055C26E5DFC800EBC16A /* YYITapBubbleView.m */; };
+		152D056226E6015000EBC16A /* YYILongPressBubbleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 152D056126E6015000EBC16A /* YYILongPressBubbleView.m */; };
+		152D056726E6145500EBC16A /* YYISwipeUpBubbleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 152D056626E6145500EBC16A /* YYISwipeUpBubbleView.m */; };
+		152D69ED26291AF200AF5428 /* YYIChineseNineKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 152D69EC26291AF200AF5428 /* YYIChineseNineKeyboardView.m */; };
+		152D69F126291BD100AF5428 /* NineChinese.plist in Resources */ = {isa = PBXBuildFile; fileRef = 152D69F026291BD100AF5428 /* NineChinese.plist */; };
+		152D69F226291BD100AF5428 /* NineChinese.plist in Resources */ = {isa = PBXBuildFile; fileRef = 152D69F026291BD100AF5428 /* NineChinese.plist */; };
+		15343B20262AC17700E40AE3 /* YYIDividedLayoutView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15343B1C262AC17700E40AE3 /* YYIDividedLayoutView.m */; };
+		15343B2F262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15343B2E262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m */; };
+		15343B33262ACD2400E40AE3 /* FullEnglish.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15343B32262ACD2400E40AE3 /* FullEnglish.plist */; };
+		1537254927CF58A600E8D965 /* YYIKeyboardLocalStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1537254827CF58A600E8D965 /* YYIKeyboardLocalStorage.m */; };
+		15378B272649101B009CD969 /* YYISettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15378B252649101B009CD969 /* YYISettingVC.m */; };
+		15378B282649101B009CD969 /* YYISettingVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15378B262649101B009CD969 /* YYISettingVC.xib */; };
+		15378B3526491A35009CD969 /* YYISettingCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15378B3326491A35009CD969 /* YYISettingCell.m */; };
+		15378B3626491A35009CD969 /* YYISettingCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15378B3426491A35009CD969 /* YYISettingCell.xib */; };
+		15393B1A263BA42100BC0BFA /* UIResponder+OpenURL.m in Sources */ = {isa = PBXBuildFile; fileRef = 15393B19263BA42100BC0BFA /* UIResponder+OpenURL.m */; };
+		15393B1F263BA50C00BC0BFA /* UIApplication+Navigation.m in Sources */ = {isa = PBXBuildFile; fileRef = 15393B1E263BA50C00BC0BFA /* UIApplication+Navigation.m */; };
+		154151B32626878B00B88221 /* YYIInputView.m in Sources */ = {isa = PBXBuildFile; fileRef = 154151B22626878B00B88221 /* YYIInputView.m */; };
+		154151B7262687A200B88221 /* YYIInputView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 154151B6262687A200B88221 /* YYIInputView.xib */; };
+		154151BF26268D5C00B88221 /* YYIKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 154151BE26268D5C00B88221 /* YYIKeyboardView.m */; };
+		154278BF26452B9D00675860 /* YYIPasteboardCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 154278BD26452B9D00675860 /* YYIPasteboardCell.m */; };
+		154278C026452B9D00675860 /* YYIPasteboardCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 154278BE26452B9D00675860 /* YYIPasteboardCell.xib */; };
+		1544F29E2699798D00403BDD /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1544F29D2699798D00403BDD /* Colors.xcassets */; };
+		1544F2A12699799100403BDD /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1544F29D2699798D00403BDD /* Colors.xcassets */; };
+		1544F2DC269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */ = {isa = PBXBuildFile; fileRef = 1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */; };
+		1544F2DD269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */ = {isa = PBXBuildFile; fileRef = 1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */; };
+		15489303262ADE4A00CF8672 /* SpecificSymbol.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15489302262ADE4A00CF8672 /* SpecificSymbol.plist */; };
+		155317202643DC73009EA7C4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1553171F2643DC73009EA7C4 /* Assets.xcassets */; };
+		155317302643EC1E009EA7C4 /* YYIKeyboardSettingCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1553172E2643EC1E009EA7C4 /* YYIKeyboardSettingCell.m */; };
+		155317312643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1553172F2643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib */; };
+		155A6035262D287300951DC3 /* YYINumKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 155A6034262D287300951DC3 /* YYINumKeyboardView.m */; };
+		155A6039262D2A1900951DC3 /* NineNumber.plist in Resources */ = {isa = PBXBuildFile; fileRef = 155A6038262D2A1900951DC3 /* NineNumber.plist */; };
+		155A603E262D340100951DC3 /* YYISymbolKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 155A603D262D340100951DC3 /* YYISymbolKeyboardView.m */; };
+		155A6042262D51CF00951DC3 /* EmojiList.plist in Resources */ = {isa = PBXBuildFile; fileRef = 155A6041262D51CF00951DC3 /* EmojiList.plist */; };
+		155A606E262D5BB700951DC3 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 155A606D262D5BB700951DC3 /* Settings.bundle */; };
+		155A6080262D7D2A00951DC3 /* YYIKeyboardSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 155A607F262D7D2A00951DC3 /* YYIKeyboardSettingViewController.m */; };
+		155A6085262D818400951DC3 /* YYIInputViewToolBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 155A6084262D818400951DC3 /* YYIInputViewToolBar.m */; };
+		155A6089262D819100951DC3 /* YYIInputViewToolBar.xib in Resources */ = {isa = PBXBuildFile; fileRef = 155A6088262D819100951DC3 /* YYIInputViewToolBar.xib */; };
+		155A6091262D88BE00951DC3 /* YYIOperationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 155A6090262D88BE00951DC3 /* YYIOperationViewController.m */; };
+		156582F726465D9600AEB9E3 /* YYIShortcutPhraseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 156582F526465D9600AEB9E3 /* YYIShortcutPhraseViewController.m */; };
+		156582F826465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 156582F626465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib */; };
+		1565830226466AFD00AEB9E3 /* YYIShortcutPhraseCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 1565830026466AFD00AEB9E3 /* YYIShortcutPhraseCell.m */; };
+		1565830326466AFD00AEB9E3 /* YYIShortcutPhraseCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1565830126466AFD00AEB9E3 /* YYIShortcutPhraseCell.xib */; };
+		1565830A264675A600AEB9E3 /* YYIEmojiViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 15658308264675A600AEB9E3 /* YYIEmojiViewController.m */; };
+		15662CCD2629871B00332E1A /* YYIVerticalScrollView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15662CCC2629871B00332E1A /* YYIVerticalScrollView.m */; };
+		1593743226E1FF55000215F1 /* YYIBubbleView.m in Sources */ = {isa = PBXBuildFile; fileRef = 1593743126E1FF55000215F1 /* YYIBubbleView.m */; };
+		1593743626E1FF61000215F1 /* YYIBubbleView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1593743526E1FF61000215F1 /* YYIBubbleView.xib */; };
+		1593ABE42643EE9E00420B10 /* YYIKeyboardSettingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1593ABE32643EE9E00420B10 /* YYIKeyboardSettingViewController.xib */; };
+		1593ABE92643F11C00420B10 /* YYIKeyboardSettingModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 1593ABE82643F11C00420B10 /* YYIKeyboardSettingModel.m */; };
+		1599FE6326528F09008B5D5E /* YYICandidateWordsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1599FE6226528F09008B5D5E /* YYICandidateWordsView.xib */; };
+		15A024402678952200325803 /* YYIAgreementVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A0243E2678952200325803 /* YYIAgreementVC.m */; };
+		15A024412678952200325803 /* YYIAgreementVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A0243F2678952200325803 /* YYIAgreementVC.xib */; };
+		15A0244E2678A26400325803 /* YYIWebVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A0244C2678A26400325803 /* YYIWebVC.m */; };
+		15A0244F2678A26400325803 /* YYIWebVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A0244D2678A26400325803 /* YYIWebVC.xib */; };
+		15A3A067262935AF005A7A4C /* YYICandidateWordCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A3A065262935AF005A7A4C /* YYICandidateWordCell.m */; };
+		15A3A068262935AF005A7A4C /* YYICandidateWordCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A3A066262935AF005A7A4C /* YYICandidateWordCell.xib */; };
+		15A6A52E2632AFD20012CDFD /* YYIPasteboardMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A6A52D2632AFD20012CDFD /* YYIPasteboardMonitor.m */; };
+		15C4A1392654BE5700C49305 /* YYIHorizontalScrollViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15C4A1372654BE5700C49305 /* YYIHorizontalScrollViewCell.m */; };
+		15C4A13A2654BE5700C49305 /* YYIHorizontalScrollViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15C4A1382654BE5700C49305 /* YYIHorizontalScrollViewCell.xib */; };
+		15C4A1402654C1A700C49305 /* YYIEmojiViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15C4A13F2654C1A700C49305 /* YYIEmojiViewController.xib */; };
+		15CA0B78262EBB4900420149 /* AppDelegate+SchemeHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 15CA0B77262EBB4900420149 /* AppDelegate+SchemeHandler.m */; };
+		15CF90A12648E403006A14ED /* YYINavViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 15CF90A02648E403006A14ED /* YYINavViewController.m */; };
+		15D1DEFB2627D43700F97192 /* YYISymbolManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 15D1DEF62627D43700F97192 /* YYISymbolManager.m */; };
+		15D1DEFC2627D43700F97192 /* YYISymbolsModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 15D1DEF92627D43700F97192 /* YYISymbolsModel.m */; };
+		15D1DF1326280A5600F97192 /* FullChinese.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15D1DF1226280A5600F97192 /* FullChinese.plist */; };
+		15D1DF3C26282FA900F97192 /* YYIInputPreviewView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15D1DF3A26282FA900F97192 /* YYIInputPreviewView.m */; };
+		15D1DF422628386700F97192 /* YYICandidateWordsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15D1DF402628386700F97192 /* YYICandidateWordsView.m */; };
+		15DC0B2C264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15DC0B2A264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m */; };
+		15DC0B2D264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15DC0B2B264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib */; };
+		15DE69F726295FE600BBB42A /* YYINineGridView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15DE69F626295FE600BBB42A /* YYINineGridView.m */; };
+		15E0974926DF2A5500B19DB5 /* NineChineseWithSwitchKey.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15E0974826DF2A5500B19DB5 /* NineChineseWithSwitchKey.plist */; };
+		15E0975226DF575900B19DB5 /* YYIFullKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15E0975126DF575900B19DB5 /* YYIFullKeyboardView.m */; };
+		15E0975626DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15E0975526DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist */; };
+		15E4597E278D328600E09311 /* YYICandidateActionButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 15E4597D278D328600E09311 /* YYICandidateActionButton.m */; };
+		15EC630626E0E7A300A27542 /* YYIStatusBarView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15EC630526E0E7A200A27542 /* YYIStatusBarView.m */; };
+		15EC630A26E0E7AF00A27542 /* YYIStatusBarView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15EC630926E0E7AF00A27542 /* YYIStatusBarView.xib */; };
+		15EFC2B12653B88000F65D85 /* YYICandidateWordsExpandView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15EFC2B02653B88000F65D85 /* YYICandidateWordsExpandView.m */; };
+		15EFC2B52653B88A00F65D85 /* YYICandidateWordsExpandView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15EFC2B42653B88A00F65D85 /* YYICandidateWordsExpandView.xib */; };
+		15EFC2BD2653D58100F65D85 /* YYICandidateCollectionViewLayout.m in Sources */ = {isa = PBXBuildFile; fileRef = 15EFC2BB2653D58000F65D85 /* YYICandidateCollectionViewLayout.m */; };
+		15EFC2D82653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.m in Sources */ = {isa = PBXBuildFile; fileRef = 15EFC2D72653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.m */; };
+		15F876F1262FF0AE004119CE /* YYIHorizontalScrollView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15F876F0262FF0AE004119CE /* YYIHorizontalScrollView.m */; };
+		15FB86932649232D002B5C04 /* YYISwitchSettingCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15FB86912649232D002B5C04 /* YYISwitchSettingCell.m */; };
+		15FB86942649232D002B5C04 /* YYISwitchSettingCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15FB86922649232D002B5C04 /* YYISwitchSettingCell.xib */; };
+		15FB869A2649243C002B5C04 /* YYIInputSettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15FB86982649243C002B5C04 /* YYIInputSettingVC.m */; };
+		15FB869B2649243D002B5C04 /* YYIInputSettingVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15FB86992649243C002B5C04 /* YYIInputSettingVC.xib */; };
+		15FBD9C02636A53500415D2F /* YYIKeyboardGuideVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15FBD9BE2636A53500415D2F /* YYIKeyboardGuideVC.m */; };
+		485632AF8BA7F342CE4B2B3E /* libPods-YYIKeyboard.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 62233A6698D1B159A12FC04A /* libPods-YYIKeyboard.a */; };
+		EBC97E832F4F013F00548DA8 /* YYIXibView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E142F4F013F00548DA8 /* YYIXibView.m */; };
+		EBC97E842F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */; };
+		EBC97E852F4F013F00548DA8 /* YYIEmptyView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */; };
+		EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */; };
+		EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
+		EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
+		EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
+		EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
+		EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */; };
+		EBC97E932F4F013F00548DA8 /* YYIDataBase.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */; };
+		EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
+		EBC97E992F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */; };
+		EBC97E9B2F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */; };
+		EBC97E9F2F4F013F00548DA8 /* NSString+YYIHepler.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E282F4F013F00548DA8 /* NSString+YYIHepler.m */; };
+		EBC97EF92F4F013F00548DA8 /* YYIXibView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E142F4F013F00548DA8 /* YYIXibView.m */; };
+		EBC97EFA2F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */; };
+		EBC97EFB2F4F013F00548DA8 /* YYIEmptyView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */; };
+		EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */; };
+		EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
+		EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
+		EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
+		EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
+		EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */; };
+		EBC97F092F4F013F00548DA8 /* YYIDataBase.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */; };
+		EBC97F0A2F4F013F00548DA8 /* HUDManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E162F4F013F00548DA8 /* HUDManager.m */; };
+		EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
+		EBC97F0F2F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */; };
+		EBC97F112F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */; };
+		EBC97F152F4F013F00548DA8 /* NSString+YYIHepler.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E282F4F013F00548DA8 /* NSString+YYIHepler.m */; };
+		EBCA00042F4F013F00548DA8 /* YYIPhraseStore.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCA00022F4F013F00548DA8 /* YYIPhraseStore.m */; };
+		EBCB00052F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00042F4F013F00548DA8 /* YYIPrivacyManager.m */; };
+		EBCB00062F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00042F4F013F00548DA8 /* YYIPrivacyManager.m */; };
+		EBCB00092F4F013F00548DA8 /* YYIPrivacySettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00082F4F013F00548DA8 /* YYIPrivacySettingVC.m */; };
+		EBCB000C2F4F013F00548DA8 /* YYIOtherSettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB000B2F4F013F00548DA8 /* YYIOtherSettingVC.m */; };
+		F7B576E7CCBBF3D4618BAE2B /* libPods-Keyboard.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D29D0B575F2CB835766AA824 /* libPods-Keyboard.a */; };
+		F8DD88F7267AF906001826FD /* YYIAboutUsVC.m in Sources */ = {isa = PBXBuildFile; fileRef = F8DD88F5267AF906001826FD /* YYIAboutUsVC.m */; };
+		F8DD88F8267AF906001826FD /* YYIAboutUsVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = F8DD88F6267AF906001826FD /* YYIAboutUsVC.xib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		150AC7AB2625280E00307B1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 150AC77A2625270A00307B1D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 150AC7A42625280E00307B1D;
+			remoteInfo = Keyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		150AC7B12625280E00307B1D /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				150AC7AD2625280E00307B1D /* Keyboard.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1081EC4BAE1854D62A0A1887 /* Pods-YYIKeyboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YYIKeyboard.release.xcconfig"; path = "Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard.release.xcconfig"; sourceTree = "<group>"; };
+		150966272645051A00888907 /* YYIPasteboardViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardViewController.h; sourceTree = "<group>"; };
+		150966282645051A00888907 /* YYIPasteboardViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardViewController.m; sourceTree = "<group>"; };
+		150966292645051A00888907 /* YYIPasteboardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIPasteboardViewController.xib; sourceTree = "<group>"; };
+		150AC7822625270A00307B1D /* YYIKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YYIKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		150AC7852625270A00307B1D /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		150AC7862625270A00307B1D /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		150AC7912625270B00307B1D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		150AC7942625270B00307B1D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		150AC7962625270B00307B1D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		150AC7972625270B00307B1D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		150AC7A52625280E00307B1D /* Keyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		150AC7A72625280E00307B1D /* YYIKeyboardViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardViewController.h; sourceTree = "<group>"; };
+		150AC7A82625280E00307B1D /* YYIKeyboardViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardViewController.m; sourceTree = "<group>"; };
+		150AC7AA2625280E00307B1D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		150AC81A2625313000307B1D /* YYIChineseFullKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIChineseFullKeyboardView.h; sourceTree = "<group>"; };
+		150AC81B2625313000307B1D /* YYIChineseFullKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIChineseFullKeyboardView.m; sourceTree = "<group>"; };
+		150AC81F262532E800307B1D /* YYIKeyButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyButton.h; sourceTree = "<group>"; };
+		150AC820262532E800307B1D /* YYIKeyButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyButton.m; sourceTree = "<group>"; };
+		150AC833262569D500307B1D /* YYIKeyActionEnum.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyActionEnum.h; sourceTree = "<group>"; };
+		150C842126DE0117005E1511 /* YYIKeyboardContainer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardContainer.h; sourceTree = "<group>"; };
+		150C842226DE0117005E1511 /* YYIKeyboardContainer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardContainer.m; sourceTree = "<group>"; };
+		150C842626DE0146005E1511 /* YYIOperationContainerView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIOperationContainerView.h; sourceTree = "<group>"; };
+		150C842726DE0146005E1511 /* YYIOperationContainerView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIOperationContainerView.m; sourceTree = "<group>"; };
+		1517314E27D1DD6F002DF0AE /* YYIInputView+Keyboard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "YYIInputView+Keyboard.h"; sourceTree = "<group>"; };
+		1517314F27D1DD6F002DF0AE /* YYIInputView+Keyboard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "YYIInputView+Keyboard.m"; sourceTree = "<group>"; };
+		151832512630111000209E97 /* YYISymbolKeyboardCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISymbolKeyboardCell.h; sourceTree = "<group>"; };
+		151832522630111000209E97 /* YYISymbolKeyboardCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISymbolKeyboardCell.m; sourceTree = "<group>"; };
+		151832532630111000209E97 /* YYISymbolKeyboardCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYISymbolKeyboardCell.xib; sourceTree = "<group>"; };
+		151D930B27DAFA4D00C0A3B1 /* YYISlider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISlider.h; sourceTree = "<group>"; };
+		151D930C27DAFA4D00C0A3B1 /* YYISlider.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISlider.m; sourceTree = "<group>"; };
+		151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardFeedbackManager.m; sourceTree = "<group>"; };
+		151F8B6F27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardFeedbackManager.h; sourceTree = "<group>"; };
+		151F8B7127D9CA99004FA0BB /* 1317.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = 1317.caf; sourceTree = "<group>"; };
+		151F8B7327D9D1D3004FA0BB /* YYIKeyboardSetting.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSetting.h; sourceTree = "<group>"; };
+		151F8B7427D9D1D4004FA0BB /* YYIKeyboardSetting.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSetting.m; sourceTree = "<group>"; };
+		151F8B7527D9D1D4004FA0BB /* YYIKeyboardSetting.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardSetting.xib; sourceTree = "<group>"; };
+		15219BCF265C9DC500F81932 /* YYIVerticalScrollViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIVerticalScrollViewCell.h; sourceTree = "<group>"; };
+		15219BD0265C9DC500F81932 /* YYIVerticalScrollViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIVerticalScrollViewCell.m; sourceTree = "<group>"; };
+		15219BD1265C9DC500F81932 /* YYIVerticalScrollViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIVerticalScrollViewCell.xib; sourceTree = "<group>"; };
+		152D055B26E5DFC800EBC16A /* YYITapBubbleView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYITapBubbleView.h; sourceTree = "<group>"; };
+		152D055C26E5DFC800EBC16A /* YYITapBubbleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYITapBubbleView.m; sourceTree = "<group>"; };
+		152D056026E6015000EBC16A /* YYILongPressBubbleView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYILongPressBubbleView.h; sourceTree = "<group>"; };
+		152D056126E6015000EBC16A /* YYILongPressBubbleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYILongPressBubbleView.m; sourceTree = "<group>"; };
+		152D056526E6145500EBC16A /* YYISwipeUpBubbleView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISwipeUpBubbleView.h; sourceTree = "<group>"; };
+		152D056626E6145500EBC16A /* YYISwipeUpBubbleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISwipeUpBubbleView.m; sourceTree = "<group>"; };
+		152D69EB26291AF200AF5428 /* YYIChineseNineKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIChineseNineKeyboardView.h; sourceTree = "<group>"; };
+		152D69EC26291AF200AF5428 /* YYIChineseNineKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIChineseNineKeyboardView.m; sourceTree = "<group>"; };
+		152D69F026291BD100AF5428 /* NineChinese.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = NineChinese.plist; sourceTree = "<group>"; };
+		15343B1C262AC17700E40AE3 /* YYIDividedLayoutView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYIDividedLayoutView.m; sourceTree = "<group>"; };
+		15343B1D262AC17700E40AE3 /* YYIDividedLayoutView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYIDividedLayoutView.h; sourceTree = "<group>"; };
+		15343B2D262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIEnglishFullKeyboardView.h; sourceTree = "<group>"; };
+		15343B2E262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIEnglishFullKeyboardView.m; sourceTree = "<group>"; };
+		15343B32262ACD2400E40AE3 /* FullEnglish.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = FullEnglish.plist; sourceTree = "<group>"; };
+		1537254727CF58A600E8D965 /* YYIKeyboardLocalStorage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardLocalStorage.h; sourceTree = "<group>"; };
+		1537254827CF58A600E8D965 /* YYIKeyboardLocalStorage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardLocalStorage.m; sourceTree = "<group>"; };
+		15378B242649101B009CD969 /* YYISettingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISettingVC.h; sourceTree = "<group>"; };
+		15378B252649101B009CD969 /* YYISettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISettingVC.m; sourceTree = "<group>"; };
+		15378B262649101B009CD969 /* YYISettingVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYISettingVC.xib; sourceTree = "<group>"; };
+		15378B3226491A35009CD969 /* YYISettingCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISettingCell.h; sourceTree = "<group>"; };
+		15378B3326491A35009CD969 /* YYISettingCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISettingCell.m; sourceTree = "<group>"; };
+		15378B3426491A35009CD969 /* YYISettingCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYISettingCell.xib; sourceTree = "<group>"; };
+		15393B18263BA42100BC0BFA /* UIResponder+OpenURL.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIResponder+OpenURL.h"; sourceTree = "<group>"; };
+		15393B19263BA42100BC0BFA /* UIResponder+OpenURL.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIResponder+OpenURL.m"; sourceTree = "<group>"; };
+		15393B1D263BA50C00BC0BFA /* UIApplication+Navigation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIApplication+Navigation.h"; sourceTree = "<group>"; };
+		15393B1E263BA50C00BC0BFA /* UIApplication+Navigation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIApplication+Navigation.m"; sourceTree = "<group>"; };
+		154151B12626878B00B88221 /* YYIInputView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIInputView.h; sourceTree = "<group>"; };
+		154151B22626878B00B88221 /* YYIInputView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIInputView.m; sourceTree = "<group>"; };
+		154151B6262687A200B88221 /* YYIInputView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIInputView.xib; sourceTree = "<group>"; };
+		154151BD26268D5C00B88221 /* YYIKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardView.h; sourceTree = "<group>"; };
+		154151BE26268D5C00B88221 /* YYIKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardView.m; sourceTree = "<group>"; };
+		154278BC26452B9D00675860 /* YYIPasteboardCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardCell.h; sourceTree = "<group>"; };
+		154278BD26452B9D00675860 /* YYIPasteboardCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardCell.m; sourceTree = "<group>"; };
+		154278BE26452B9D00675860 /* YYIPasteboardCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIPasteboardCell.xib; sourceTree = "<group>"; };
+		1544F29D2699798D00403BDD /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
+		1544F2DA269984BD00403BDD /* UIColor+YYIColorStandard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+YYIColorStandard.h"; sourceTree = "<group>"; };
+		1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+YYIColorStandard.m"; sourceTree = "<group>"; };
+		15489302262ADE4A00CF8672 /* SpecificSymbol.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SpecificSymbol.plist; sourceTree = "<group>"; };
+		1553171F2643DC73009EA7C4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1553172D2643EC1E009EA7C4 /* YYIKeyboardSettingCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSettingCell.h; sourceTree = "<group>"; };
+		1553172E2643EC1E009EA7C4 /* YYIKeyboardSettingCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSettingCell.m; sourceTree = "<group>"; };
+		1553172F2643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardSettingCell.xib; sourceTree = "<group>"; };
+		15566E6D2631283100311E62 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		155974C92669BA35006D3F21 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		155A6033262D287300951DC3 /* YYINumKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYINumKeyboardView.h; sourceTree = "<group>"; };
+		155A6034262D287300951DC3 /* YYINumKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYINumKeyboardView.m; sourceTree = "<group>"; };
+		155A6038262D2A1900951DC3 /* NineNumber.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = NineNumber.plist; sourceTree = "<group>"; };
+		155A603C262D340100951DC3 /* YYISymbolKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISymbolKeyboardView.h; sourceTree = "<group>"; };
+		155A603D262D340100951DC3 /* YYISymbolKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISymbolKeyboardView.m; sourceTree = "<group>"; };
+		155A6041262D51CF00951DC3 /* EmojiList.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = EmojiList.plist; sourceTree = "<group>"; };
+		155A606D262D5BB700951DC3 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		155A607E262D7D2A00951DC3 /* YYIKeyboardSettingViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSettingViewController.h; sourceTree = "<group>"; };
+		155A607F262D7D2A00951DC3 /* YYIKeyboardSettingViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSettingViewController.m; sourceTree = "<group>"; };
+		155A6083262D818400951DC3 /* YYIInputViewToolBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIInputViewToolBar.h; sourceTree = "<group>"; };
+		155A6084262D818400951DC3 /* YYIInputViewToolBar.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIInputViewToolBar.m; sourceTree = "<group>"; };
+		155A6088262D819100951DC3 /* YYIInputViewToolBar.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIInputViewToolBar.xib; sourceTree = "<group>"; };
+		155A608C262D838600951DC3 /* YYIKeyboardOperationEnum.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardOperationEnum.h; sourceTree = "<group>"; };
+		155A608F262D88BE00951DC3 /* YYIOperationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIOperationViewController.h; sourceTree = "<group>"; };
+		155A6090262D88BE00951DC3 /* YYIOperationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIOperationViewController.m; sourceTree = "<group>"; };
+		156582F426465D9600AEB9E3 /* YYIShortcutPhraseViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIShortcutPhraseViewController.h; sourceTree = "<group>"; };
+		156582F526465D9600AEB9E3 /* YYIShortcutPhraseViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIShortcutPhraseViewController.m; sourceTree = "<group>"; };
+		156582F626465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIShortcutPhraseViewController.xib; sourceTree = "<group>"; };
+		156582FF26466AFD00AEB9E3 /* YYIShortcutPhraseCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIShortcutPhraseCell.h; sourceTree = "<group>"; };
+		1565830026466AFD00AEB9E3 /* YYIShortcutPhraseCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIShortcutPhraseCell.m; sourceTree = "<group>"; };
+		1565830126466AFD00AEB9E3 /* YYIShortcutPhraseCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIShortcutPhraseCell.xib; sourceTree = "<group>"; };
+		15658307264675A600AEB9E3 /* YYIEmojiViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIEmojiViewController.h; sourceTree = "<group>"; };
+		15658308264675A600AEB9E3 /* YYIEmojiViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIEmojiViewController.m; sourceTree = "<group>"; };
+		15662CCB2629871B00332E1A /* YYIVerticalScrollView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIVerticalScrollView.h; sourceTree = "<group>"; };
+		15662CCC2629871B00332E1A /* YYIVerticalScrollView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIVerticalScrollView.m; sourceTree = "<group>"; };
+		1593743026E1FF55000215F1 /* YYIBubbleView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIBubbleView.h; sourceTree = "<group>"; };
+		1593743126E1FF55000215F1 /* YYIBubbleView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIBubbleView.m; sourceTree = "<group>"; };
+		1593743526E1FF61000215F1 /* YYIBubbleView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIBubbleView.xib; sourceTree = "<group>"; };
+		1593743926E209C3000215F1 /* YYIBubbleActionDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIBubbleActionDelegate.h; sourceTree = "<group>"; };
+		1593ABE32643EE9E00420B10 /* YYIKeyboardSettingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardSettingViewController.xib; sourceTree = "<group>"; };
+		1593ABE72643F11C00420B10 /* YYIKeyboardSettingModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSettingModel.h; sourceTree = "<group>"; };
+		1593ABE82643F11C00420B10 /* YYIKeyboardSettingModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSettingModel.m; sourceTree = "<group>"; };
+		1599FE6226528F09008B5D5E /* YYICandidateWordsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYICandidateWordsView.xib; sourceTree = "<group>"; };
+		15A0243D2678952200325803 /* YYIAgreementVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIAgreementVC.h; sourceTree = "<group>"; };
+		15A0243E2678952200325803 /* YYIAgreementVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIAgreementVC.m; sourceTree = "<group>"; };
+		15A0243F2678952200325803 /* YYIAgreementVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIAgreementVC.xib; sourceTree = "<group>"; };
+		15A0244B2678A26400325803 /* YYIWebVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIWebVC.h; sourceTree = "<group>"; };
+		15A0244C2678A26400325803 /* YYIWebVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIWebVC.m; sourceTree = "<group>"; };
+		15A0244D2678A26400325803 /* YYIWebVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIWebVC.xib; sourceTree = "<group>"; };
+		15A3A064262935AF005A7A4C /* YYICandidateWordCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateWordCell.h; sourceTree = "<group>"; };
+		15A3A065262935AF005A7A4C /* YYICandidateWordCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYICandidateWordCell.m; sourceTree = "<group>"; };
+		15A3A066262935AF005A7A4C /* YYICandidateWordCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYICandidateWordCell.xib; sourceTree = "<group>"; };
+		15A6A52C2632AFD20012CDFD /* YYIPasteboardMonitor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardMonitor.h; sourceTree = "<group>"; };
+		15A6A52D2632AFD20012CDFD /* YYIPasteboardMonitor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardMonitor.m; sourceTree = "<group>"; };
+		15B9E9D226B3EBAE00CFF91A /* YYIKeyboardType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardType.h; sourceTree = "<group>"; };
+		15C4A1362654BE5700C49305 /* YYIHorizontalScrollViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIHorizontalScrollViewCell.h; sourceTree = "<group>"; };
+		15C4A1372654BE5700C49305 /* YYIHorizontalScrollViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIHorizontalScrollViewCell.m; sourceTree = "<group>"; };
+		15C4A1382654BE5700C49305 /* YYIHorizontalScrollViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIHorizontalScrollViewCell.xib; sourceTree = "<group>"; };
+		15C4A13F2654C1A700C49305 /* YYIEmojiViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = YYIEmojiViewController.xib; sourceTree = "<group>"; };
+		15CA0B76262EBB4900420149 /* AppDelegate+SchemeHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "AppDelegate+SchemeHandler.h"; sourceTree = "<group>"; };
+		15CA0B77262EBB4900420149 /* AppDelegate+SchemeHandler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "AppDelegate+SchemeHandler.m"; sourceTree = "<group>"; };
+		15CA0B7E262EC2BB00420149 /* YYIKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YYIKeyboard.entitlements; sourceTree = "<group>"; };
+		15CA0B81262EC2D800420149 /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
+		15CF909F2648E403006A14ED /* YYINavViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYINavViewController.h; sourceTree = "<group>"; };
+		15CF90A02648E403006A14ED /* YYINavViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYINavViewController.m; sourceTree = "<group>"; };
+		15D1DEF42627D43700F97192 /* YYISymbolManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYISymbolManager.h; sourceTree = "<group>"; };
+		15D1DEF62627D43700F97192 /* YYISymbolManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYISymbolManager.m; sourceTree = "<group>"; };
+		15D1DEF72627D43700F97192 /* YYISymbolsModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYISymbolsModel.h; sourceTree = "<group>"; };
+		15D1DEF92627D43700F97192 /* YYISymbolsModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYISymbolsModel.m; sourceTree = "<group>"; };
+		15D1DF1226280A5600F97192 /* FullChinese.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = FullChinese.plist; sourceTree = "<group>"; };
+		15D1DF3926282FA900F97192 /* YYIInputPreviewView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIInputPreviewView.h; sourceTree = "<group>"; };
+		15D1DF3A26282FA900F97192 /* YYIInputPreviewView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIInputPreviewView.m; sourceTree = "<group>"; };
+		15D1DF3F2628386700F97192 /* YYICandidateWordsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateWordsView.h; sourceTree = "<group>"; };
+		15D1DF402628386700F97192 /* YYICandidateWordsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYICandidateWordsView.m; sourceTree = "<group>"; };
+		15DC0B29264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardLayoutSettingVC.h; sourceTree = "<group>"; };
+		15DC0B2A264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardLayoutSettingVC.m; sourceTree = "<group>"; };
+		15DC0B2B264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardLayoutSettingVC.xib; sourceTree = "<group>"; };
+		15DE69F526295FE600BBB42A /* YYINineGridView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYINineGridView.h; sourceTree = "<group>"; };
+		15DE69F626295FE600BBB42A /* YYINineGridView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYINineGridView.m; sourceTree = "<group>"; };
+		15E0974826DF2A5500B19DB5 /* NineChineseWithSwitchKey.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = NineChineseWithSwitchKey.plist; sourceTree = "<group>"; };
+		15E0975026DF575900B19DB5 /* YYIFullKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIFullKeyboardView.h; sourceTree = "<group>"; };
+		15E0975126DF575900B19DB5 /* YYIFullKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIFullKeyboardView.m; sourceTree = "<group>"; };
+		15E0975526DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = FullChineseWithSwitchKey.plist; sourceTree = "<group>"; };
+		15E4597C278D328600E09311 /* YYICandidateActionButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateActionButton.h; sourceTree = "<group>"; };
+		15E4597D278D328600E09311 /* YYICandidateActionButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYICandidateActionButton.m; sourceTree = "<group>"; };
+		15EC630426E0E7A200A27542 /* YYIStatusBarView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIStatusBarView.h; sourceTree = "<group>"; };
+		15EC630526E0E7A200A27542 /* YYIStatusBarView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIStatusBarView.m; sourceTree = "<group>"; };
+		15EC630926E0E7AF00A27542 /* YYIStatusBarView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIStatusBarView.xib; sourceTree = "<group>"; };
+		15EFC2AF2653B88000F65D85 /* YYICandidateWordsExpandView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateWordsExpandView.h; sourceTree = "<group>"; };
+		15EFC2B02653B88000F65D85 /* YYICandidateWordsExpandView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYICandidateWordsExpandView.m; sourceTree = "<group>"; };
+		15EFC2B42653B88A00F65D85 /* YYICandidateWordsExpandView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYICandidateWordsExpandView.xib; sourceTree = "<group>"; };
+		15EFC2B82653BFAB00F65D85 /* YYICandidateWordsDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateWordsDelegate.h; sourceTree = "<group>"; };
+		15EFC2BB2653D58000F65D85 /* YYICandidateCollectionViewLayout.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYICandidateCollectionViewLayout.m; sourceTree = "<group>"; };
+		15EFC2BC2653D58100F65D85 /* YYICandidateCollectionViewLayout.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYICandidateCollectionViewLayout.h; sourceTree = "<group>"; };
+		15EFC2D62653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYIProposedAligmentFlowLayout.h; sourceTree = "<group>"; };
+		15EFC2D72653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYIProposedAligmentFlowLayout.m; sourceTree = "<group>"; };
+		15F3619D263542DC00F8CBE2 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
+		15F876EF262FF0AE004119CE /* YYIHorizontalScrollView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIHorizontalScrollView.h; sourceTree = "<group>"; };
+		15F876F0262FF0AE004119CE /* YYIHorizontalScrollView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIHorizontalScrollView.m; sourceTree = "<group>"; };
+		15FB86902649232D002B5C04 /* YYISwitchSettingCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYISwitchSettingCell.h; sourceTree = "<group>"; };
+		15FB86912649232D002B5C04 /* YYISwitchSettingCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISwitchSettingCell.m; sourceTree = "<group>"; };
+		15FB86922649232D002B5C04 /* YYISwitchSettingCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYISwitchSettingCell.xib; sourceTree = "<group>"; };
+		15FB86972649243C002B5C04 /* YYIInputSettingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIInputSettingVC.h; sourceTree = "<group>"; };
+		15FB86982649243C002B5C04 /* YYIInputSettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIInputSettingVC.m; sourceTree = "<group>"; };
+		15FB86992649243C002B5C04 /* YYIInputSettingVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIInputSettingVC.xib; sourceTree = "<group>"; };
+		15FBD9BE2636A53500415D2F /* YYIKeyboardGuideVC.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardGuideVC.m; sourceTree = "<group>"; };
+		15FBD9BF2636A53500415D2F /* YYIKeyboardGuideVC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardGuideVC.h; sourceTree = "<group>"; };
+		263CBB9341A56918D28549CA /* Pods-YYIKeyboard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YYIKeyboard.debug.xcconfig"; path = "Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard.debug.xcconfig"; sourceTree = "<group>"; };
+		31F6AD193E2A113B3D4DBFB4 /* Pods-Keyboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keyboard.release.xcconfig"; path = "Target Support Files/Pods-Keyboard/Pods-Keyboard.release.xcconfig"; sourceTree = "<group>"; };
+		3D7997190B420E893301CB86 /* Pods-Keyboard.qarelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keyboard.qarelease.xcconfig"; path = "Target Support Files/Pods-Keyboard/Pods-Keyboard.qarelease.xcconfig"; sourceTree = "<group>"; };
+		62233A6698D1B159A12FC04A /* libPods-YYIKeyboard.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-YYIKeyboard.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6294646251C8DDC9BACD78DC /* Pods-YYIKeyboard.qarelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-YYIKeyboard.qarelease.xcconfig"; path = "Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard.qarelease.xcconfig"; sourceTree = "<group>"; };
+		D29D0B575F2CB835766AA824 /* libPods-Keyboard.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Keyboard.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D927715D4654AC2AF9DA02AD /* Pods-Keyboard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Keyboard.debug.xcconfig"; path = "Target Support Files/Pods-Keyboard/Pods-Keyboard.debug.xcconfig"; sourceTree = "<group>"; };
+		EBC97DE42F4F013F00548DA8 /* NSObject+YYIJsonToModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSObject+YYIJsonToModel.h"; sourceTree = "<group>"; };
+		EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSObject+YYIJsonToModel.m"; sourceTree = "<group>"; };
+		EBC97DEA2F4F013F00548DA8 /* UIColor+YYIColor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+YYIColor.h"; sourceTree = "<group>"; };
+		EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+YYIColor.m"; sourceTree = "<group>"; };
+		EBC97DF02F4F013F00548DA8 /* UIPasteboard+Search.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIPasteboard+Search.h"; sourceTree = "<group>"; };
+		EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIPasteboard+Search.m"; sourceTree = "<group>"; };
+		EBC97DF62F4F013F00548DA8 /* YYIPasteboardStorageModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardStorageModel.h; sourceTree = "<group>"; };
+		EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYIPasteboardStorageModel.mm; sourceTree = "<group>"; };
+		EBC97DF82F4F013F00548DA8 /* YYIPasteboardStorageModel+WCTTableCoding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "YYIPasteboardStorageModel+WCTTableCoding.h"; sourceTree = "<group>"; };
+		EBC97E002F4F013F00548DA8 /* YYIDataBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIDataBase.h; sourceTree = "<group>"; };
+		EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYIDataBase.mm; sourceTree = "<group>"; };
+		EBC97E022F4F013F00548DA8 /* YYILocalStorageManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYILocalStorageManager.h; sourceTree = "<group>"; };
+		EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYILocalStorageManager.mm; sourceTree = "<group>"; };
+		EBC97E0D2F4F013F00548DA8 /* YYIEmptyView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIEmptyView.h; sourceTree = "<group>"; };
+		EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIEmptyView.m; sourceTree = "<group>"; };
+		EBC97E0F2F4F013F00548DA8 /* YYIGradientButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIGradientButton.h; sourceTree = "<group>"; };
+		EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIGradientButton.m; sourceTree = "<group>"; };
+		EBC97E112F4F013F00548DA8 /* YYIGradientView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIGradientView.h; sourceTree = "<group>"; };
+		EBC97E122F4F013F00548DA8 /* YYIGradientView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIGradientView.m; sourceTree = "<group>"; };
+		EBC97E132F4F013F00548DA8 /* YYIXibView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIXibView.h; sourceTree = "<group>"; };
+		EBC97E142F4F013F00548DA8 /* YYIXibView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIXibView.m; sourceTree = "<group>"; };
+		EBC97E152F4F013F00548DA8 /* HUDManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HUDManager.h; sourceTree = "<group>"; };
+		EBC97E162F4F013F00548DA8 /* HUDManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HUDManager.m; sourceTree = "<group>"; };
+		EBC97E1A2F4F013F00548DA8 /* YYICommonHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICommonHeader.h; sourceTree = "<group>"; };
+		EBC97E1D2F4F013F00548DA8 /* YYIGroupFileManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIGroupFileManager.h; sourceTree = "<group>"; };
+		EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIGroupFileManager.m; sourceTree = "<group>"; };
+		EBC97E1F2F4F013F00548DA8 /* YYITimerManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYITimerManager.h; sourceTree = "<group>"; };
+		EBC97E202F4F013F00548DA8 /* YYITimerManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYITimerManager.m; sourceTree = "<group>"; };
+		EBC97E212F4F013F00548DA8 /* YYIKBSettingModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKBSettingModel.h; sourceTree = "<group>"; };
+		EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKBSettingModel.m; sourceTree = "<group>"; };
+		EBC97E272F4F013F00548DA8 /* NSString+YYIHepler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSString+YYIHepler.h"; sourceTree = "<group>"; };
+		EBC97E282F4F013F00548DA8 /* NSString+YYIHepler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSString+YYIHepler.m"; sourceTree = "<group>"; };
+		EBCA00012F4F013F00548DA8 /* YYIPhraseStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPhraseStore.h; sourceTree = "<group>"; };
+		EBCA00022F4F013F00548DA8 /* YYIPhraseStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPhraseStore.m; sourceTree = "<group>"; };
+		EBCB00022F4F013F00548DA8 /* YYIPrivacyMode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPrivacyMode.h; sourceTree = "<group>"; };
+		EBCB00032F4F013F00548DA8 /* YYIPrivacyManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPrivacyManager.h; sourceTree = "<group>"; };
+		EBCB00042F4F013F00548DA8 /* YYIPrivacyManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPrivacyManager.m; sourceTree = "<group>"; };
+		EBCB00072F4F013F00548DA8 /* YYIPrivacySettingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPrivacySettingVC.h; sourceTree = "<group>"; };
+		EBCB00082F4F013F00548DA8 /* YYIPrivacySettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPrivacySettingVC.m; sourceTree = "<group>"; };
+		EBCB000A2F4F013F00548DA8 /* YYIOtherSettingVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIOtherSettingVC.h; sourceTree = "<group>"; };
+		EBCB000B2F4F013F00548DA8 /* YYIOtherSettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIOtherSettingVC.m; sourceTree = "<group>"; };
+		F8DD88F4267AF906001826FD /* YYIAboutUsVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIAboutUsVC.h; sourceTree = "<group>"; };
+		F8DD88F5267AF906001826FD /* YYIAboutUsVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIAboutUsVC.m; sourceTree = "<group>"; };
+		F8DD88F6267AF906001826FD /* YYIAboutUsVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIAboutUsVC.xib; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		150AC77F2625270A00307B1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				485632AF8BA7F342CE4B2B3E /* libPods-YYIKeyboard.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		150AC7A22625280E00307B1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7B576E7CCBBF3D4618BAE2B /* libPods-Keyboard.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1509663526450C4800888907 /* Pasteboard */ = {
+			isa = PBXGroup;
+			children = (
+				150966272645051A00888907 /* YYIPasteboardViewController.h */,
+				150966282645051A00888907 /* YYIPasteboardViewController.m */,
+				150966292645051A00888907 /* YYIPasteboardViewController.xib */,
+				154278BC26452B9D00675860 /* YYIPasteboardCell.h */,
+				154278BD26452B9D00675860 /* YYIPasteboardCell.m */,
+				154278BE26452B9D00675860 /* YYIPasteboardCell.xib */,
+			);
+			path = Pasteboard;
+			sourceTree = "<group>";
+		};
+		150AC7792625270A00307B1D = {
+			isa = PBXGroup;
+			children = (
+				EBC97E2B2F4F013F00548DA8 /* Common */,
+				1544F29C2699795A00403BDD /* ShareResources */,
+				150AC7842625270A00307B1D /* YYIKeyboard */,
+				150AC7A62625280E00307B1D /* Keyboard */,
+				150AC7832625270A00307B1D /* Products */,
+				E952103E6161A3D29A7CF035 /* Pods */,
+				2130F8E2BCA443F44501B0BA /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		150AC7832625270A00307B1D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				150AC7822625270A00307B1D /* YYIKeyboard.app */,
+				150AC7A52625280E00307B1D /* Keyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		150AC7842625270A00307B1D /* YYIKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				150AC7972625270B00307B1D /* main.m */,
+				150AC7932625270B00307B1D /* LaunchScreen.storyboard */,
+				150AC7962625270B00307B1D /* Info.plist */,
+				150AC7912625270B00307B1D /* Assets.xcassets */,
+				15CA0B7E262EC2BB00420149 /* YYIKeyboard.entitlements */,
+				155A606D262D5BB700951DC3 /* Settings.bundle */,
+				15F361992635429C00F8CBE2 /* AppDelegate */,
+				15A0243C2678950400325803 /* Guide */,
+				15378B31264919F9009CD969 /* Setting */,
+				15A0244A2678A22600325803 /* Web */,
+				15BC04C22679CBAE00B908DB /* Root */,
+				15B62024264D478C00450F19 /* Categories */,
+			);
+			path = YYIKeyboard;
+			sourceTree = "<group>";
+		};
+		150AC7A62625280E00307B1D /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				15CA0B81262EC2D800420149 /* Keyboard.entitlements */,
+				150AC7A72625280E00307B1D /* YYIKeyboardViewController.h */,
+				150AC7A82625280E00307B1D /* YYIKeyboardViewController.m */,
+				15A6A52C2632AFD20012CDFD /* YYIPasteboardMonitor.h */,
+				15A6A52D2632AFD20012CDFD /* YYIPasteboardMonitor.m */,
+				1537254727CF58A600E8D965 /* YYIKeyboardLocalStorage.h */,
+				1537254827CF58A600E8D965 /* YYIKeyboardLocalStorage.m */,
+				150C841E26DE00C5005E1511 /* InputView */,
+				15EC62FB26E0E35E00A27542 /* Categories */,
+				15EC62FA26E0E33E00A27542 /* Enum */,
+				15EC62F526E0E32600A27542 /* Guide */,
+				15CBB33D262E81BD00D5F3BA /* OperationViews */,
+				15A3A16426295B19005A7A4C /* KeyboardViews */,
+				15D1DEF32627D41A00F97192 /* Model */,
+				155A602D262D1D1900951DC3 /* Views */,
+				150AC7AA2625280E00307B1D /* Info.plist */,
+				155A6030262D1D6800951DC3 /* Resources */,
+				1553171F2643DC73009EA7C4 /* Assets.xcassets */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		150C841E26DE00C5005E1511 /* InputView */ = {
+			isa = PBXGroup;
+			children = (
+				1517314E27D1DD6F002DF0AE /* YYIInputView+Keyboard.h */,
+				1517314F27D1DD6F002DF0AE /* YYIInputView+Keyboard.m */,
+				154151B12626878B00B88221 /* YYIInputView.h */,
+				154151B22626878B00B88221 /* YYIInputView.m */,
+				154151B6262687A200B88221 /* YYIInputView.xib */,
+				150C842126DE0117005E1511 /* YYIKeyboardContainer.h */,
+				150C842226DE0117005E1511 /* YYIKeyboardContainer.m */,
+				150C842626DE0146005E1511 /* YYIOperationContainerView.h */,
+				150C842726DE0146005E1511 /* YYIOperationContainerView.m */,
+				15EC630426E0E7A200A27542 /* YYIStatusBarView.h */,
+				15EC630526E0E7A200A27542 /* YYIStatusBarView.m */,
+				15EC630926E0E7AF00A27542 /* YYIStatusBarView.xib */,
+				1593742F26E1FF27000215F1 /* Bubble */,
+				15CBB340262E81E600D5F3BA /* ToolBars */,
+			);
+			path = InputView;
+			sourceTree = "<group>";
+		};
+		151C59332629343C00D454BF /* Candidate */ = {
+			isa = PBXGroup;
+			children = (
+				15D1DF3F2628386700F97192 /* YYICandidateWordsView.h */,
+				15D1DF402628386700F97192 /* YYICandidateWordsView.m */,
+				1599FE6226528F09008B5D5E /* YYICandidateWordsView.xib */,
+				15A3A064262935AF005A7A4C /* YYICandidateWordCell.h */,
+				15A3A065262935AF005A7A4C /* YYICandidateWordCell.m */,
+				15A3A066262935AF005A7A4C /* YYICandidateWordCell.xib */,
+				15EFC2AF2653B88000F65D85 /* YYICandidateWordsExpandView.h */,
+				15EFC2B02653B88000F65D85 /* YYICandidateWordsExpandView.m */,
+				15EFC2B42653B88A00F65D85 /* YYICandidateWordsExpandView.xib */,
+				15EFC2BC2653D58100F65D85 /* YYICandidateCollectionViewLayout.h */,
+				15EFC2BB2653D58000F65D85 /* YYICandidateCollectionViewLayout.m */,
+				15EFC2B82653BFAB00F65D85 /* YYICandidateWordsDelegate.h */,
+				15E4597C278D328600E09311 /* YYICandidateActionButton.h */,
+				15E4597D278D328600E09311 /* YYICandidateActionButton.m */,
+			);
+			path = Candidate;
+			sourceTree = "<group>";
+		};
+		15378B31264919F9009CD969 /* Setting */ = {
+			isa = PBXGroup;
+			children = (
+				15378B242649101B009CD969 /* YYISettingVC.h */,
+				15378B252649101B009CD969 /* YYISettingVC.m */,
+				15378B262649101B009CD969 /* YYISettingVC.xib */,
+				15378B3226491A35009CD969 /* YYISettingCell.h */,
+				15378B3326491A35009CD969 /* YYISettingCell.m */,
+				15378B3426491A35009CD969 /* YYISettingCell.xib */,
+				15FB86902649232D002B5C04 /* YYISwitchSettingCell.h */,
+				15FB86912649232D002B5C04 /* YYISwitchSettingCell.m */,
+				15FB86922649232D002B5C04 /* YYISwitchSettingCell.xib */,
+				15FB86972649243C002B5C04 /* YYIInputSettingVC.h */,
+				15FB86982649243C002B5C04 /* YYIInputSettingVC.m */,
+				15FB86992649243C002B5C04 /* YYIInputSettingVC.xib */,
+				EBCB00072F4F013F00548DA8 /* YYIPrivacySettingVC.h */,
+				EBCB00082F4F013F00548DA8 /* YYIPrivacySettingVC.m */,
+				EBCB000A2F4F013F00548DA8 /* YYIOtherSettingVC.h */,
+				EBCB000B2F4F013F00548DA8 /* YYIOtherSettingVC.m */,
+				F8DD88F4267AF906001826FD /* YYIAboutUsVC.h */,
+				F8DD88F5267AF906001826FD /* YYIAboutUsVC.m */,
+				F8DD88F6267AF906001826FD /* YYIAboutUsVC.xib */,
+				151F8B7327D9D1D3004FA0BB /* YYIKeyboardSetting.h */,
+				151F8B7427D9D1D4004FA0BB /* YYIKeyboardSetting.m */,
+				151F8B7527D9D1D4004FA0BB /* YYIKeyboardSetting.xib */,
+				151D930B27DAFA4D00C0A3B1 /* YYISlider.h */,
+				151D930C27DAFA4D00C0A3B1 /* YYISlider.m */,
+			);
+			path = Setting;
+			sourceTree = "<group>";
+		};
+		1544F29C2699795A00403BDD /* ShareResources */ = {
+			isa = PBXGroup;
+			children = (
+				1544F29D2699798D00403BDD /* Colors.xcassets */,
+				1544F2DA269984BD00403BDD /* UIColor+YYIColorStandard.h */,
+				1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */,
+			);
+			path = ShareResources;
+			sourceTree = "<group>";
+		};
+		1553172C2643EBFC009EA7C4 /* Setting */ = {
+			isa = PBXGroup;
+			children = (
+				155A607E262D7D2A00951DC3 /* YYIKeyboardSettingViewController.h */,
+				155A607F262D7D2A00951DC3 /* YYIKeyboardSettingViewController.m */,
+				1593ABE32643EE9E00420B10 /* YYIKeyboardSettingViewController.xib */,
+				1553172D2643EC1E009EA7C4 /* YYIKeyboardSettingCell.h */,
+				1553172E2643EC1E009EA7C4 /* YYIKeyboardSettingCell.m */,
+				1553172F2643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib */,
+				1593ABE72643F11C00420B10 /* YYIKeyboardSettingModel.h */,
+				1593ABE82643F11C00420B10 /* YYIKeyboardSettingModel.m */,
+				15DC0B29264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.h */,
+				15DC0B2A264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m */,
+				15DC0B2B264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib */,
+			);
+			path = Setting;
+			sourceTree = "<group>";
+		};
+		155A602D262D1D1900951DC3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				15EFC2D62653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.h */,
+				15EFC2D72653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.m */,
+				150AC81F262532E800307B1D /* YYIKeyButton.h */,
+				150AC820262532E800307B1D /* YYIKeyButton.m */,
+				15DE69F526295FE600BBB42A /* YYINineGridView.h */,
+				15DE69F626295FE600BBB42A /* YYINineGridView.m */,
+				15343B1D262AC17700E40AE3 /* YYIDividedLayoutView.h */,
+				15343B1C262AC17700E40AE3 /* YYIDividedLayoutView.m */,
+				15662CCB2629871B00332E1A /* YYIVerticalScrollView.h */,
+				15662CCC2629871B00332E1A /* YYIVerticalScrollView.m */,
+				15219BCF265C9DC500F81932 /* YYIVerticalScrollViewCell.h */,
+				15219BD0265C9DC500F81932 /* YYIVerticalScrollViewCell.m */,
+				15219BD1265C9DC500F81932 /* YYIVerticalScrollViewCell.xib */,
+				15F876EF262FF0AE004119CE /* YYIHorizontalScrollView.h */,
+				15F876F0262FF0AE004119CE /* YYIHorizontalScrollView.m */,
+				15C4A1362654BE5700C49305 /* YYIHorizontalScrollViewCell.h */,
+				15C4A1372654BE5700C49305 /* YYIHorizontalScrollViewCell.m */,
+				15C4A1382654BE5700C49305 /* YYIHorizontalScrollViewCell.xib */,
+				15E0975026DF575900B19DB5 /* YYIFullKeyboardView.h */,
+				15E0975126DF575900B19DB5 /* YYIFullKeyboardView.m */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		155A6030262D1D6800951DC3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				151F8B7127D9CA99004FA0BB /* 1317.caf */,
+				155A6041262D51CF00951DC3 /* EmojiList.plist */,
+				15D1DF1226280A5600F97192 /* FullChinese.plist */,
+				15E0975526DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist */,
+				15343B32262ACD2400E40AE3 /* FullEnglish.plist */,
+				152D69F026291BD100AF5428 /* NineChinese.plist */,
+				15E0974826DF2A5500B19DB5 /* NineChineseWithSwitchKey.plist */,
+				155A6038262D2A1900951DC3 /* NineNumber.plist */,
+				15489302262ADE4A00CF8672 /* SpecificSymbol.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		156582F326465D7F00AEB9E3 /* ShortcutPhrase */ = {
+			isa = PBXGroup;
+			children = (
+				156582F426465D9600AEB9E3 /* YYIShortcutPhraseViewController.h */,
+				156582F526465D9600AEB9E3 /* YYIShortcutPhraseViewController.m */,
+				156582F626465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib */,
+				156582FF26466AFD00AEB9E3 /* YYIShortcutPhraseCell.h */,
+				1565830026466AFD00AEB9E3 /* YYIShortcutPhraseCell.m */,
+				1565830126466AFD00AEB9E3 /* YYIShortcutPhraseCell.xib */,
+			);
+			path = ShortcutPhrase;
+			sourceTree = "<group>";
+		};
+		156583062646758300AEB9E3 /* Emoji */ = {
+			isa = PBXGroup;
+			children = (
+				15658307264675A600AEB9E3 /* YYIEmojiViewController.h */,
+				15658308264675A600AEB9E3 /* YYIEmojiViewController.m */,
+				15C4A13F2654C1A700C49305 /* YYIEmojiViewController.xib */,
+			);
+			path = Emoji;
+			sourceTree = "<group>";
+		};
+		1593742F26E1FF27000215F1 /* Bubble */ = {
+			isa = PBXGroup;
+			children = (
+				1593743026E1FF55000215F1 /* YYIBubbleView.h */,
+				1593743126E1FF55000215F1 /* YYIBubbleView.m */,
+				1593743526E1FF61000215F1 /* YYIBubbleView.xib */,
+				1593743926E209C3000215F1 /* YYIBubbleActionDelegate.h */,
+				152D055B26E5DFC800EBC16A /* YYITapBubbleView.h */,
+				152D055C26E5DFC800EBC16A /* YYITapBubbleView.m */,
+				152D056026E6015000EBC16A /* YYILongPressBubbleView.h */,
+				152D056126E6015000EBC16A /* YYILongPressBubbleView.m */,
+				152D056526E6145500EBC16A /* YYISwipeUpBubbleView.h */,
+				152D056626E6145500EBC16A /* YYISwipeUpBubbleView.m */,
+			);
+			path = Bubble;
+			sourceTree = "<group>";
+		};
+		15A0243C2678950400325803 /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+				15FBD9BF2636A53500415D2F /* YYIKeyboardGuideVC.h */,
+				15FBD9BE2636A53500415D2F /* YYIKeyboardGuideVC.m */,
+				15A0243D2678952200325803 /* YYIAgreementVC.h */,
+				15A0243E2678952200325803 /* YYIAgreementVC.m */,
+				15A0243F2678952200325803 /* YYIAgreementVC.xib */,
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
+		15A0244A2678A22600325803 /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				15A0244B2678A26400325803 /* YYIWebVC.h */,
+				15A0244C2678A26400325803 /* YYIWebVC.m */,
+				15A0244D2678A26400325803 /* YYIWebVC.xib */,
+			);
+			path = Web;
+			sourceTree = "<group>";
+		};
+		15A3A16426295B19005A7A4C /* KeyboardViews */ = {
+			isa = PBXGroup;
+			children = (
+				151F8B6F27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.h */,
+				151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */,
+				154151BD26268D5C00B88221 /* YYIKeyboardView.h */,
+				154151BE26268D5C00B88221 /* YYIKeyboardView.m */,
+				152D69EB26291AF200AF5428 /* YYIChineseNineKeyboardView.h */,
+				152D69EC26291AF200AF5428 /* YYIChineseNineKeyboardView.m */,
+				150AC81A2625313000307B1D /* YYIChineseFullKeyboardView.h */,
+				150AC81B2625313000307B1D /* YYIChineseFullKeyboardView.m */,
+				15343B2D262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.h */,
+				15343B2E262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m */,
+				155A6033262D287300951DC3 /* YYINumKeyboardView.h */,
+				155A6034262D287300951DC3 /* YYINumKeyboardView.m */,
+				155A603C262D340100951DC3 /* YYISymbolKeyboardView.h */,
+				155A603D262D340100951DC3 /* YYISymbolKeyboardView.m */,
+				151832512630111000209E97 /* YYISymbolKeyboardCell.h */,
+				151832522630111000209E97 /* YYISymbolKeyboardCell.m */,
+				151832532630111000209E97 /* YYISymbolKeyboardCell.xib */,
+			);
+			path = KeyboardViews;
+			sourceTree = "<group>";
+		};
+		15B62024264D478C00450F19 /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				15393B1D263BA50C00BC0BFA /* UIApplication+Navigation.h */,
+				15393B1E263BA50C00BC0BFA /* UIApplication+Navigation.m */,
+			);
+			path = Categories;
+			sourceTree = "<group>";
+		};
+		15BC04C22679CBAE00B908DB /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				15CF909F2648E403006A14ED /* YYINavViewController.h */,
+				15CF90A02648E403006A14ED /* YYINavViewController.m */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+		15CBB33D262E81BD00D5F3BA /* OperationViews */ = {
+			isa = PBXGroup;
+			children = (
+				155A608F262D88BE00951DC3 /* YYIOperationViewController.h */,
+				155A6090262D88BE00951DC3 /* YYIOperationViewController.m */,
+				156583062646758300AEB9E3 /* Emoji */,
+				156582F326465D7F00AEB9E3 /* ShortcutPhrase */,
+				1509663526450C4800888907 /* Pasteboard */,
+				1553172C2643EBFC009EA7C4 /* Setting */,
+			);
+			path = OperationViews;
+			sourceTree = "<group>";
+		};
+		15CBB340262E81E600D5F3BA /* ToolBars */ = {
+			isa = PBXGroup;
+			children = (
+				155A6083262D818400951DC3 /* YYIInputViewToolBar.h */,
+				155A6084262D818400951DC3 /* YYIInputViewToolBar.m */,
+				155A6088262D819100951DC3 /* YYIInputViewToolBar.xib */,
+				15D1DF3926282FA900F97192 /* YYIInputPreviewView.h */,
+				15D1DF3A26282FA900F97192 /* YYIInputPreviewView.m */,
+				151C59332629343C00D454BF /* Candidate */,
+			);
+			path = ToolBars;
+			sourceTree = "<group>";
+		};
+		15D1DEF32627D41A00F97192 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				15D1DEF42627D43700F97192 /* YYISymbolManager.h */,
+				15D1DEF62627D43700F97192 /* YYISymbolManager.m */,
+				15D1DEF72627D43700F97192 /* YYISymbolsModel.h */,
+				15D1DEF92627D43700F97192 /* YYISymbolsModel.m */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		15EC62F526E0E32600A27542 /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
+		15EC62FA26E0E33E00A27542 /* Enum */ = {
+			isa = PBXGroup;
+			children = (
+				150AC833262569D500307B1D /* YYIKeyActionEnum.h */,
+				155A608C262D838600951DC3 /* YYIKeyboardOperationEnum.h */,
+				15B9E9D226B3EBAE00CFF91A /* YYIKeyboardType.h */,
+			);
+			path = Enum;
+			sourceTree = "<group>";
+		};
+		15EC62FB26E0E35E00A27542 /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				15393B18263BA42100BC0BFA /* UIResponder+OpenURL.h */,
+				15393B19263BA42100BC0BFA /* UIResponder+OpenURL.m */,
+			);
+			path = Categories;
+			sourceTree = "<group>";
+		};
+		15F361992635429C00F8CBE2 /* AppDelegate */ = {
+			isa = PBXGroup;
+			children = (
+				150AC7852625270A00307B1D /* AppDelegate.h */,
+				150AC7862625270A00307B1D /* AppDelegate.m */,
+				15CA0B76262EBB4900420149 /* AppDelegate+SchemeHandler.h */,
+				15CA0B77262EBB4900420149 /* AppDelegate+SchemeHandler.m */,
+			);
+			path = AppDelegate;
+			sourceTree = "<group>";
+		};
+		2130F8E2BCA443F44501B0BA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				155974C92669BA35006D3F21 /* Security.framework */,
+				15566E6D2631283100311E62 /* PhotosUI.framework */,
+				62233A6698D1B159A12FC04A /* libPods-YYIKeyboard.a */,
+				D29D0B575F2CB835766AA824 /* libPods-Keyboard.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E952103E6161A3D29A7CF035 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				263CBB9341A56918D28549CA /* Pods-YYIKeyboard.debug.xcconfig */,
+				1081EC4BAE1854D62A0A1887 /* Pods-YYIKeyboard.release.xcconfig */,
+				6294646251C8DDC9BACD78DC /* Pods-YYIKeyboard.qarelease.xcconfig */,
+				D927715D4654AC2AF9DA02AD /* Pods-Keyboard.debug.xcconfig */,
+				31F6AD193E2A113B3D4DBFB4 /* Pods-Keyboard.release.xcconfig */,
+				3D7997190B420E893301CB86 /* Pods-Keyboard.qarelease.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		EBC97DF22F4F013F00548DA8 /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97DE42F4F013F00548DA8 /* NSObject+YYIJsonToModel.h */,
+				EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */,
+				EBC97DEA2F4F013F00548DA8 /* UIColor+YYIColor.h */,
+				EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */,
+				EBC97DF02F4F013F00548DA8 /* UIPasteboard+Search.h */,
+				EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */,
+			);
+			path = Categories;
+			sourceTree = "<group>";
+		};
+		EBC97DFF2F4F013F00548DA8 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97DF62F4F013F00548DA8 /* YYIPasteboardStorageModel.h */,
+				EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */,
+				EBC97DF82F4F013F00548DA8 /* YYIPasteboardStorageModel+WCTTableCoding.h */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		EBC97E062F4F013F00548DA8 /* LocalStorage */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97DFF2F4F013F00548DA8 /* Model */,
+				EBC97E002F4F013F00548DA8 /* YYIDataBase.h */,
+				EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */,
+				EBC97E022F4F013F00548DA8 /* YYILocalStorageManager.h */,
+				EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */,
+				EBCA00012F4F013F00548DA8 /* YYIPhraseStore.h */,
+				EBCA00022F4F013F00548DA8 /* YYIPhraseStore.m */,
+			);
+			path = LocalStorage;
+			sourceTree = "<group>";
+		};
+		EBCB00012F4F013F00548DA8 /* Privacy */ = {
+			isa = PBXGroup;
+			children = (
+				EBCB00022F4F013F00548DA8 /* YYIPrivacyMode.h */,
+				EBCB00032F4F013F00548DA8 /* YYIPrivacyManager.h */,
+				EBCB00042F4F013F00548DA8 /* YYIPrivacyManager.m */,
+			);
+			path = Privacy;
+			sourceTree = "<group>";
+		};
+		EBC97E192F4F013F00548DA8 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97E0D2F4F013F00548DA8 /* YYIEmptyView.h */,
+				EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */,
+				EBC97E0F2F4F013F00548DA8 /* YYIGradientButton.h */,
+				EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */,
+				EBC97E112F4F013F00548DA8 /* YYIGradientView.h */,
+				EBC97E122F4F013F00548DA8 /* YYIGradientView.m */,
+				EBC97E132F4F013F00548DA8 /* YYIXibView.h */,
+				EBC97E142F4F013F00548DA8 /* YYIXibView.m */,
+				EBC97E152F4F013F00548DA8 /* HUDManager.h */,
+				EBC97E162F4F013F00548DA8 /* HUDManager.m */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		EBC97E292F4F013F00548DA8 /* Classes */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97DF22F4F013F00548DA8 /* Categories */,
+				EBC97E062F4F013F00548DA8 /* LocalStorage */,
+				EBCB00012F4F013F00548DA8 /* Privacy */,
+				EBC97E192F4F013F00548DA8 /* Views */,
+				EBC97E1A2F4F013F00548DA8 /* YYICommonHeader.h */,
+				EBC97E1D2F4F013F00548DA8 /* YYIGroupFileManager.h */,
+				EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */,
+				EBC97E1F2F4F013F00548DA8 /* YYITimerManager.h */,
+				EBC97E202F4F013F00548DA8 /* YYITimerManager.m */,
+				EBC97E212F4F013F00548DA8 /* YYIKBSettingModel.h */,
+				EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */,
+				EBC97E272F4F013F00548DA8 /* NSString+YYIHepler.h */,
+				EBC97E282F4F013F00548DA8 /* NSString+YYIHepler.m */,
+			);
+			path = Classes;
+			sourceTree = "<group>";
+		};
+		EBC97E2B2F4F013F00548DA8 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				EBC97E292F4F013F00548DA8 /* Classes */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		150AC7812625270A00307B1D /* YYIKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 150AC79B2625270B00307B1D /* Build configuration list for PBXNativeTarget "YYIKeyboard" */;
+			buildPhases = (
+				A1B8F4B31D6076C8A6495861 /* [CP] Check Pods Manifest.lock */,
+				150AC77E2625270A00307B1D /* Sources */,
+				150AC77F2625270A00307B1D /* Frameworks */,
+				150AC7802625270A00307B1D /* Resources */,
+				150AC7B12625280E00307B1D /* Embed App Extensions */,
+				5B90FE8E14823A28FC3190A2 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				150AC7AC2625280E00307B1D /* PBXTargetDependency */,
+			);
+			name = YYIKeyboard;
+			productName = YYIKeyboard;
+			productReference = 150AC7822625270A00307B1D /* YYIKeyboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		150AC7A42625280E00307B1D /* Keyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 150AC7AE2625280E00307B1D /* Build configuration list for PBXNativeTarget "Keyboard" */;
+			buildPhases = (
+				D8E9AAB9D01288FE2574C153 /* [CP] Check Pods Manifest.lock */,
+				150AC7A12625280E00307B1D /* Sources */,
+				150AC7A22625280E00307B1D /* Frameworks */,
+				150AC7A32625280E00307B1D /* Resources */,
+				9E90B52578DA4E5C06EF4D12 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Keyboard;
+			productName = Keyboard;
+			productReference = 150AC7A52625280E00307B1D /* Keyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		150AC77A2625270A00307B1D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				CLASSPREFIX = YYI;
+				LastUpgradeCheck = 1240;
+				TargetAttributes = {
+					150AC7812625270A00307B1D = {
+						CreatedOnToolsVersion = 12.4;
+					};
+					150AC7A42625280E00307B1D = {
+						CreatedOnToolsVersion = 12.4;
+					};
+				};
+			};
+			buildConfigurationList = 150AC77D2625270A00307B1D /* Build configuration list for PBXProject "YYIKeyboard" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 150AC7792625270A00307B1D;
+			productRefGroup = 150AC7832625270A00307B1D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				150AC7812625270A00307B1D /* YYIKeyboard */,
+				150AC7A42625280E00307B1D /* Keyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		150AC7802625270A00307B1D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1544F29E2699798D00403BDD /* Colors.xcassets in Resources */,
+				15FB869B2649243D002B5C04 /* YYIInputSettingVC.xib in Resources */,
+				15A024412678952200325803 /* YYIAgreementVC.xib in Resources */,
+				152D69F126291BD100AF5428 /* NineChinese.plist in Resources */,
+				150AC7952625270B00307B1D /* LaunchScreen.storyboard in Resources */,
+				15378B3626491A35009CD969 /* YYISettingCell.xib in Resources */,
+				F8DD88F8267AF906001826FD /* YYIAboutUsVC.xib in Resources */,
+				15FB86942649232D002B5C04 /* YYISwitchSettingCell.xib in Resources */,
+				15A0244F2678A26400325803 /* YYIWebVC.xib in Resources */,
+				15378B282649101B009CD969 /* YYISettingVC.xib in Resources */,
+				150AC7922625270B00307B1D /* Assets.xcassets in Resources */,
+				155A606E262D5BB700951DC3 /* Settings.bundle in Resources */,
+				151F8B7727D9D1D4004FA0BB /* YYIKeyboardSetting.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		150AC7A32625280E00307B1D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15C4A13A2654BE5700C49305 /* YYIHorizontalScrollViewCell.xib in Resources */,
+				15DC0B2D264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib in Resources */,
+				151832552630111000209E97 /* YYISymbolKeyboardCell.xib in Resources */,
+				151F8B7227D9CA99004FA0BB /* 1317.caf in Resources */,
+				15343B33262ACD2400E40AE3 /* FullEnglish.plist in Resources */,
+				1593743626E1FF61000215F1 /* YYIBubbleView.xib in Resources */,
+				152D69F226291BD100AF5428 /* NineChinese.plist in Resources */,
+				1565830326466AFD00AEB9E3 /* YYIShortcutPhraseCell.xib in Resources */,
+				15489303262ADE4A00CF8672 /* SpecificSymbol.plist in Resources */,
+				1593ABE42643EE9E00420B10 /* YYIKeyboardSettingViewController.xib in Resources */,
+				15EFC2B52653B88A00F65D85 /* YYICandidateWordsExpandView.xib in Resources */,
+				154151B7262687A200B88221 /* YYIInputView.xib in Resources */,
+				15D1DF1326280A5600F97192 /* FullChinese.plist in Resources */,
+				154278C026452B9D00675860 /* YYIPasteboardCell.xib in Resources */,
+				1599FE6326528F09008B5D5E /* YYICandidateWordsView.xib in Resources */,
+				155A6089262D819100951DC3 /* YYIInputViewToolBar.xib in Resources */,
+				15EC630A26E0E7AF00A27542 /* YYIStatusBarView.xib in Resources */,
+				15E0974926DF2A5500B19DB5 /* NineChineseWithSwitchKey.plist in Resources */,
+				155317312643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib in Resources */,
+				155A6039262D2A1900951DC3 /* NineNumber.plist in Resources */,
+				1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */,
+				15A3A068262935AF005A7A4C /* YYICandidateWordCell.xib in Resources */,
+				155317202643DC73009EA7C4 /* Assets.xcassets in Resources */,
+				15C4A1402654C1A700C49305 /* YYIEmojiViewController.xib in Resources */,
+				156582F826465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib in Resources */,
+				15219BD3265C9DC500F81932 /* YYIVerticalScrollViewCell.xib in Resources */,
+				15E0975626DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist in Resources */,
+				155A6042262D51CF00951DC3 /* EmojiList.plist in Resources */,
+				1544F2A12699799100403BDD /* Colors.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5B90FE8E14823A28FC3190A2 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-YYIKeyboard/Pods-YYIKeyboard-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9E90B52578DA4E5C06EF4D12 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Keyboard/Pods-Keyboard-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Keyboard/Pods-Keyboard-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Keyboard/Pods-Keyboard-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A1B8F4B31D6076C8A6495861 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-YYIKeyboard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D8E9AAB9D01288FE2574C153 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Keyboard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		150AC77E2625270A00307B1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				151F8B7627D9D1D4004FA0BB /* YYIKeyboardSetting.m in Sources */,
+				151D930D27DAFA4D00C0A3B1 /* YYISlider.m in Sources */,
+				15378B3526491A35009CD969 /* YYISettingCell.m in Sources */,
+				15A0244E2678A26400325803 /* YYIWebVC.m in Sources */,
+				15CA0B78262EBB4900420149 /* AppDelegate+SchemeHandler.m in Sources */,
+				150AC7872625270A00307B1D /* AppDelegate.m in Sources */,
+				15A024402678952200325803 /* YYIAgreementVC.m in Sources */,
+				1544F2DC269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */,
+				15FB869A2649243C002B5C04 /* YYIInputSettingVC.m in Sources */,
+				EBCB00092F4F013F00548DA8 /* YYIPrivacySettingVC.m in Sources */,
+				EBCB000C2F4F013F00548DA8 /* YYIOtherSettingVC.m in Sources */,
+				EBCB00052F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */,
+				15FBD9C02636A53500415D2F /* YYIKeyboardGuideVC.m in Sources */,
+				15393B1F263BA50C00BC0BFA /* UIApplication+Navigation.m in Sources */,
+				15378B272649101B009CD969 /* YYISettingVC.m in Sources */,
+				150AC7982625270B00307B1D /* main.m in Sources */,
+				15FB86932649232D002B5C04 /* YYISwitchSettingCell.m in Sources */,
+				F8DD88F7267AF906001826FD /* YYIAboutUsVC.m in Sources */,
+				EBC97EF92F4F013F00548DA8 /* YYIXibView.m in Sources */,
+				EBC97EFA2F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */,
+				EBC97EFB2F4F013F00548DA8 /* YYIEmptyView.m in Sources */,
+				EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */,
+				EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */,
+				EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */,
+				EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
+				EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
+				EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */,
+				EBC97F092F4F013F00548DA8 /* YYIDataBase.mm in Sources */,
+				EBC97F0A2F4F013F00548DA8 /* HUDManager.m in Sources */,
+				EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
+				EBC97F0F2F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */,
+				EBC97F112F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */,
+				EBC97F152F4F013F00548DA8 /* NSString+YYIHepler.m in Sources */,
+				15CF90A12648E403006A14ED /* YYINavViewController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		150AC7A12625280E00307B1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1517315027D1DD6F002DF0AE /* YYIInputView+Keyboard.m in Sources */,
+				152D055D26E5DFC800EBC16A /* YYITapBubbleView.m in Sources */,
+				EBC97E832F4F013F00548DA8 /* YYIXibView.m in Sources */,
+				EBC97E842F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */,
+				EBC97E852F4F013F00548DA8 /* YYIEmptyView.m in Sources */,
+				EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */,
+				EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */,
+				EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */,
+				EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
+				EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
+				EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */,
+				EBC97E932F4F013F00548DA8 /* YYIDataBase.mm in Sources */,
+				EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
+				EBC97E992F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */,
+				EBC97E9B2F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */,
+				EBCA00042F4F013F00548DA8 /* YYIPhraseStore.m in Sources */,
+				EBCB00062F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */,
+				EBC97E9F2F4F013F00548DA8 /* NSString+YYIHepler.m in Sources */,
+				1565830226466AFD00AEB9E3 /* YYIShortcutPhraseCell.m in Sources */,
+				154278BF26452B9D00675860 /* YYIPasteboardCell.m in Sources */,
+				15393B1A263BA42100BC0BFA /* UIResponder+OpenURL.m in Sources */,
+				1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */,
+				154151B32626878B00B88221 /* YYIInputView.m in Sources */,
+				1544F2DD269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */,
+				15DC0B2C264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m in Sources */,
+				15343B20262AC17700E40AE3 /* YYIDividedLayoutView.m in Sources */,
+				155A6091262D88BE00951DC3 /* YYIOperationViewController.m in Sources */,
+				15EFC2BD2653D58100F65D85 /* YYICandidateCollectionViewLayout.m in Sources */,
+				1565830A264675A600AEB9E3 /* YYIEmojiViewController.m in Sources */,
+				150AC821262532E800307B1D /* YYIKeyButton.m in Sources */,
+				15F876F1262FF0AE004119CE /* YYIHorizontalScrollView.m in Sources */,
+				15A3A067262935AF005A7A4C /* YYICandidateWordCell.m in Sources */,
+				152D056726E6145500EBC16A /* YYISwipeUpBubbleView.m in Sources */,
+				15EFC2D82653DDFF00F65D85 /* YYIProposedAligmentFlowLayout.m in Sources */,
+				155A603E262D340100951DC3 /* YYISymbolKeyboardView.m in Sources */,
+				15D1DEFC2627D43700F97192 /* YYISymbolsModel.m in Sources */,
+				15219BD2265C9DC500F81932 /* YYIVerticalScrollViewCell.m in Sources */,
+				155A6085262D818400951DC3 /* YYIInputViewToolBar.m in Sources */,
+				151F8B7027D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m in Sources */,
+				15E4597E278D328600E09311 /* YYICandidateActionButton.m in Sources */,
+				15E0975226DF575900B19DB5 /* YYIFullKeyboardView.m in Sources */,
+				1593ABE92643F11C00420B10 /* YYIKeyboardSettingModel.m in Sources */,
+				15D1DF422628386700F97192 /* YYICandidateWordsView.m in Sources */,
+				15A6A52E2632AFD20012CDFD /* YYIPasteboardMonitor.m in Sources */,
+				15EFC2B12653B88000F65D85 /* YYICandidateWordsExpandView.m in Sources */,
+				15662CCD2629871B00332E1A /* YYIVerticalScrollView.m in Sources */,
+				156582F726465D9600AEB9E3 /* YYIShortcutPhraseViewController.m in Sources */,
+				15EC630626E0E7A300A27542 /* YYIStatusBarView.m in Sources */,
+				150AC7A92625280E00307B1D /* YYIKeyboardViewController.m in Sources */,
+				150C842326DE0117005E1511 /* YYIKeyboardContainer.m in Sources */,
+				155A6035262D287300951DC3 /* YYINumKeyboardView.m in Sources */,
+				1537254927CF58A600E8D965 /* YYIKeyboardLocalStorage.m in Sources */,
+				15D1DEFB2627D43700F97192 /* YYISymbolManager.m in Sources */,
+				150AC81C2625313000307B1D /* YYIChineseFullKeyboardView.m in Sources */,
+				152D69ED26291AF200AF5428 /* YYIChineseNineKeyboardView.m in Sources */,
+				15C4A1392654BE5700C49305 /* YYIHorizontalScrollViewCell.m in Sources */,
+				155A6080262D7D2A00951DC3 /* YYIKeyboardSettingViewController.m in Sources */,
+				151832542630111000209E97 /* YYISymbolKeyboardCell.m in Sources */,
+				15DE69F726295FE600BBB42A /* YYINineGridView.m in Sources */,
+				154151BF26268D5C00B88221 /* YYIKeyboardView.m in Sources */,
+				15D1DF3C26282FA900F97192 /* YYIInputPreviewView.m in Sources */,
+				155317302643EC1E009EA7C4 /* YYIKeyboardSettingCell.m in Sources */,
+				150C842826DE0146005E1511 /* YYIOperationContainerView.m in Sources */,
+				152D056226E6015000EBC16A /* YYILongPressBubbleView.m in Sources */,
+				1593743226E1FF55000215F1 /* YYIBubbleView.m in Sources */,
+				15343B2F262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		150AC7AC2625280E00307B1D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 150AC7A42625280E00307B1D /* Keyboard */;
+			targetProxy = 150AC7AB2625280E00307B1D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		150AC7932625270B00307B1D /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				150AC7942625270B00307B1D /* Base */,
+				15F3619D263542DC00F8CBE2 /* zh-Hans */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		150AC7992625270B00307B1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "-w";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		150AC79A2625270B00307B1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = "-w";
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		150AC79C2625270B00307B1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 263CBB9341A56918D28549CA /* Pods-YYIKeyboard.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/YYIKeyboard",
+				);
+				INFOPLIST_FILE = YYIKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		150AC79D2625270B00307B1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1081EC4BAE1854D62A0A1887 /* Pods-YYIKeyboard.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/YYIKeyboard",
+				);
+				INFOPLIST_FILE = YYIKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		150AC7AF2625280E00307B1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D927715D4654AC2AF9DA02AD /* Pods-Keyboard.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		150AC7B02625280E00307B1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 31F6AD193E2A113B3D4DBFB4 /* Pods-Keyboard.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		15AD79B32692FCB500B5BC65 /* QARelease */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = "QARelease=1";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = "-w";
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = QARelease;
+		};
+		15AD79B42692FCB500B5BC65 /* QARelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6294646251C8DDC9BACD78DC /* Pods-YYIKeyboard.qarelease.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/YYIKeyboard",
+				);
+				INFOPLIST_FILE = YYIKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = QARelease;
+		};
+		15AD79B52692FCB500B5BC65 /* QARelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3D7997190B420E893301CB86 /* Pods-Keyboard.qarelease.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 42RW46C4LZ;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = QARelease;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		150AC77D2625270A00307B1D /* Build configuration list for PBXProject "YYIKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				150AC7992625270B00307B1D /* Debug */,
+				150AC79A2625270B00307B1D /* Release */,
+				15AD79B32692FCB500B5BC65 /* QARelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		150AC79B2625270B00307B1D /* Build configuration list for PBXNativeTarget "YYIKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				150AC79C2625270B00307B1D /* Debug */,
+				150AC79D2625270B00307B1D /* Release */,
+				15AD79B42692FCB500B5BC65 /* QARelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		150AC7AE2625280E00307B1D /* Build configuration list for PBXNativeTarget "Keyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				150AC7AF2625280E00307B1D /* Debug */,
+				150AC7B02625280E00307B1D /* Release */,
+				15AD79B52692FCB500B5BC65 /* QARelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 150AC77A2625270A00307B1D /* Project object */;
+}

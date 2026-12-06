@@ -1,0 +1,46 @@
+PODS:
+  - librime (1.11.2)
+  - MBProgressHUD (1.2.0)
+  - MJExtension (3.4.2)
+  - SQLiteRepairKit (1.3.0):
+    - WCDBOptimizedSQLCipher (~> 1.3.0)
+  - WCDB (1.1.0):
+    - SQLiteRepairKit (~> 1.3.0)
+    - WCDBOptimizedSQLCipher (~> 1.3.0)
+  - WCDBOptimizedSQLCipher (1.3.0)
+  - YYIIME (1.1):
+    - librime
+
+DEPENDENCIES:
+  - librime (from `./librime/`)
+  - MBProgressHUD (= 1.2.0)
+  - MJExtension (= 3.4.2)
+  - WCDB (= 1.1.0)
+  - YYIIME (from `./YYIIME/`)
+
+SPEC REPOS:
+  trunk:
+    - MBProgressHUD
+    - MJExtension
+    - SQLiteRepairKit
+    - WCDB
+    - WCDBOptimizedSQLCipher
+
+EXTERNAL SOURCES:
+  librime:
+    :path: "./librime/"
+  YYIIME:
+    :path: "./YYIIME/"
+
+SPEC CHECKSUMS:
+  librime: 02a6cf1e1a8a3275ed6d732e826993b5d5fdb474
+  MBProgressHUD: 3ee5efcc380f6a79a7cc9b363dd669c5e1ae7406
+  MJExtension: e97d164cb411aa9795cf576093a1fa208b4a8dd8
+  SQLiteRepairKit: a66145aadae91886c800f75e16f5cc6476af1a93
+  WCDB: 3767097e36d1cf3179620368593ccc585278fbc1
+  WCDBOptimizedSQLCipher: fc5d49fe6761e54aad29e88da01b6fc1283e5759
+  YYIIME: e51827729b298283cde1aac9a53ff01f5118eb35
+
+PODFILE CHECKSUM: 5ee98a95e462cb28536cc2835d0a951b9e8c5e66
+
+COCOAPODS: 1.16.2

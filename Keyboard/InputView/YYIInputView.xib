@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17701"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIInputView">
+            <connections>
+                <outlet property="bubbleView" destination="j3I-ts-HWp" id="ZRL-gM-9pR"/>
+                <outlet property="candidateHeight" destination="kWY-UQ-cBB" id="KWI-2w-eRh"/>
+                <outlet property="candidateWordsView" destination="nj0-GL-ZDV" id="57B-8a-AvE"/>
+                <outlet property="keyboardViewContainer" destination="4Rf-ng-ocF" id="hDh-le-IPe"/>
+                <outlet property="operationContainer" destination="8oE-La-jgm" id="OKE-86-clI"/>
+                <outlet property="operationContainerHeight" destination="Exa-IQ-MtV" id="ldL-W3-a8G"/>
+                <outlet property="operationContainerTop" destination="bS9-Xc-oSX" id="xzY-yo-vFN"/>
+                <outlet property="statusBarView" destination="0y7-hC-h5u" id="QSh-ja-ulJ"/>
+                <outlet property="toolBar" destination="PDD-r9-1RS" id="oF9-fD-46p"/>
+                <outlet property="topConstraint" destination="yWd-g7-c9u" id="JDk-Ub-v9q"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="339" height="397"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4Rf-ng-ocF" customClass="YYIKeyboardContainer">
+                    <rect key="frame" x="0.0" y="68" width="339" height="329"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PDD-r9-1RS" customClass="YYIInputViewToolBar">
+                    <rect key="frame" x="0.0" y="26" width="339" height="42"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="42" id="cpX-Dh-8q4"/>
+                    </constraints>
+                </view>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nj0-GL-ZDV" customClass="YYICandidateWordsView">
+                    <rect key="frame" x="0.0" y="26" width="339" height="42"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="42" id="kWY-UQ-cBB"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0y7-hC-h5u" customClass="YYIStatusBarView">
+                    <rect key="frame" x="0.0" y="0.0" width="339" height="26"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="26" id="LNQ-ah-bEZ"/>
+                    </constraints>
+                </view>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8oE-La-jgm" customClass="YYIOperationContainerView">
+                    <rect key="frame" x="0.0" y="0.0" width="339" height="200"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="200" id="Exa-IQ-MtV"/>
+                    </constraints>
+                </view>
+                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="j3I-ts-HWp" customClass="YYIBubbleView">
+                    <rect key="frame" x="0.0" y="0.0" width="339" height="397"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="4Rf-ng-ocF" secondAttribute="trailing" id="0Nc-62-E4i"/>
+                <constraint firstItem="4Rf-ng-ocF" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="6Wx-9l-1w2"/>
+                <constraint firstAttribute="trailing" secondItem="0y7-hC-h5u" secondAttribute="trailing" id="ANN-4h-Q04"/>
+                <constraint firstItem="nj0-GL-ZDV" firstAttribute="top" secondItem="PDD-r9-1RS" secondAttribute="top" id="Apf-lE-2WV"/>
+                <constraint firstItem="4Rf-ng-ocF" firstAttribute="bottom" secondItem="j3I-ts-HWp" secondAttribute="bottom" id="D15-0i-Jj6"/>
+                <constraint firstItem="PDD-r9-1RS" firstAttribute="top" secondItem="0y7-hC-h5u" secondAttribute="bottom" id="DgV-Xn-wVs"/>
+                <constraint firstItem="0y7-hC-h5u" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="GGP-bZ-g9S"/>
+                <constraint firstAttribute="trailing" secondItem="8oE-La-jgm" secondAttribute="trailing" id="Gyl-G7-geU"/>
+                <constraint firstAttribute="trailing" secondItem="PDD-r9-1RS" secondAttribute="trailing" id="HB4-6D-U0q"/>
+                <constraint firstItem="nj0-GL-ZDV" firstAttribute="leading" secondItem="PDD-r9-1RS" secondAttribute="leading" id="J7w-xA-pqx"/>
+                <constraint firstItem="nj0-GL-ZDV" firstAttribute="trailing" secondItem="PDD-r9-1RS" secondAttribute="trailing" id="L1J-0Z-zQK"/>
+                <constraint firstItem="j3I-ts-HWp" firstAttribute="top" secondItem="0y7-hC-h5u" secondAttribute="top" id="RvV-7Z-MHM"/>
+                <constraint firstItem="PDD-r9-1RS" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="SHx-S3-u5C"/>
+                <constraint firstItem="j3I-ts-HWp" firstAttribute="leading" secondItem="0y7-hC-h5u" secondAttribute="leading" id="UwL-7R-Ore"/>
+                <constraint firstItem="8oE-La-jgm" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="bS9-Xc-oSX"/>
+                <constraint firstItem="8oE-La-jgm" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="cTA-4v-YSH"/>
+                <constraint firstAttribute="bottom" secondItem="4Rf-ng-ocF" secondAttribute="bottom" id="e7c-TU-FEb"/>
+                <constraint firstItem="j3I-ts-HWp" firstAttribute="trailing" secondItem="0y7-hC-h5u" secondAttribute="trailing" id="vuf-G3-end"/>
+                <constraint firstItem="4Rf-ng-ocF" firstAttribute="top" secondItem="PDD-r9-1RS" secondAttribute="bottom" id="wdS-Qv-V4a"/>
+                <constraint firstItem="0y7-hC-h5u" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="yWd-g7-c9u"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="83.333333333333343" y="150.33482142857142"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
