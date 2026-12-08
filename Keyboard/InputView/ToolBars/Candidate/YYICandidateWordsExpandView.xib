@@ -36,7 +36,7 @@
                     <rect key="frame" x="456" y="0.0" width="64" height="377"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XEc-eZ-0GV" customClass="YYICandidateActionButton">
-                            <rect key="frame" x="0.0" y="0.0" width="64" height="75"/>
+                            <rect key="frame" x="0.0" y="75.5" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" image="yyi_kb_del">
@@ -47,7 +47,7 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rxg-V2-eMB" customClass="YYICandidateActionButton">
-                            <rect key="frame" x="0.0" y="75.5" width="64" height="75"/>
+                            <rect key="frame" x="0.0" y="151" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" title="重输">
@@ -58,7 +58,7 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4D8-xa-Cba" customClass="YYICandidateActionButton">
-                            <rect key="frame" x="0.0" y="151" width="64" height="75"/>
+                            <rect key="frame" x="0.0" y="226.5" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" image="yyi_kb_arr_up">
@@ -69,7 +69,7 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="M7t-en-UNV" customClass="YYICandidateActionButton">
-                            <rect key="frame" x="0.0" y="226.5" width="64" height="75"/>
+                            <rect key="frame" x="0.0" y="302" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" image="yyi_kb_arr_down">
@@ -80,7 +80,7 @@
                             </connections>
                         </button>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pzV-QC-zh3" customClass="YYIGradientButton">
-                            <rect key="frame" x="0.0" y="302" width="64" height="75"/>
+                            <rect key="frame" x="0.0" y="0.0" width="64" height="75"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" title="返回">
                                 <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -101,15 +101,15 @@
                     <color key="backgroundColor" red="0.89019607840000003" green="0.89019607840000003" blue="0.89019607840000003" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
                         <constraint firstAttribute="trailing" secondItem="pzV-QC-zh3" secondAttribute="trailing" id="1Xy-db-otv"/>
-                        <constraint firstItem="pzV-QC-zh3" firstAttribute="top" secondItem="M7t-en-UNV" secondAttribute="bottom" constant="0.5" id="6IG-lN-Jfm"/>
+                        <constraint firstItem="XEc-eZ-0GV" firstAttribute="top" secondItem="pzV-QC-zh3" secondAttribute="bottom" constant="0.5" id="6IG-lN-Jfm"/>
                         <constraint firstAttribute="trailing" secondItem="4D8-xa-Cba" secondAttribute="trailing" id="8Yp-kz-q9l"/>
                         <constraint firstItem="pzV-QC-zh3" firstAttribute="leading" secondItem="hij-AW-qZn" secondAttribute="leading" id="BIV-hk-5B9"/>
                         <constraint firstItem="pzV-QC-zh3" firstAttribute="height" secondItem="XEc-eZ-0GV" secondAttribute="height" id="HJc-SQ-zm0"/>
                         <constraint firstItem="4D8-xa-Cba" firstAttribute="leading" secondItem="hij-AW-qZn" secondAttribute="leading" id="Kmf-o3-wht"/>
-                        <constraint firstItem="XEc-eZ-0GV" firstAttribute="top" secondItem="hij-AW-qZn" secondAttribute="top" id="LKV-NR-i6P"/>
+                        <constraint firstItem="pzV-QC-zh3" firstAttribute="top" secondItem="hij-AW-qZn" secondAttribute="top" id="LKV-NR-i6P"/>
                         <constraint firstItem="Rxg-V2-eMB" firstAttribute="height" secondItem="XEc-eZ-0GV" secondAttribute="height" id="SV0-Ok-bar"/>
                         <constraint firstAttribute="width" constant="64" id="Ucn-Rn-dTz"/>
-                        <constraint firstAttribute="bottom" secondItem="pzV-QC-zh3" secondAttribute="bottom" id="cKv-iz-O3Q"/>
+                        <constraint firstAttribute="bottom" secondItem="M7t-en-UNV" secondAttribute="bottom" id="cKv-iz-O3Q"/>
                         <constraint firstAttribute="trailing" secondItem="M7t-en-UNV" secondAttribute="trailing" id="eJi-50-NHW"/>
                         <constraint firstItem="Rxg-V2-eMB" firstAttribute="top" secondItem="XEc-eZ-0GV" secondAttribute="bottom" constant="0.5" id="gxG-Nv-ZfA"/>
                         <constraint firstAttribute="trailing" secondItem="Rxg-V2-eMB" secondAttribute="trailing" id="hag-ks-6UC"/>
