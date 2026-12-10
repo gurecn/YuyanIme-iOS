@@ -34,18 +34,16 @@
 }
 
 + (UIWindow *)keyWindow {
-    UIWindow *window = nil;
-    if (@available(iOS 13.0, *)) {
-        for (UIWindowScene *windowScene in [UIApplication sharedApplication].connectedScenes) {
-            if (windowScene.activationState == UISceneActivationStateForegroundActive) {
-                window = windowScene.windows.firstObject;
-                break;
-            }
+    for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
+        if (![scene isKindOfClass:[UIWindowScene class]]) {
+            continue;
         }
-    } else {
-        window = [UIApplication sharedApplication].keyWindow;
+        UIWindowScene *windowScene = (UIWindowScene *)scene;
+        if (windowScene.activationState == UISceneActivationStateForegroundActive) {
+            return windowScene.windows.firstObject;
+        }
     }
-    return window;
+    return nil;
 }
 @end
 

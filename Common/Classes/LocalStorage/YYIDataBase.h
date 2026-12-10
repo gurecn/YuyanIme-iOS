@@ -2,31 +2,30 @@
 //  YYIDataBase.h
 //  Common
 //
-//
 
 #import <Foundation/Foundation.h>
-#import <WCDB/WCDB.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// WCTDatabase 的薄封装，只暴露剪贴板历史实际用到的几个方法
+@class YYIPasteboardStorageModel;
+
+/// 剪贴板历史的 SQLite 存储，App 与键盘扩展共用同一个数据库文件
 @interface YYIDataBase : NSObject
 
-- (instancetype)initWithPath:(NSString *)path;
+- (nullable instancetype)initWithPath:(NSString *)path;
+- (instancetype)init NS_UNAVAILABLE;
 
-- (BOOL)createTableAndIndexesOfName:(NSString *)tableName withClass:(Class<WCTTableCoding>)cls;
+- (BOOL)createPasteboardTableIfNeeded;
 
-- (BOOL)insertOrReplaceObject:(WCTObject *)object into:(NSString *)tableName;
+- (BOOL)savePasteboardContent:(NSString *)content
+                   createTime:(NSDate *)createTime
+                 modifiedTime:(NSDate *)modifiedTime;
 
-- (BOOL)deleteObjectsFromTable:(NSString *)tableName
-                         where:(const WCTCondition &)condition;
+- (NSArray<YYIPasteboardStorageModel *> *)queryPasteboardHistoryWithLimit:(NSInteger)limit;
 
-- (BOOL)deleteAllObjectsFromTable:(NSString *)tableName;
+- (BOOL)deletePasteboardContents:(NSArray<NSString *> *)contents;
 
-- (NSArray /* <WCTObject*> */ *)getObjectsOfClass:(Class)cls
-                                        fromTable:(NSString *)tableName
-                                          orderBy:(const WCTOrderByList &)orderList
-                                            limit:(const WCTLimit &)limit;
+- (BOOL)clearPasteboardHistory;
 
 @end
 

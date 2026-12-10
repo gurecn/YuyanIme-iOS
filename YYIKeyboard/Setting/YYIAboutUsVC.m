@@ -124,14 +124,14 @@ static NSString *YYIPrivacyPolicyText(void) {
 #pragma mark- actions
 /// 跳转App Store
 - (void)gotoReview {
-    if (@available(iOS 14.0, *)) {
-        [SKStoreReviewController requestReviewInScene:self.view.window.windowScene];
-    } else {
-        [SKStoreReviewController requestReview];
-    }
+    // StoreKit 2 的 AppStore.requestReview 只有 Swift 接口，ObjC 工程只能继续用这个已弃用 API
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    [SKStoreReviewController requestReviewInScene:self.view.window.windowScene];
+#pragma clang diagnostic pop
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         //如果没有弹窗评论，就跳转到苹果商店
-        if ([UIApplication sharedApplication].windows.count < 3) {
+        if (self.view.window.windowScene.windows.count < 3) {
             NSString *appStoreID = @"6839591875";
             NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"itms-apps://itunes.apple.com/app/id%@?action=write-review", appStoreID]];
             [[UIApplication sharedApplication] openURL:url options:@{UIApplicationOpenURLOptionsSourceApplicationKey:@YES} completionHandler:nil];

@@ -8,8 +8,8 @@ Pod::Spec.new do |s|
   s.author           = { 'gurecn' => 'gurecn@163.com' }
   s.source           = { :git => '', :tag => s.version.to_s }
 
-  # std::filesystem 需要 iOS 13+
-  s.ios.deployment_target = '13.0'
+  # 工程最低部署目标
+  s.ios.deployment_target = '15.0'
 
   # 静态框架，避免以动态库形式嵌入
   s.static_framework = true

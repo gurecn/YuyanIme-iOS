@@ -143,7 +143,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 }
 
 - (void)addIndicatorIfNeed:(CGRect)frame {
-    UIWindow *lastWindow = [UIApplication sharedApplication].windows.lastObject;
+    UIWindow *lastWindow = self.view.window.windowScene.windows.lastObject;
     if (self.indicatorImageView.superview != lastWindow) {
         if (!_indicatorImageView) {
             NSString *imageName = @"keyboard_guide_tip";

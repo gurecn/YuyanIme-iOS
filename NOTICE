@@ -42,8 +42,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## 其他依赖
 
-WCDB（Tencent，BSD-3-Clause）、MJExtension（MIT）、MBProgressHUD（MIT），
-版本见 `Podfile.lock`，许可证随 CocoaPods 分发的 `.podspec` 与各仓原文。
+MJExtension（MIT），版本见 `Podfile.lock`，许可证随 CocoaPods 分发的 `.podspec` 与仓库原文。
 
 ## 预编译产物
 

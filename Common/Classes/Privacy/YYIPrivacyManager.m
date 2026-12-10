@@ -66,7 +66,6 @@ static NSString *const kPrivacyAppliedTokenKey = @"YYIPrivacyCleanupAppliedToken
     if (mode != YYIPrivacyModeNormal) {
         [defaults setDouble:[NSDate date].timeIntervalSince1970 forKey:kPrivacyCleanupTokenKey];
     }
-    [defaults synchronize];
 
     if (mode == YYIPrivacyModeIncognito) {
         [[YYILocalStorageManager share] clearPasteboardHistory];

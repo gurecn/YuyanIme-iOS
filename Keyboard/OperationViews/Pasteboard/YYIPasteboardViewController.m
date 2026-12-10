@@ -26,6 +26,7 @@
 @property (weak, nonatomic) IBOutlet UIButton *selectedAllButton;
 
 @property (nonatomic, strong) YYIEmptyView *emptyView;
+@property (nonatomic, weak) UIView *confirmMask;
 @end
 
 @implementation YYIPasteboardViewController
@@ -112,19 +113,106 @@
 }
 
 - (IBAction)deleteSelected {
+    if (_selectedContent.count == 0 || self.confirmMask) {
+        return;
+    }
+    // 键盘扩展里禁用 UIAlertController，iOS 27 会直接断言崩溃，这里自绘确认层
+    UIView *mask = [[UIView alloc] initWithFrame:self.view.bounds];
+    mask.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.35];
+    mask.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.confirmMask = mask;
 
-    NSString *title = [NSString stringWithFormat:@"您确定删除剪贴板%td条内容吗", _selectedContent.count];
+    UIView *card = [[UIView alloc] init];
+    card.backgroundColor = [UIColor whiteColor];
+    card.layer.cornerRadius = 10;
+    card.translatesAutoresizingMaskIntoConstraints = NO;
 
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:nil preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
-        [[YYILocalStorageManager share] deletePasteboardHistory:[self->_selectedContent allObjects]];
-        self.delButton.enabled = NO;
-        [self->_selectedContent removeAllObjects];
-        [self reloadData];
-    }]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
-    [self presentViewController:alert animated:YES completion:nil];
+    UILabel *label = [[UILabel alloc] init];
+    label.text = [NSString stringWithFormat:@"确定删除剪贴板 %lu 条内容？", (unsigned long)_selectedContent.count];
+    label.font = [UIFont systemFontOfSize:15];
+    label.textColor = [UIColor darkTextColor];
+    label.textAlignment = NSTextAlignmentCenter;
+    label.numberOfLines = 2;
+    label.translatesAutoresizingMaskIntoConstraints = NO;
 
+    UIView *separator = [[UIView alloc] init];
+    separator.backgroundColor = [UIColor colorWithWhite:0 alpha:0.1];
+    separator.translatesAutoresizingMaskIntoConstraints = NO;
+
+    UIButton *cancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    [cancelButton setTitle:@"取消" forState:UIControlStateNormal];
+    cancelButton.titleLabel.font = [UIFont systemFontOfSize:16];
+    [cancelButton setTitleColor:[UIColor darkGrayColor] forState:UIControlStateNormal];
+    [cancelButton addTarget:self action:@selector(cancelDelete:) forControlEvents:UIControlEventTouchUpInside];
+    cancelButton.translatesAutoresizingMaskIntoConstraints = NO;
+
+    UIButton *confirmButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    [confirmButton setTitle:@"删除" forState:UIControlStateNormal];
+    confirmButton.titleLabel.font = [UIFont boldSystemFontOfSize:16];
+    [confirmButton setTitleColor:[UIColor systemRedColor] forState:UIControlStateNormal];
+    [confirmButton addTarget:self action:@selector(confirmDelete:) forControlEvents:UIControlEventTouchUpInside];
+    confirmButton.translatesAutoresizingMaskIntoConstraints = NO;
+
+    UIView *divider = [[UIView alloc] init];
+    divider.backgroundColor = [UIColor colorWithWhite:0 alpha:0.1];
+    divider.translatesAutoresizingMaskIntoConstraints = NO;
+
+    [card addSubview:label];
+    [card addSubview:separator];
+    [card addSubview:cancelButton];
+    [card addSubview:confirmButton];
+    [card addSubview:divider];
+    [mask addSubview:card];
+    [self.view addSubview:mask];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [card.centerXAnchor constraintEqualToAnchor:mask.centerXAnchor],
+        [card.centerYAnchor constraintEqualToAnchor:mask.centerYAnchor],
+        [card.widthAnchor constraintEqualToConstant:260],
+        [card.widthAnchor constraintLessThanOrEqualToAnchor:mask.widthAnchor constant:-32],
+
+        [label.topAnchor constraintEqualToAnchor:card.topAnchor constant:18],
+        [label.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:16],
+        [label.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-16],
+
+        [separator.topAnchor constraintEqualToAnchor:label.bottomAnchor constant:16],
+        [separator.leadingAnchor constraintEqualToAnchor:card.leadingAnchor],
+        [separator.trailingAnchor constraintEqualToAnchor:card.trailingAnchor],
+        [separator.heightAnchor constraintEqualToConstant:0.5],
+
+        [cancelButton.topAnchor constraintEqualToAnchor:separator.bottomAnchor],
+        [cancelButton.leadingAnchor constraintEqualToAnchor:card.leadingAnchor],
+        [cancelButton.heightAnchor constraintEqualToConstant:44],
+        [cancelButton.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+
+        [confirmButton.topAnchor constraintEqualToAnchor:separator.bottomAnchor],
+        [confirmButton.trailingAnchor constraintEqualToAnchor:card.trailingAnchor],
+        [confirmButton.heightAnchor constraintEqualToConstant:44],
+        [confirmButton.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+        [confirmButton.widthAnchor constraintEqualToAnchor:cancelButton.widthAnchor],
+
+        [divider.topAnchor constraintEqualToAnchor:separator.bottomAnchor],
+        [divider.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+        [divider.centerXAnchor constraintEqualToAnchor:card.centerXAnchor],
+        [divider.widthAnchor constraintEqualToConstant:0.5],
+
+        [cancelButton.trailingAnchor constraintEqualToAnchor:divider.leadingAnchor],
+        [confirmButton.leadingAnchor constraintEqualToAnchor:divider.trailingAnchor],
+    ]];
+}
+
+- (void)cancelDelete:(UIButton *)sender {
+    [self.confirmMask removeFromSuperview];
+    self.confirmMask = nil;
+}
+
+- (void)confirmDelete:(UIButton *)sender {
+    [self.confirmMask removeFromSuperview];
+    self.confirmMask = nil;
+    [[YYILocalStorageManager share] deletePasteboardHistory:[_selectedContent allObjects]];
+    _delButton.enabled = NO;
+    [_selectedContent removeAllObjects];
+    [self reloadData];
 }
 
 - (void)reloadData {

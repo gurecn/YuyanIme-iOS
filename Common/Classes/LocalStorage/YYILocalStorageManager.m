@@ -8,7 +8,6 @@
 #import "NSObject+YYIJsonToModel.h"
 #import "YYICommonHeader.h"
 #import "YYIGroupFileManager.h"
-#import "YYIPasteboardStorageModel+WCTTableCoding.h"
 #import "YYIDataBase.h"
 
 NSInteger const kYYIMaxHistoryCount = 150;
@@ -20,9 +19,6 @@ static NSString *kEntryCount = @"kEntryCount";
 static NSString *kKeyVolume = @"kKeyVolume";
 static NSString *kIsKeyVolumeOn = @"kIsKeyVolumeOn";
 static NSString *kCandidateFontSize = @"kCandidateFontSize";
-
-/// 本地数据表名称
-static NSString *kPasteboardTableName = @"pasteboard";
 
 @interface YYIGroupUserDefaults : NSUserDefaults
 @end
@@ -59,11 +55,6 @@ static NSString *kPasteboardTableName = @"pasteboard";
 - (instancetype)init {
     self = [super init];
     if (self) {
-#ifdef DEBUG
-        [WCTStatistics SetGlobalSQLTrace:^(NSString *sql) {
-            NSLog(@"SQL: %@", sql);
-        }];
-#endif
         _groupUserDefaults = [[YYIGroupUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
 
         NSString *filePath = [YYIGroupFileManager commonDBURL].path;
@@ -72,7 +63,6 @@ static NSString *kPasteboardTableName = @"pasteboard";
             BOOL hasLaunch = [[NSUserDefaults standardUserDefaults] boolForKey:@"hasLaunch"];
             if (!hasLaunch) {
                 [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"hasLaunch"];
-                [[NSUserDefaults standardUserDefaults] synchronize];
             }
             if (!hasLaunch && [[NSFileManager defaultManager] fileExistsAtPath:filePath]) {
                 [[NSFileManager defaultManager] removeItemAtURL:[YYIGroupFileManager rootDirURL] error:nil];
@@ -116,7 +106,7 @@ static NSString *kPasteboardTableName = @"pasteboard";
     _database = [[YYIDataBase alloc] initWithPath:commonDBFilePath];
 
     // 剪贴板
-    [_database createTableAndIndexesOfName:kPasteboardTableName withClass:YYIPasteboardStorageModel.class];
+    [_database createPasteboardTableIfNeeded];
 }
 
 - (void)agreeToTheAgreement {
@@ -143,30 +133,20 @@ static NSString *kPasteboardTableName = @"pasteboard";
 #pragma mark - 剪贴板
 
 - (void)savePasteboardContent:(NSString *)content {
-    if (content.length == 0) {
-        return;
-    }
-    YYIPasteboardStorageModel <WCTTableCoding> *model = [YYIPasteboardStorageModel new];
-    model.content = content;
-    model.createTime = [NSDate date];
-    model.modifiedTime = [NSDate date];
-
-    [_database insertOrReplaceObject:model into:kPasteboardTableName];
+    NSDate *now = [NSDate date];
+    [_database savePasteboardContent:content createTime:now modifiedTime:now];
 }
 
 - (NSArray *)queryPasteboardHistory {
-    return [_database getObjectsOfClass:YYIPasteboardStorageModel.class
-                              fromTable:kPasteboardTableName
-                                orderBy:YYIPasteboardStorageModel.modifiedTime.order(WCTOrderedDescending)
-                                  limit:kYYIMaxHistoryCount];
+    return [_database queryPasteboardHistoryWithLimit:kYYIMaxHistoryCount];
 }
 
 - (BOOL)deletePasteboardHistory:(NSArray *)contents {
-    return [_database deleteObjectsFromTable:kPasteboardTableName where:YYIPasteboardStorageModel.content.in(contents)];
+    return [_database deletePasteboardContents:contents];
 }
 
 - (BOOL)clearPasteboardHistory {
-    return [_database deleteAllObjectsFromTable:kPasteboardTableName];
+    return [_database clearPasteboardHistory];
 }
 
 #pragma mark - 设置

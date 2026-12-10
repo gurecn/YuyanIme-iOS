@@ -118,13 +118,13 @@
 		EBC97E832F4F013F00548DA8 /* YYIXibView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E142F4F013F00548DA8 /* YYIXibView.m */; };
 		EBC97E842F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */; };
 		EBC97E852F4F013F00548DA8 /* YYIEmptyView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */; };
-		EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */; };
+		EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.m */; };
 		EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
 		EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
 		EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
 		EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
-		EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */; };
-		EBC97E932F4F013F00548DA8 /* YYIDataBase.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */; };
+		EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */; };
+		EBC97E932F4F013F00548DA8 /* YYIDataBase.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.m */; };
 		EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
 		EBC97E992F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */; };
 		EBC97E9B2F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */; };
@@ -132,14 +132,13 @@
 		EBC97EF92F4F013F00548DA8 /* YYIXibView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E142F4F013F00548DA8 /* YYIXibView.m */; };
 		EBC97EFA2F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E222F4F013F00548DA8 /* YYIKBSettingModel.m */; };
 		EBC97EFB2F4F013F00548DA8 /* YYIEmptyView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */; };
-		EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */; };
+		EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.m */; };
 		EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
 		EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
 		EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
 		EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
-		EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */; };
-		EBC97F092F4F013F00548DA8 /* YYIDataBase.mm in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */; };
-		EBC97F0A2F4F013F00548DA8 /* HUDManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E162F4F013F00548DA8 /* HUDManager.m */; };
+		EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */; };
+		EBC97F092F4F013F00548DA8 /* YYIDataBase.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.m */; };
 		EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
 		EBC97F0F2F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */; };
 		EBC97F112F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */; };
@@ -152,6 +151,8 @@
 		F7B576E7CCBBF3D4618BAE2B /* libPods-Keyboard.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D29D0B575F2CB835766AA824 /* libPods-Keyboard.a */; };
 		F8DD88F7267AF906001826FD /* YYIAboutUsVC.m in Sources */ = {isa = PBXBuildFile; fileRef = F8DD88F5267AF906001826FD /* YYIAboutUsVC.m */; };
 		F8DD88F8267AF906001826FD /* YYIAboutUsVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = F8DD88F6267AF906001826FD /* YYIAboutUsVC.xib */; };
+		EBCA01022F4F013F00548DA8 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EBCA01012F4F013F00548DA8 /* libsqlite3.tbd */; };
+		EBCA01032F4F013F00548DA8 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EBCA01012F4F013F00548DA8 /* libsqlite3.tbd */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -261,8 +262,7 @@
 		1553172D2643EC1E009EA7C4 /* YYIKeyboardSettingCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSettingCell.h; sourceTree = "<group>"; };
 		1553172E2643EC1E009EA7C4 /* YYIKeyboardSettingCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSettingCell.m; sourceTree = "<group>"; };
 		1553172F2643EC1E009EA7C4 /* YYIKeyboardSettingCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardSettingCell.xib; sourceTree = "<group>"; };
-		15566E6D2631283100311E62 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
-		155974C92669BA35006D3F21 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		EBCA01012F4F013F00548DA8 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.text-based-dylib-definition; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		155A6033262D287300951DC3 /* YYINumKeyboardView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYINumKeyboardView.h; sourceTree = "<group>"; };
 		155A6034262D287300951DC3 /* YYINumKeyboardView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYINumKeyboardView.m; sourceTree = "<group>"; };
 		155A6038262D2A1900951DC3 /* NineNumber.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = NineNumber.plist; sourceTree = "<group>"; };
@@ -374,12 +374,11 @@
 		EBC97DF02F4F013F00548DA8 /* UIPasteboard+Search.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIPasteboard+Search.h"; sourceTree = "<group>"; };
 		EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIPasteboard+Search.m"; sourceTree = "<group>"; };
 		EBC97DF62F4F013F00548DA8 /* YYIPasteboardStorageModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardStorageModel.h; sourceTree = "<group>"; };
-		EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYIPasteboardStorageModel.mm; sourceTree = "<group>"; };
-		EBC97DF82F4F013F00548DA8 /* YYIPasteboardStorageModel+WCTTableCoding.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "YYIPasteboardStorageModel+WCTTableCoding.h"; sourceTree = "<group>"; };
+		EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardStorageModel.m; sourceTree = "<group>"; };
 		EBC97E002F4F013F00548DA8 /* YYIDataBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIDataBase.h; sourceTree = "<group>"; };
-		EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYIDataBase.mm; sourceTree = "<group>"; };
+		EBC97E012F4F013F00548DA8 /* YYIDataBase.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIDataBase.m; sourceTree = "<group>"; };
 		EBC97E022F4F013F00548DA8 /* YYILocalStorageManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYILocalStorageManager.h; sourceTree = "<group>"; };
-		EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = YYILocalStorageManager.mm; sourceTree = "<group>"; };
+		EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYILocalStorageManager.m; sourceTree = "<group>"; };
 		EBC97E0D2F4F013F00548DA8 /* YYIEmptyView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIEmptyView.h; sourceTree = "<group>"; };
 		EBC97E0E2F4F013F00548DA8 /* YYIEmptyView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIEmptyView.m; sourceTree = "<group>"; };
 		EBC97E0F2F4F013F00548DA8 /* YYIGradientButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIGradientButton.h; sourceTree = "<group>"; };
@@ -388,8 +387,6 @@
 		EBC97E122F4F013F00548DA8 /* YYIGradientView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIGradientView.m; sourceTree = "<group>"; };
 		EBC97E132F4F013F00548DA8 /* YYIXibView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIXibView.h; sourceTree = "<group>"; };
 		EBC97E142F4F013F00548DA8 /* YYIXibView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIXibView.m; sourceTree = "<group>"; };
-		EBC97E152F4F013F00548DA8 /* HUDManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HUDManager.h; sourceTree = "<group>"; };
-		EBC97E162F4F013F00548DA8 /* HUDManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HUDManager.m; sourceTree = "<group>"; };
 		EBC97E1A2F4F013F00548DA8 /* YYICommonHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICommonHeader.h; sourceTree = "<group>"; };
 		EBC97E1D2F4F013F00548DA8 /* YYIGroupFileManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIGroupFileManager.h; sourceTree = "<group>"; };
 		EBC97E1E2F4F013F00548DA8 /* YYIGroupFileManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIGroupFileManager.m; sourceTree = "<group>"; };
@@ -419,6 +416,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				485632AF8BA7F342CE4B2B3E /* libPods-YYIKeyboard.a in Frameworks */,
+				EBCA01022F4F013F00548DA8 /* libsqlite3.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -427,6 +425,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F7B576E7CCBBF3D4618BAE2B /* libPods-Keyboard.a in Frameworks */,
+				EBCA01032F4F013F00548DA8 /* libsqlite3.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -837,8 +836,7 @@
 		2130F8E2BCA443F44501B0BA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				155974C92669BA35006D3F21 /* Security.framework */,
-				15566E6D2631283100311E62 /* PhotosUI.framework */,
+				EBCA01012F4F013F00548DA8 /* libsqlite3.tbd */,
 				62233A6698D1B159A12FC04A /* libPods-YYIKeyboard.a */,
 				D29D0B575F2CB835766AA824 /* libPods-Keyboard.a */,
 			);
@@ -875,8 +873,7 @@
 			isa = PBXGroup;
 			children = (
 				EBC97DF62F4F013F00548DA8 /* YYIPasteboardStorageModel.h */,
-				EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.mm */,
-				EBC97DF82F4F013F00548DA8 /* YYIPasteboardStorageModel+WCTTableCoding.h */,
+				EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -886,9 +883,9 @@
 			children = (
 				EBC97DFF2F4F013F00548DA8 /* Model */,
 				EBC97E002F4F013F00548DA8 /* YYIDataBase.h */,
-				EBC97E012F4F013F00548DA8 /* YYIDataBase.mm */,
+				EBC97E012F4F013F00548DA8 /* YYIDataBase.m */,
 				EBC97E022F4F013F00548DA8 /* YYILocalStorageManager.h */,
-				EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.mm */,
+				EBC97E032F4F013F00548DA8 /* YYILocalStorageManager.m */,
 				EBCA00012F4F013F00548DA8 /* YYIPhraseStore.h */,
 				EBCA00022F4F013F00548DA8 /* YYIPhraseStore.m */,
 			);
@@ -916,8 +913,6 @@
 				EBC97E122F4F013F00548DA8 /* YYIGradientView.m */,
 				EBC97E132F4F013F00548DA8 /* YYIXibView.h */,
 				EBC97E142F4F013F00548DA8 /* YYIXibView.m */,
-				EBC97E152F4F013F00548DA8 /* HUDManager.h */,
-				EBC97E162F4F013F00548DA8 /* HUDManager.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1196,14 +1191,13 @@
 				EBC97EF92F4F013F00548DA8 /* YYIXibView.m in Sources */,
 				EBC97EFA2F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */,
 				EBC97EFB2F4F013F00548DA8 /* YYIEmptyView.m in Sources */,
-				EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */,
+				EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.m in Sources */,
 				EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */,
 				EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */,
 				EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
 				EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
-				EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */,
-				EBC97F092F4F013F00548DA8 /* YYIDataBase.mm in Sources */,
-				EBC97F0A2F4F013F00548DA8 /* HUDManager.m in Sources */,
+				EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */,
+				EBC97F092F4F013F00548DA8 /* YYIDataBase.m in Sources */,
 				EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
 				EBC97F0F2F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */,
 				EBC97F112F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */,
@@ -1221,13 +1215,13 @@
 				EBC97E832F4F013F00548DA8 /* YYIXibView.m in Sources */,
 				EBC97E842F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */,
 				EBC97E852F4F013F00548DA8 /* YYIEmptyView.m in Sources */,
-				EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.mm in Sources */,
+				EBC97E862F4F013F00548DA8 /* YYILocalStorageManager.m in Sources */,
 				EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */,
 				EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */,
 				EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
 				EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
-				EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.mm in Sources */,
-				EBC97E932F4F013F00548DA8 /* YYIDataBase.mm in Sources */,
+				EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */,
+				EBC97E932F4F013F00548DA8 /* YYIDataBase.m in Sources */,
 				EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
 				EBC97E992F4F013F00548DA8 /* UIColor+YYIColor.m in Sources */,
 				EBC97E9B2F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */,
@@ -1344,7 +1338,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_BITCODE = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1361,11 +1354,10 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = "-w";
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
@@ -1406,7 +1398,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_BITCODE = NO;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1417,10 +1408,9 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = "-w";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -1436,7 +1426,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/YYIKeyboard",
@@ -1444,7 +1433,7 @@
 				INFOPLIST_FILE = YYIKeyboard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1467,7 +1456,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/YYIKeyboard",
@@ -1475,7 +1463,7 @@
 				INFOPLIST_FILE = YYIKeyboard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1497,9 +1485,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = Keyboard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1523,9 +1510,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = Keyboard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1576,7 +1562,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_BITCODE = NO;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1588,10 +1573,9 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				OTHER_LDFLAGS = "-w";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -1607,7 +1591,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/YYIKeyboard",
@@ -1615,7 +1598,7 @@
 				INFOPLIST_FILE = YYIKeyboard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "语燕输入法";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1637,9 +1620,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 20261201;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				INFOPLIST_FILE = Keyboard/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

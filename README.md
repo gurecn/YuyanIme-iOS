@@ -62,15 +62,14 @@ Xcode 工程两个 target：`YYIKeyboard`（App）与 `Keyboard`（`.appex`）�
 |---|---|---|---|
 | librime | 1.11.2 | 仓内本地 Pod | 输入法引擎 |
 | YYIIME | 1.1 | 仓内本地 Pod | 引擎封装 + 词库资源 |
-| WCDB | 1.1.0 | CocoaPods | 本地数据存储 |
+| libsqlite3 | 系统库 | 系统链接 | 剪贴板历史存储 |
 | MJExtension | 3.4.2 | CocoaPods | JSON 与模型互转 |
-| MBProgressHUD | 1.2.0 | CocoaPods，仅主 App | HUD |
 
 `librime` 与 `YYIIME` 用 `:path =>` 引用仓内目录，不走远端 spec 源。词库不进 Pod 仓库，由 `YYIIME.podspec` 的 `resources` 把 `Assets/RimeResource`、`Assets/UserData` 拷进 `Keyboard.appex`。
 
 ## 编译构建
 
-需要 Xcode 16 及以上、CocoaPods 1.16.2，部署目标 iOS 13.0；真机调试需开发者账号且账号下已建好 App Group。
+需要 Xcode 16 及以上（兼容 Xcode 27）、CocoaPods 1.16.2，部署目标 iOS 15.0；真机调试需开发者账号且账号下已建好 App Group。
 
 ```sh
 git clone git@github.com:gurecn/YuyanIme-iOS.git
@@ -97,8 +96,6 @@ xcodebuild -workspace YYIKeyboard.xcworkspace -scheme YYIKeyboard \
   xcrun simctl install booted "$APP"
   ```
 
-- **`pod install` 之后必须保留 `Podfile` 里的 `post_install` 补丁。** Xcode 16+ 的 libc++ 不再允许 `std::list<const T>`，补丁把 WCDB 源码里的这类写法改掉；删掉补丁 WCDB 1.1.0 编译不过。
-
 ## 许可证与授权声明
 
 本仓库源码依据 [BSD-3-Clause License](./LICENSE) **永久免费开源**，可自由使用、研究、修改、再分发（含闭源商业项目，无需公开你的源码），采用**双授权模式**；完整条款见 [Android 仓库 README 的同名章节](https://github.com/gurecn/YuyanIme-android#许可证与授权声明)。要点：
@@ -112,7 +109,6 @@ xcodebuild -workspace YYIKeyboard.xcworkspace -scheme YYIKeyboard \
 感谢以下优秀的开源社区贡献：
 
 - [RIME](http://rime.im)
-- [Tencent/WCDB](https://github.com/Tencent/WCDB)
 - [雾凇拼音](https://github.com/iDvel/rime-ice)
 - [白霜拼音](https://github.com/gaboolic/rime-frost)
 
