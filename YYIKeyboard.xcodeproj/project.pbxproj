@@ -10,6 +10,7 @@
 		1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 150966282645051A00888907 /* YYIPasteboardViewController.m */; };
 		1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 150966292645051A00888907 /* YYIPasteboardViewController.xib */; };
 		150AC7872625270A00307B1D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7862625270A00307B1D /* AppDelegate.m */; };
+		EBCB00122F4F013F00548DA8 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00112F4F013F00548DA8 /* SceneDelegate.m */; };
 		150AC7922625270B00307B1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7912625270B00307B1D /* Assets.xcassets */; };
 		150AC7952625270B00307B1D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7932625270B00307B1D /* LaunchScreen.storyboard */; };
 		150AC7982625270B00307B1D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7972625270B00307B1D /* main.m */; };
@@ -187,6 +188,8 @@
 		150AC7822625270A00307B1D /* YYIKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YYIKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		150AC7852625270A00307B1D /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		150AC7862625270A00307B1D /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		EBCB00102F4F013F00548DA8 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		EBCB00112F4F013F00548DA8 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		150AC7912625270B00307B1D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		150AC7942625270B00307B1D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		150AC7962625270B00307B1D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -829,6 +832,8 @@
 				150AC7862625270A00307B1D /* AppDelegate.m */,
 				15CA0B76262EBB4900420149 /* AppDelegate+SchemeHandler.h */,
 				15CA0B77262EBB4900420149 /* AppDelegate+SchemeHandler.m */,
+				EBCB00102F4F013F00548DA8 /* SceneDelegate.h */,
+				EBCB00112F4F013F00548DA8 /* SceneDelegate.m */,
 			);
 			path = AppDelegate;
 			sourceTree = "<group>";
@@ -1176,6 +1181,7 @@
 				15A0244E2678A26400325803 /* YYIWebVC.m in Sources */,
 				15CA0B78262EBB4900420149 /* AppDelegate+SchemeHandler.m in Sources */,
 				150AC7872625270A00307B1D /* AppDelegate.m in Sources */,
+				EBCB00122F4F013F00548DA8 /* SceneDelegate.m in Sources */,
 				15A024402678952200325803 /* YYIAgreementVC.m in Sources */,
 				1544F2DC269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */,
 				15FB869A2649243C002B5C04 /* YYIInputSettingVC.m in Sources */,

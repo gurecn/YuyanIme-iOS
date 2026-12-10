@@ -13,6 +13,7 @@
 #import "UIColor+YYIColorStandard.h"
 #import "YYIKeyboardSetting.h"
 #import "YYIOtherSettingVC.h"
+#import "UIApplication+Navigation.h"
 
 typedef NS_ENUM (NSUInteger, YYISettingType) {
     ///输入法设置
@@ -45,7 +46,7 @@ typedef NS_ENUM (NSUInteger, YYISettingType) {
 
 + (UIViewController *)foceShow:(void(^)(void))complete {
 
-    UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
+    UIViewController *rootViewController = [UIApplication keyWindow].rootViewController;
     UIViewController *viewController = [self settingVC:complete];
     
     if (rootViewController.presentedViewController) {

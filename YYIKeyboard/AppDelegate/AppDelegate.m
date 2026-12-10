@@ -5,17 +5,8 @@
 //
 
 #import "AppDelegate.h"
-#import "AppDelegate+SchemeHandler.h"
-#import "YYINavViewController.h"
-#import "YYISettingVC.h"
 #import "UIColor+YYIColorStandard.h"
-#import "YYIKeyboardGuideVC.h"
 #import "YYILocalStorageManager.h"
-#import "YYIAgreementVC.h"
-
-static UIViewController *YYIMakeRootViewController(void) {
-    return [[YYINavViewController alloc] initWithRootViewController:[YYISettingVC new]];
-}
 
 @implementation AppDelegate
 
@@ -32,44 +23,9 @@ static UIViewController *YYIMakeRootViewController(void) {
     }
 #endif
 
-    UIWindow *window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    [window makeKeyAndVisible];
-    self.window = window;
     // 创建数据库
     [[YYILocalStorageManager share] createDB];
-
-    if ([YYILocalStorageManager share].shouldShowAgreement) {
-        YYIAgreementVC *vc = [[YYIAgreementVC alloc] init];
-        __weak typeof(window)wWindow = window;
-        vc.complete = ^{
-            wWindow.rootViewController = YYIMakeRootViewController();
-            [[YYILocalStorageManager share] agreeToTheAgreement];
-        };
-        window.rootViewController = vc;
-        return NO;
-    } else {
-        window.rootViewController = YYIMakeRootViewController();
-    }
     return YES;
-}
-
-- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey, id> *)options {
-    if ([YYILocalStorageManager share].shouldShowAgreement) {
-        return NO;
-    }
-    if ([self handleSchemeWithURL:url]) {
-        return YES;
-    }
-    return NO;
-}
-
-- (void)applicationDidBecomeActive:(UIApplication *)application {
-    [self yyi_applicationDidEnterForeground:application];
-    [YYIKeyboardGuideVC showGuideIfNeed];
-}
-
-- (void)applicationDidEnterBackground:(UIApplication *)application {
-    [self yyi_applicationDidEnterBackground:application];
 }
 
 @end

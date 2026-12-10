@@ -34,6 +34,7 @@
 }
 
 + (UIWindow *)keyWindow {
+    UIWindow *fallback = nil;
     for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) {
         if (![scene isKindOfClass:[UIWindowScene class]]) {
             continue;
@@ -42,8 +43,12 @@
         if (windowScene.activationState == UISceneActivationStateForegroundActive) {
             return windowScene.windows.firstObject;
         }
+        // 进入后台 / 冷启动激活前也保留一个可用窗口（用于 endEditing 等）
+        if (!fallback) {
+            fallback = windowScene.windows.firstObject;
+        }
     }
-    return nil;
+    return fallback;
 }
 @end
 

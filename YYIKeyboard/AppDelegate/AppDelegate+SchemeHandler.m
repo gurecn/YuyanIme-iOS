@@ -28,7 +28,7 @@
 
 UIBackgroundTaskIdentifier  taskID = 0 ;
 - (void)yyi_applicationDidEnterBackground:(UIApplication *)application {
-    [self.window endEditing:YES];
+    [[UIApplication keyWindow] endEditing:YES];
     if (self.presentedViewController) {
         [self.presentedViewController dismissViewControllerAnimated:NO completion:nil];
     }
