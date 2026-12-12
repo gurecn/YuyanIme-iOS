@@ -7,6 +7,7 @@
 #import "YYIVerticalScrollView.h"
 #import "UIColor+YYIColor.h"
 #import "YYIVerticalScrollViewCell.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 
 @interface YYIVerticalScrollView ()<UITableViewDataSource, UITableViewDelegate>
 @property (nonatomic, strong) UITableView *tableView;
@@ -33,6 +34,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.tableView.frame = self.bounds;
+    [self.tableView yyi_disableTopScrollEdgeEffect];
 }
 
 #pragma mark - UIs

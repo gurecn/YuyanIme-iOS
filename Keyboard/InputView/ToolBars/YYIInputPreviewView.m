@@ -6,6 +6,7 @@
 
 #import "YYIInputPreviewView.h"
 #import "UIColor+YYIColor.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 
 @interface YYIUnderLineLabel : UILabel
 
@@ -36,7 +37,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.scrollView.frame = CGRectMake(12, 0, CGRectGetWidth(self.bounds) - 24, CGRectGetHeight(self.bounds));
-    
+    [self.scrollView yyi_disableTopScrollEdgeEffect];
 }
 #pragma mark - Actions
 

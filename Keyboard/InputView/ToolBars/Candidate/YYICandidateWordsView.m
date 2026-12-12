@@ -11,6 +11,7 @@
 #import "YYIVerticalScrollView.h"
 #import "YYICandidateWordsExpandView.h"
 #import "YYILocalStorageManager.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 @interface YYICandidateWordsView ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
     float _fontSize;
 }
@@ -26,6 +27,11 @@
 @end
 static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 @implementation YYICandidateWordsView
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    [_collectionView yyi_disableTopScrollEdgeEffect];
+}
+
 #pragma mark - UIs
 - (void)setupUI {
     [super setupUI];

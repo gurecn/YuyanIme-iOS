@@ -19,6 +19,7 @@
 #import "YYIInputView+Keyboard.h"
 #import "YYIKeyboardFeedbackManager.h"
 #import "YYINumKeyboardView.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 #import "YYIPrivacyManager.h"
 
 @interface YYIKeyboardViewController ()<YYIPasteboardMonitorDelegate> {
@@ -137,6 +138,11 @@ static NSString *documentIdentifier = nil;
 
     [self closeGestureDelay];
 
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    [self.view yyi_disableTopScrollEdgeEffectsRecursively];
 }
 
 - (void)viewWillLayoutSubviews {

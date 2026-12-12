@@ -11,6 +11,7 @@
 		1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 150966292645051A00888907 /* YYIPasteboardViewController.xib */; };
 		150AC7872625270A00307B1D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7862625270A00307B1D /* AppDelegate.m */; };
 		EBCB00122F4F013F00548DA8 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00112F4F013F00548DA8 /* SceneDelegate.m */; };
+		EBCB00222F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00212F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m */; };
 		150AC7922625270B00307B1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7912625270B00307B1D /* Assets.xcassets */; };
 		150AC7952625270B00307B1D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 150AC7932625270B00307B1D /* LaunchScreen.storyboard */; };
 		150AC7982625270B00307B1D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7972625270B00307B1D /* main.m */; };
@@ -247,6 +248,8 @@
 		15378B3426491A35009CD969 /* YYISettingCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYISettingCell.xib; sourceTree = "<group>"; };
 		15393B18263BA42100BC0BFA /* UIResponder+OpenURL.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIResponder+OpenURL.h"; sourceTree = "<group>"; };
 		15393B19263BA42100BC0BFA /* UIResponder+OpenURL.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIResponder+OpenURL.m"; sourceTree = "<group>"; };
+		EBCB00202F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIScrollView+YYIScrollEdgeEffect.h"; sourceTree = "<group>"; };
+		EBCB00212F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIScrollView+YYIScrollEdgeEffect.m"; sourceTree = "<group>"; };
 		15393B1D263BA50C00BC0BFA /* UIApplication+Navigation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIApplication+Navigation.h"; sourceTree = "<group>"; };
 		15393B1E263BA50C00BC0BFA /* UIApplication+Navigation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIApplication+Navigation.m"; sourceTree = "<group>"; };
 		154151B12626878B00B88221 /* YYIInputView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIInputView.h; sourceTree = "<group>"; };
@@ -821,6 +824,8 @@
 			children = (
 				15393B18263BA42100BC0BFA /* UIResponder+OpenURL.h */,
 				15393B19263BA42100BC0BFA /* UIResponder+OpenURL.m */,
+				EBCB00202F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.h */,
+				EBCB00212F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m */,
 			);
 			path = Categories;
 			sourceTree = "<group>";
@@ -1237,6 +1242,7 @@
 				1565830226466AFD00AEB9E3 /* YYIShortcutPhraseCell.m in Sources */,
 				154278BF26452B9D00675860 /* YYIPasteboardCell.m in Sources */,
 				15393B1A263BA42100BC0BFA /* UIResponder+OpenURL.m in Sources */,
+				EBCB00222F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m in Sources */,
 				1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */,
 				154151B32626878B00B88221 /* YYIInputView.m in Sources */,
 				1544F2DD269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */,

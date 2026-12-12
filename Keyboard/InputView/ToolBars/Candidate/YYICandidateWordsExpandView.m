@@ -12,6 +12,7 @@
 #import "YYICandidateCollectionViewLayout.h"
 #import "YYITimerManager.h"
 #import "YYILocalStorageManager.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 
 @interface YYICandidateWordsExpandView ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, YYIVerticalScrollViewDelegate> {
     NSArray *_punctuations;
@@ -89,6 +90,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 - (void)layoutSubviews {
     [super layoutSubviews];
     _leftView.rowHeight = CGRectGetHeight(self.bounds) / kRowCount + 0.5;
+    [_expandCollectionView yyi_disableTopScrollEdgeEffect];
 }
 
 #pragma mark - Actions

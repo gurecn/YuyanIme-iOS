@@ -10,6 +10,7 @@
 #import "YYIShortcutPhraseViewController.h"
 #import "YYIEmojiViewController.h"
 #import "YYIKeyboardLayoutSettingVC.h"
+#import "UIScrollView+YYIScrollEdgeEffect.h"
 
 @implementation YYIOperationViewController
 
@@ -41,6 +42,11 @@
 }
 
 #pragma mark - 自托管输入
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    [self.view yyi_disableTopScrollEdgeEffectsRecursively];
+}
 
 - (BOOL)isLocalTextEditing {
     return NO;
