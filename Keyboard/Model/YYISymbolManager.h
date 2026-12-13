@@ -28,6 +28,16 @@
 + (YYINineChineseModel *)nineChineseKeyboardSymbolWithSwitchKey:(BOOL)switchKey;
 
 /**
+ 获取笔画键盘实体类
+ */
++ (YYINineChineseModel *)strokeKeyboardSymbolWithSwitchKey:(BOOL)switchKey;
+
+/**
+ 获取乱序17键盘实体类
+ */
++ (YYINineChineseModel *)lx17KeyboardSymbolWithSwitchKey:(BOOL)switchKey;
+
+/**
  获取九宫格数字实体类
  */
 + (YYINineNumberModel *)getNineNumberKeyboardSymbol;

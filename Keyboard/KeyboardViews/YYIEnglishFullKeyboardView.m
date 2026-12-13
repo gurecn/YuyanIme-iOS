@@ -158,6 +158,15 @@
                 case YYIDefaultKeyboardTypeFullZh:
                     actionType = YYIKeyActionToZh;
                     break;
+                case YYIDefaultKeyboardTypeDoublePinyin:
+                    actionType = YYIKeyActionToDoublePinyin;
+                    break;
+                case YYIDefaultKeyboardTypeLx17:
+                    actionType = YYIKeyActionToLx17;
+                    break;
+                case YYIDefaultKeyboardTypeStroke:
+                    actionType = YYIKeyActionToStroke;
+                    break;
                 default:
                     actionType = YYIKeyActionToNineZh;
                     break;

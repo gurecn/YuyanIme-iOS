@@ -23,6 +23,7 @@
 @property (nonatomic, strong) CAGradientLayer *gradientLayer;
 @property (nonatomic, weak) id target;
 @property (nonatomic, strong) UILabel *subTitleLabel;
+@property (nonatomic, strong) UILabel *mnemonicLabel;
 
 @end
 
@@ -86,6 +87,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 - (void)layoutSubviews {
     [super layoutSubviews];
     _subTitleLabel.frame = CGRectMake(0, 0, CGRectGetWidth(self.bounds), 12);
+    if (_mnemonicLabel && !_mnemonicLabel.hidden) {
+        _mnemonicLabel.frame = CGRectMake(0, CGRectGetHeight(self.bounds) - 13, CGRectGetWidth(self.bounds), 11);
+    }
     [CATransaction begin];
     [CATransaction setDisableActions:YES];
     self.gradientLayer.frame = self.bounds;
@@ -317,6 +321,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     }
 
     self.subTitleLabel.text = _model.subSymbol;
+    self.mnemonicLabel.text = _model.mnemonic;
+    self.mnemonicLabel.hidden = _model.mnemonic.length == 0;
+    [self setNeedsLayout];
 }
 
 - (void)setDisplayType:(YYIKeyButtonDisplayType)displayType {
@@ -354,6 +361,20 @@ NSString *kDeleteTimer = @"kDeleteTimer";
         _subTitleLabel.textAlignment = NSTextAlignmentCenter;
     }
     return _subTitleLabel;
+}
+
+- (UILabel *)mnemonicLabel {
+    if (!_mnemonicLabel) {
+        _mnemonicLabel = [[UILabel alloc] init];
+        _mnemonicLabel.font = [UIFont systemFontOfSize:8];
+        _mnemonicLabel.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        _mnemonicLabel.textAlignment = NSTextAlignmentCenter;
+        _mnemonicLabel.adjustsFontSizeToFitWidth = YES;
+        _mnemonicLabel.minimumScaleFactor = 0.5;
+        _mnemonicLabel.hidden = YES;
+        [self addSubview:_mnemonicLabel];
+    }
+    return _mnemonicLabel;
 }
 
 - (CAGradientLayer *)gradientLayer {

@@ -26,6 +26,14 @@ typedef NS_ENUM (NSInteger, YYIRimeSchema) {
     YYIRimeSchemaFullPinyin,
     YYIRimeSchemaNinePinyin,
     YYIRimeSchemaEnglish,
+    YYIRimeSchemaDoublePinyinNatural,
+    YYIRimeSchemaDoublePinyinFlypy,
+    YYIRimeSchemaDoublePinyinAbc,
+    YYIRimeSchemaDoublePinyinMspy,
+    YYIRimeSchemaDoublePinyinSogou,
+    YYIRimeSchemaDoublePinyinZiguang,
+    YYIRimeSchemaDoublePinyinLs17,
+    YYIRimeSchemaStroke,
 };
 
 typedef NS_ENUM (NSInteger, YYIRimeDeployStatus) {

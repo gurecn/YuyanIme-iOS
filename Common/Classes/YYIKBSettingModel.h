@@ -33,6 +33,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 首字母大写
 @property (nonatomic, assign) BOOL autoShift;
+
+/// 双拼方案（flypy/natural/abc/mspy/sogou/ziguang）
+@property (nonatomic, copy) NSString *doublePinyinSchema;
+
+/// 双拼按键提示
+@property (nonatomic, assign) BOOL doublePinyinMnemonic;
+
+/// 双拼方案标识（flypy/natural/abc/mspy/sogou/ziguang）
++ (NSArray<NSString *> *)doublePinyinSchemaIdentifiers;
+/// 双拼方案显示名
++ (NSString *)doublePinyinDisplayNameForSchema:(NSString *)schema;
 @end
 
 NS_ASSUME_NONNULL_END

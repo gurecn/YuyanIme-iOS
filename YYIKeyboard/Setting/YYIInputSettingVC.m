@@ -30,12 +30,15 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
     YYIInputSettingTypeCnEn,
     /// 中文联想显示时间
     YYIInputSettingTypeDate,
-
-
+    /// 双拼方案
+    YYIInputSettingTypeDoublePinyinSchema,
+    /// 双拼按键提示
+    YYIInputSettingTypeDoublePinyinMnemonic,
 };
 
 @interface YYIInputSettingModel : NSObject
 @property (nonatomic, copy) NSString *name;
+@property (nonatomic, copy) NSString *detail;
 @property (nonatomic, assign) YYIInputSettingType type;
 @property (nonatomic, assign) BOOL isOn;
 + (YYIInputSettingModel *)modelWithName:(NSString *)name type:(YYIInputSettingType)type isOn:(BOOL)isOn;
@@ -77,6 +80,10 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
             [YYIInputSettingModel modelWithName:@"中英混输" type:YYIInputSettingTypeCnEn isOn:_settingModel.cnEnInput],
         ],
         @[
+            [self doublePinyinSchemaModel],
+            [YYIInputSettingModel modelWithName:@"双拼按键提示" type:YYIInputSettingTypeDoublePinyinMnemonic isOn:_settingModel.doublePinyinMnemonic],
+        ],
+        @[
             [YYIInputSettingModel modelWithName:@"自动首字母大写" type:YYIInputSettingTypeAutoShift isOn:_settingModel.autoShift],
         ],
         @[
@@ -84,7 +91,13 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
         ],
     ];
 
-    _sectionTitles = @[@"中文", @"英文", @"表情"];
+    _sectionTitles = @[@"中文", @"双拼", @"英文", @"表情"];
+}
+
+- (YYIInputSettingModel *)doublePinyinSchemaModel {
+    YYIInputSettingModel *model = [YYIInputSettingModel modelWithName:@"双拼方案" type:YYIInputSettingTypeDoublePinyinSchema isOn:NO];
+    model.detail = [YYIKBSettingModel doublePinyinDisplayNameForSchema:_settingModel.doublePinyinSchema];
+    return model;
 }
 
 - (void)saveData {
@@ -122,6 +135,9 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
         case YYIInputSettingTypeDate:
             _settingModel.datePredict = value;
             break;
+        case YYIInputSettingTypeDoublePinyinMnemonic:
+            _settingModel.doublePinyinMnemonic = value;
+            break;
         default:
             break;
     }
@@ -136,27 +152,26 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     YYIInputSettingModel *model = _dataArray[indexPath.section][indexPath.row];
 
-//    if (model.type == YYIInputSettingTypeFuzzy) {
-//        YYISettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"defaultCell" forIndexPath:indexPath];
-//        cell.titleLabel.text = model.name;
-//        cell.valueLabel.text = model.isOn ? @"打开" : @"关闭";
-//        return cell;
-//    } else {
-        YYISwitchSettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"switchCell" forIndexPath:indexPath];
+    if (model.type == YYIInputSettingTypeDoublePinyinSchema) {
+        YYISettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"defaultCell" forIndexPath:indexPath];
         cell.titleLabel.text = model.name;
-        cell.switchButton.on = model.isOn;
-        cell.switchButton.tag = model.type;
-        if (model.type == YYIInputSettingTypeSpaceThink) {
-            cell.switchButton.enabled = _settingModel.chineseThink;
-        }
-        __weak typeof(self)wSelf = self;
-        cell.switchButtonValueChanged = ^(BOOL isOn, UITableViewCell * _Nonnull cell) {
-            __strong typeof(wSelf)self = wSelf;
-            [self settingValueChanged:model.type value:isOn indexPath:indexPath];
-        };
+        cell.valueLabel.text = model.detail;
         return cell;
-//    }
+    }
 
+    YYISwitchSettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"switchCell" forIndexPath:indexPath];
+    cell.titleLabel.text = model.name;
+    cell.switchButton.on = model.isOn;
+    cell.switchButton.tag = model.type;
+    if (model.type == YYIInputSettingTypeSpaceThink) {
+        cell.switchButton.enabled = _settingModel.chineseThink;
+    }
+    __weak typeof(self)wSelf = self;
+    cell.switchButtonValueChanged = ^(BOOL isOn, UITableViewCell * _Nonnull cell) {
+        __strong typeof(wSelf)self = wSelf;
+        [self settingValueChanged:model.type value:isOn indexPath:indexPath];
+    };
+    return cell;
 }
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
@@ -183,7 +198,32 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    YYIInputSettingModel *model = _dataArray[indexPath.section][indexPath.row];
+    if (model.type == YYIInputSettingTypeDoublePinyinSchema) {
+        [self showDoublePinyinSchemaPicker];
+    }
+}
 
+- (void)showDoublePinyinSchemaPicker {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"双拼方案" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    for (NSString *schema in [YYIKBSettingModel doublePinyinSchemaIdentifiers]) {
+        NSString *name = [YYIKBSettingModel doublePinyinDisplayNameForSchema:schema];
+        BOOL selected = [schema isEqualToString:_settingModel.doublePinyinSchema];
+        NSString *title = selected ? [NSString stringWithFormat:@"✓ %@", name] : name;
+        [alert addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            self->_settingModel.doublePinyinSchema = schema;
+            [self saveData];
+            [self loadData];
+            [self.tableView reloadData];
+        }]];
+    }
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+
+    if (alert.popoverPresentationController) {
+        alert.popoverPresentationController.sourceView = self.view;
+        alert.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 1, 1);
+    }
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 @end

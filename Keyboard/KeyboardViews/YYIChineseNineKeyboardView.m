@@ -35,6 +35,8 @@
     UIButton *_clearButton;
 
     YYINineChineseModel *_dataModel;
+    YYIKeyboardType _keyboardType;
+    BOOL _showMnemonic;
 }
 @property (nonatomic, strong) YYIVerticalScrollView *leftKeysView;
 @property (nonatomic, strong) YYINineGridView *mainKeysView;
@@ -48,8 +50,13 @@
 }
 
 - (instancetype)init:(BOOL)needsInputModeSwitchKey {
+    return [self initWithKeyboardType:YYIKeyboardTypeNineZh needsInputModeSwitchKey:needsInputModeSwitchKey];
+}
+
+- (instancetype)initWithKeyboardType:(YYIKeyboardType)type needsInputModeSwitchKey:(BOOL)needsInputModeSwitchKey {
     self = [super init];
     if (self) {
+        _keyboardType = type;
         _needsInputModeSwitchKey = needsInputModeSwitchKey;
         [self initData];
     }
@@ -94,12 +101,8 @@
     }
     _needsInputModeSwitchKey = needsInputModeSwitchKey;
 
-    _dataModel = [YYISymbolManager nineChineseKeyboardSymbolWithSwitchKey:_needsInputModeSwitchKey];
-
-    [_mainKeysView reloadData];
-    [_bottomKeysView reloadData];
-    [_leftKeysView reloadData];
-    [_rightKeysView reloadData];
+    [self loadDataModel];
+    [self reloadAllKeys];
 }
 
 - (void)setReturnKeyType:(UIReturnKeyType)returnKeyType {
@@ -141,13 +144,63 @@
 #pragma mark - Data
 - (void)initData {
 
-    _engine = [[YYIChineseT9Engine alloc] init];
+    _engine = [self engineForKeyboardType:_keyboardType];
     _engine.delegate = self;
 
-    _dataModel = [YYISymbolManager nineChineseKeyboardSymbolWithSwitchKey:_needsInputModeSwitchKey];
+    _showMnemonic = [[[YYILocalStorageManager share] inputSetting] doublePinyinMnemonic];
 
     [self setupUI];
+    [self loadDataModel];
+    [self reloadAllKeys];
+}
 
+- (void)reloadAllKeys {
+    [_mainKeysView reloadData];
+    [_bottomKeysView reloadData];
+    [_leftKeysView reloadData];
+    [_rightKeysView reloadData];
+}
+
+- (YYIChineseT9Engine *)engineForKeyboardType:(YYIKeyboardType)type {
+    switch (type) {
+        case YYIKeyboardTypeStroke:
+            return [[YYIChineseT9Engine alloc] initWithSchema:YYIRimeSchemaStroke rawPreedit:YES];
+        case YYIKeyboardTypeLx17:
+            return [[YYIChineseT9Engine alloc] initWithSchema:YYIRimeSchemaDoublePinyinLs17 rawPreedit:YES];
+        default:
+            return [[YYIChineseT9Engine alloc] init];
+    }
+}
+
+- (void)loadDataModel {
+    switch (_keyboardType) {
+        case YYIKeyboardTypeStroke:
+            _dataModel = [YYISymbolManager strokeKeyboardSymbolWithSwitchKey:_needsInputModeSwitchKey];
+            break;
+        case YYIKeyboardTypeLx17:
+            _dataModel = [YYISymbolManager lx17KeyboardSymbolWithSwitchKey:_needsInputModeSwitchKey];
+            break;
+        default:
+            _dataModel = [YYISymbolManager nineChineseKeyboardSymbolWithSwitchKey:_needsInputModeSwitchKey];
+            break;
+    }
+
+    if (!_showMnemonic) {
+        for (YYISymbolsModel *model in _dataModel.inputs) {
+            model.mnemonic = nil;
+        }
+    }
+
+    BOOL isLx17 = _keyboardType == YYIKeyboardTypeLx17;
+    _mainKeysView.rows = 3;
+    _mainKeysView.columns = isLx17 ? 6 : 3;
+    _mainKeysView.itemCount = _dataModel.inputs.count;
+    _mainKeysView.rowSpace = isLx17 ? 4 : 6;
+    _mainKeysView.columnSpace = 5;
+}
+
+- (BOOL)hasRightColumn {
+    return _keyboardType != YYIKeyboardTypeLx17;
 }
 
 #pragma mark - UIs
@@ -155,7 +208,9 @@
 - (void)setupUI {
     self.backgroundColor = [UIColor yyi_colorWithHexString:@"#D5D8DC"];
     [self addSubview:self.leftKeysView];
-    [self addSubview:self.rightKeysView];
+    if ([self hasRightColumn]) {
+        [self addSubview:self.rightKeysView];
+    }
     [self addSubview:self.mainKeysView];
     [self addSubview:self.bottomKeysView];
 }
@@ -166,28 +221,36 @@
     CGFloat columnSpace = 4;
     CGFloat rowSpace = 6;
 
-
     CGFloat rowHeight = (CGRectGetHeight(self.bounds) - columnSpace * 3 - verticalPadding * 2) / 4;
     CGFloat sideWidth = (CGRectGetWidth(self.bounds) - rowSpace * 4 - horizontalPadding * 2) / 6;
     CGFloat mainKeysHeight = CGRectGetHeight(self.bounds) - verticalPadding * 2 - rowHeight - columnSpace;
-    if (_needsInputModeSwitchKey) {
-        self.leftKeysView.frame = CGRectMake(horizontalPadding, verticalPadding, sideWidth, CGRectGetHeight(self.bounds) - verticalPadding * 2 - rowHeight - columnSpace);
-        self.leftKeysView.rowHeight = CGRectGetHeight(self.leftKeysView.bounds)/ 4;
-        self.mainKeysView.frame = CGRectMake(CGRectGetMaxX(self.leftKeysView.frame) + rowSpace, verticalPadding, CGRectGetWidth(self.bounds) - (sideWidth + rowSpace + horizontalPadding) * 2, mainKeysHeight);
 
-        self.rightKeysView.frame = CGRectMake(CGRectGetMaxX(self.mainKeysView.frame) + rowSpace, verticalPadding, sideWidth, CGRectGetHeight(self.mainKeysView.bounds));
+    BOOL withSwitch = _needsInputModeSwitchKey;
+    BOOL hasRight = [self hasRightColumn];
 
-        self.bottomKeysView.frame = CGRectMake(horizontalPadding, CGRectGetMaxY(self.mainKeysView.frame) + columnSpace, CGRectGetWidth(self.bounds) - 2 * horizontalPadding, rowHeight);
-    } else {
-        self.leftKeysView.frame = CGRectMake(horizontalPadding, verticalPadding, sideWidth, CGRectGetHeight(self.bounds) - verticalPadding * 2);
-        self.leftKeysView.rowHeight = CGRectGetHeight(self.leftKeysView.bounds)/ 5;
-        self.mainKeysView.frame = CGRectMake(CGRectGetMaxX(self.leftKeysView.frame) + rowSpace, verticalPadding, CGRectGetWidth(self.bounds) - (sideWidth + rowSpace + horizontalPadding) * 2, mainKeysHeight);
+    CGFloat leftHeight = withSwitch ? mainKeysHeight : CGRectGetHeight(self.bounds) - verticalPadding * 2;
+    self.leftKeysView.frame = CGRectMake(horizontalPadding, verticalPadding, sideWidth, leftHeight);
+    self.leftKeysView.rowHeight = leftHeight / (withSwitch ? 4 : 5);
 
-        self.rightKeysView.frame = CGRectMake(CGRectGetMaxX(self.mainKeysView.frame) + rowSpace, verticalPadding, sideWidth, CGRectGetHeight(self.mainKeysView.bounds));
-        self.bottomKeysView.frame = CGRectMake(CGRectGetMinX(self.mainKeysView.frame), CGRectGetMaxY(self.mainKeysView.frame) + columnSpace, CGRectGetWidth(self.mainKeysView.bounds) + sideWidth + rowSpace, rowHeight);
+    CGFloat mainWidth = CGRectGetWidth(self.bounds) - (sideWidth + rowSpace + horizontalPadding) * 2;
+    if (!hasRight) {
+        // 乱序17 没有右侧功能列，把这部分宽度让给主键盘
+        mainWidth += sideWidth + rowSpace;
     }
-    
+    self.mainKeysView.frame = CGRectMake(CGRectGetMaxX(self.leftKeysView.frame) + rowSpace, verticalPadding, mainWidth, mainKeysHeight);
 
+    self.rightKeysView.hidden = !hasRight;
+    if (hasRight) {
+        self.rightKeysView.frame = CGRectMake(CGRectGetMaxX(self.mainKeysView.frame) + rowSpace, verticalPadding, sideWidth, mainKeysHeight);
+    }
+
+    if (withSwitch) {
+        self.bottomKeysView.frame = CGRectMake(horizontalPadding, CGRectGetMaxY(self.mainKeysView.frame) + columnSpace, CGRectGetWidth(self.bounds) - 2 * horizontalPadding, rowHeight);
+    } else if (hasRight) {
+        self.bottomKeysView.frame = CGRectMake(CGRectGetMinX(self.mainKeysView.frame), CGRectGetMaxY(self.mainKeysView.frame) + columnSpace, CGRectGetWidth(self.mainKeysView.bounds) + sideWidth + rowSpace, rowHeight);
+    } else {
+        self.bottomKeysView.frame = CGRectMake(CGRectGetMinX(self.mainKeysView.frame), CGRectGetMaxY(self.mainKeysView.frame) + columnSpace, CGRectGetWidth(self.mainKeysView.bounds), rowHeight);
+    }
 }
 
 #pragma mark - Actions
@@ -230,7 +293,12 @@
             break;
         case YYIKeyActionCharacter:
             if (model.code) { //
-                [_engine inputKeyWithKeyString:model.subSymbol];
+                NSString *keyString = model.inputKey.length > 0 ? model.inputKey : model.subSymbol;
+                // 乱序17 的拼写码是大写末码，schema 只匹配大写输入，小写会被当成单字简拼
+                if (_keyboardType == YYIKeyboardTypeLx17) {
+                    keyString = [keyString uppercaseString];
+                }
+                [_engine inputKeyWithKeyString:keyString ? : @""];
             } else {
                 NSString *text = model.symbol;
                 // 如果预览区无内容 说明_recommendWords 是引擎【联想】的词， 则无需拼接，直接上屏符号
@@ -329,7 +397,14 @@
     }
     YYISymbolsModel *model = _dataModel.inputs[index];
     YYIKeyButton *button = [self buttonWithModel:model];
-    [button.titleLabel setFont:[UIFont fontWithName:@"PingFangSC-Regular" size:18]];
+
+    CGFloat fontSize = 18;
+    if (_keyboardType == YYIKeyboardTypeLx17) {
+        fontSize = 15;
+    } else if (_keyboardType == YYIKeyboardTypeStroke) {
+        fontSize = 22;
+    }
+    [button.titleLabel setFont:[UIFont fontWithName:@"PingFangSC-Regular" size:fontSize]];
     return button;
 }
 
@@ -362,10 +437,15 @@
 }
 
 - (NSArray<NSNumber *> *)itemSizeForDividedLayoutView:(YYIDividedLayoutView *)dividedLayoutView {
-    if (dividedLayoutView == _bottomKeysView) {
-        return _needsInputModeSwitchKey ? @[@0.12, @0.12, @0.44, @0.12, @0.2] : @[@0.16, @0.45, @0.16, @0.23];
+    if (dividedLayoutView != _bottomKeysView) {
+        return nil;
     }
-    return nil;
+    if (_keyboardType == YYIKeyboardTypeLx17) {
+        // 地球、符、123、空格、中/英、发送
+        return _needsInputModeSwitchKey ? @[@0.12, @0.12, @0.12, @0.34, @0.12, @0.18]
+                                        : @[@0.14, @0.14, @0.4, @0.14, @0.18];
+    }
+    return _needsInputModeSwitchKey ? @[@0.12, @0.12, @0.44, @0.12, @0.2] : @[@0.16, @0.45, @0.16, @0.23];
 }
 
 #pragma mark ---YYIVerticalScrollViewDelegate

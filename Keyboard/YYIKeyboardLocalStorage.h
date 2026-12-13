@@ -9,7 +9,10 @@
 typedef NS_ENUM (NSInteger, YYIDefaultKeyboardType) {
     YYIDefaultKeyboardTypeNineZh = 0,
     YYIDefaultKeyboardTypeFullZh,
-    YYIDefaultKeyboardTypeFullEn
+    YYIDefaultKeyboardTypeFullEn,
+    YYIDefaultKeyboardTypeDoublePinyin,
+    YYIDefaultKeyboardTypeLx17,
+    YYIDefaultKeyboardTypeStroke
 };
 
 @interface YYIKeyboardLocalStorage : NSObject

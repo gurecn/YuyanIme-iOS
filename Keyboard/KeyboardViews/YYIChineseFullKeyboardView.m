@@ -13,6 +13,59 @@
 #import "YYIBubbleView.h"
 #import "YYIRimeContext.h"
 #import <YYIRime.h>
+#import "YYILocalStorageManager.h"
+
+static YYIRimeSchema YYIRimeSchemaForDoublePinyinSchema(NSString *schema) {
+    if ([schema isEqualToString:@"natural"]) return YYIRimeSchemaDoublePinyinNatural;
+    if ([schema isEqualToString:@"abc"]) return YYIRimeSchemaDoublePinyinAbc;
+    if ([schema isEqualToString:@"mspy"]) return YYIRimeSchemaDoublePinyinMspy;
+    if ([schema isEqualToString:@"sogou"]) return YYIRimeSchemaDoublePinyinSogou;
+    if ([schema isEqualToString:@"ziguang"]) return YYIRimeSchemaDoublePinyinZiguang;
+    return YYIRimeSchemaDoublePinyinFlypy;
+}
+
+// 与 Android KeyMnemonicPreset 一致，按 QWERTY 按键给出当前方案的韵母提示
+static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeSchema schema) {
+    switch (schema) {
+        case YYIRimeSchemaDoublePinyinNatural:
+            return @{@"Q": @"iu", @"W": @"ia ua", @"R": @"uan van", @"T": @"ue ve", @"Y": @"uai ing",
+                     @"U": @"sh", @"I": @"ch", @"O": @"uo", @"P": @"un vn", @"S": @"iong ong",
+                     @"D": @"iang uang", @"F": @"en", @"G": @"eng", @"H": @"ang", @"J": @"an",
+                     @"K": @"ao", @"L": @"ai", @"Z": @"ei", @"X": @"ie", @"C": @"iao",
+                     @"V": @"ui zh", @"B": @"ou", @"N": @"in", @"M": @"ian"};
+        case YYIRimeSchemaDoublePinyinAbc:
+            return @{@"Q": @"ei", @"W": @"ian", @"E": @"ch", @"R": @"iu er", @"T": @"iang uang",
+                     @"Y": @"ing", @"O": @"uo", @"P": @"uan", @"A": @"zh", @"S": @"iong ong",
+                     @"D": @"ia ua", @"F": @"en", @"G": @"eng", @"H": @"ang", @"J": @"an",
+                     @"K": @"ao", @"L": @"ai", @"Z": @"iao", @"X": @"ie",
+                     @"C": @"in uai", @"V": @"ve sh", @"B": @"ou", @"N": @"un", @"M": @"ue ui"};
+        case YYIRimeSchemaDoublePinyinMspy:
+            return @{@"Q": @"iu", @"W": @"ia ua", @"R": @"uan er", @"T": @"ue", @"Y": @"uai v",
+                     @"U": @"sh", @"I": @"ch", @"O": @"uo", @"P": @"un", @"S": @"ong iong",
+                     @"D": @"iang uang", @"F": @"en", @"G": @"eng", @"H": @"ang", @"J": @"an",
+                     @"K": @"ao", @"L": @"ai", @"Z": @"ei", @"X": @"ie", @"C": @"iao",
+                     @"V": @"ve ui zh", @"B": @"ou", @"N": @"in", @"M": @"ian"};
+        case YYIRimeSchemaDoublePinyinSogou:
+            return @{@"Q": @"iu", @"W": @"ia ua", @"R": @"uan er", @"T": @"ue ve", @"Y": @"uai v",
+                     @"U": @"sh", @"I": @"ch", @"O": @"uo", @"P": @"un", @"S": @"ong iong",
+                     @"D": @"iang uang", @"F": @"en", @"G": @"eng", @"H": @"ang", @"J": @"an",
+                     @"K": @"ao", @"L": @"ai", @"Z": @"ei", @"X": @"ie", @"C": @"iao",
+                     @"V": @"ui zh", @"B": @"ou", @"N": @"in", @"M": @"ian"};
+        case YYIRimeSchemaDoublePinyinZiguang:
+            return @{@"Q": @"ao", @"W": @"en", @"R": @"an", @"T": @"eng", @"Y": @"in uai",
+                     @"U": @"zh", @"I": @"sh", @"O": @"uo", @"P": @"ai", @"A": @"ch",
+                     @"S": @"ang", @"D": @"ie", @"F": @"ian", @"G": @"iang uang",
+                     @"H": @"ong iong", @"J": @"iu er", @"K": @"ei", @"L": @"uan", @"Z": @"ou",
+                     @"X": @"ia ua", @"B": @"iao", @"N": @"ui ve ue", @"M": @"un"};
+        case YYIRimeSchemaDoublePinyinFlypy:
+        default:
+            return @{@"Q": @"iu", @"W": @"ei", @"R": @"uan van", @"T": @"ue ve", @"Y": @"un vn",
+                     @"U": @"sh", @"I": @"ch", @"O": @"uo", @"P": @"ie", @"S": @"iong ong",
+                     @"D": @"ai", @"F": @"en", @"G": @"eng", @"H": @"ang", @"J": @"an",
+                     @"K": @"ing uai", @"L": @"iang uang", @"Z": @"ou", @"X": @"ia ua", @"C": @"ao",
+                     @"V": @"ui zh", @"B": @"in", @"N": @"iao", @"M": @"ian"};
+    }
+}
 
 @interface YYIChineseFullKeyboardView ()<YYIFullKeyboardViewDelegate, YYIRimeDelegate> {
     NSString *_previewText;
@@ -22,6 +75,9 @@
     NSArray <NSArray *> *_dataArray;
 
     YYIRime *_engine;
+    YYIRimeSchema _schema;
+    BOOL _mnemonicEnabled;
+    NSDictionary<NSString *, NSString *> *_mnemonicMap;
 }
 @property (nonatomic, strong) YYIFullKeyboardView *keyboardView;
 @end
@@ -35,8 +91,23 @@
 }
 
 - (instancetype)init:(BOOL)needsInputModeSwitchKey {
+    return [self initWithSchema:YYIRimeSchemaFullPinyin mnemonic:NO needsInputModeSwitchKey:needsInputModeSwitchKey];
+}
+
+- (instancetype)initDoublePinyin:(BOOL)needsInputModeSwitchKey {
+    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
+    YYIRimeSchema schema = YYIRimeSchemaForDoublePinyinSchema(setting.doublePinyinSchema);
+    return [self initWithSchema:schema mnemonic:setting.doublePinyinMnemonic needsInputModeSwitchKey:needsInputModeSwitchKey];
+}
+
+- (instancetype)initWithSchema:(YYIRimeSchema)schema
+                      mnemonic:(BOOL)mnemonic
+        needsInputModeSwitchKey:(BOOL)needsInputModeSwitchKey {
     self = [super init];
     if (self) {
+        _schema = schema;
+        _mnemonicEnabled = mnemonic;
+        _mnemonicMap = YYIDoublePinyinMnemonicMap(schema);
         _needsInputModeSwitchKey = needsInputModeSwitchKey;
         [self initData];
     }
@@ -95,7 +166,7 @@
 #pragma mark - Data
 - (void)initData {
 
-    _engine = [[YYIRime alloc] initWithSchema:YYIRimeSchemaFullPinyin];
+    _engine = [[YYIRime alloc] initWithSchema:_schema];
     _engine.delegate = self;
     
     _dataArray = [NSMutableArray arrayWithArray:[YYISymbolManager allChineseKeyboardSymbol:_needsInputModeSwitchKey]];
@@ -254,10 +325,19 @@
     }
 }
 
+- (void)applyMnemonicToModel:(YYISymbolsModel *)model {
+    model.mnemonic = nil;
+    if (!_mnemonicEnabled || model.keyAction != YYIKeyActionCharacter || model.symbol.length != 1) {
+        return;
+    }
+    model.mnemonic = _mnemonicMap[[model.symbol uppercaseString]];
+}
+
 - (void)fullKeyboardView:(YYIFullKeyboardView *)fullKeyboardView updateView:(__kindof UIView *)view atIndexPath:(NSIndexPath *)indexPath {
     YYIKeyButton *button = view;
     if (indexPath.section < _dataArray.count) {
         YYISymbolsModel *model = _dataArray[indexPath.section][indexPath.row];
+        [self applyMnemonicToModel:model];
         button.model = model;
         button.showTapBubble = YES;
         button.delegate = self.bubbleView;

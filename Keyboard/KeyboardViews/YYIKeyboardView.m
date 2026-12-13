@@ -21,6 +21,15 @@
         case YYIKeyboardTypeNineZh:
             view = [[YYIChineseNineKeyboardView alloc] init:needsInputModeSwitchKey];
             break;
+        case YYIKeyboardTypeDoublePinyin:
+            view = [[YYIChineseFullKeyboardView alloc] initDoublePinyin:needsInputModeSwitchKey];
+            break;
+        case YYIKeyboardTypeLx17:
+            view = [[YYIChineseNineKeyboardView alloc] initWithKeyboardType:YYIKeyboardTypeLx17 needsInputModeSwitchKey:needsInputModeSwitchKey];
+            break;
+        case YYIKeyboardTypeStroke:
+            view = [[YYIChineseNineKeyboardView alloc] initWithKeyboardType:YYIKeyboardTypeStroke needsInputModeSwitchKey:needsInputModeSwitchKey];
+            break;
         case YYIKeyboardTypeEn:
             view = [[YYIEnglishFullKeyboardView alloc] init:NO];
             break;

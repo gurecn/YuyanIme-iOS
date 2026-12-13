@@ -44,7 +44,7 @@ static YYIKeyboardLocalStorage *keyboardLocalStorage;
 
 - (void)setChineseKeyboardType:(NSInteger)chineseKeyboardType {
     _chineseKeyboardType = chineseKeyboardType;
-    [[NSUserDefaults standardUserDefaults] setInteger:_keyboardType forKey:kChineseKeyboardType];
+    [[NSUserDefaults standardUserDefaults] setInteger:_chineseKeyboardType forKey:kChineseKeyboardType];
 }
 
 

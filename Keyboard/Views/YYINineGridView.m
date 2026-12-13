@@ -20,6 +20,7 @@
     self = [super initWithFrame:frame];
     if (self) {
         _viewsArray = [NSMutableArray array];
+        [self setupDefaults];
     }
     return self;
 }
@@ -28,9 +29,19 @@
     self = [super initWithCoder:coder];
     if (self) {
         _viewsArray = [NSMutableArray array];
+        [self setupDefaults];
     }
     return self;
 }
+
+- (void)setupDefaults {
+    _rows = 3;
+    _columns = 3;
+    _itemCount = 9;
+    _rowSpace = 6;
+    _columnSpace = 5;
+}
+
 - (void)layoutSubviews {
     [super layoutSubviews];
     [self updateFrame];
@@ -38,15 +49,16 @@
 
 #pragma mark - UIs
 - (void)updateFrame {
-    CGFloat rowSpace = 6;
-    CGFloat columnSpace = 5;
-    CGFloat itemWidth = (CGRectGetWidth(self.bounds) - 2 * rowSpace)/3;
-    CGFloat itemHeight = (CGRectGetHeight(self.bounds) - 2 * columnSpace)/3;
-    for (NSInteger index = 0; index < 9; index++) {
-        if (index < _viewsArray.count) {
-            UIView *button = _viewsArray[index];
-            button.frame = CGRectMake((index % 3) * (itemWidth + rowSpace), (index / 3) * (itemHeight + columnSpace), itemWidth, itemHeight);
-        }
+    NSInteger rows = MAX(1, self.rows);
+    NSInteger columns = MAX(1, self.columns);
+    CGFloat itemWidth = (CGRectGetWidth(self.bounds) - (columns - 1) * self.rowSpace) / columns;
+    CGFloat itemHeight = (CGRectGetHeight(self.bounds) - (rows - 1) * self.columnSpace) / rows;
+    for (NSInteger index = 0; index < _viewsArray.count; index++) {
+        UIView *button = _viewsArray[index];
+        button.frame = CGRectMake((index % columns) * (itemWidth + self.rowSpace),
+                                  (index / columns) * (itemHeight + self.columnSpace),
+                                  itemWidth,
+                                  itemHeight);
     }
 }
 
@@ -55,7 +67,9 @@
     
     [_viewsArray makeObjectsPerformSelector:@selector(removeFromSuperview)];
     [_viewsArray removeAllObjects];
-    for (NSInteger index = 0; index < 9; index++) {
+
+    NSInteger count = self.itemCount > 0 ? self.itemCount : MAX(1, self.rows) * MAX(1, self.columns);
+    for (NSInteger index = 0; index < count; index++) {
 
         UIView *view = [self.delegate nineGridView:self itemAtIndex:index];
         if (view == nil) {
@@ -64,6 +78,7 @@
         [self addSubview:view];
         [_viewsArray addObject:view];
     }
+    [self setNeedsLayout];
 }
 
 #pragma mark - setter && getter

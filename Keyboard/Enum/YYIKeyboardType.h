@@ -12,5 +12,8 @@ typedef NS_ENUM (NSUInteger, YYIKeyboardType) {
     YYIKeyboardTypeEn,
     YYIKeyboardTypeNum,
     YYIKeyboardTypeSymbol,
+    YYIKeyboardTypeDoublePinyin,
+    YYIKeyboardTypeLx17,
+    YYIKeyboardTypeStroke,
 };
 #endif /* YYIKeyboardType_h */

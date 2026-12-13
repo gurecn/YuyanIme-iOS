@@ -218,6 +218,30 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
             case YYIRimeSchemaEnglish:
                 _schemaName = @"english";
                 break;
+            case YYIRimeSchemaDoublePinyinNatural:
+                _schemaName = @"double_pinyin_natural";
+                break;
+            case YYIRimeSchemaDoublePinyinFlypy:
+                _schemaName = @"double_pinyin_flypy";
+                break;
+            case YYIRimeSchemaDoublePinyinAbc:
+                _schemaName = @"double_pinyin_abc";
+                break;
+            case YYIRimeSchemaDoublePinyinMspy:
+                _schemaName = @"double_pinyin_mspy";
+                break;
+            case YYIRimeSchemaDoublePinyinSogou:
+                _schemaName = @"double_pinyin_sogou";
+                break;
+            case YYIRimeSchemaDoublePinyinZiguang:
+                _schemaName = @"double_pinyin_ziguang";
+                break;
+            case YYIRimeSchemaDoublePinyinLs17:
+                _schemaName = @"double_pinyin_ls17";
+                break;
+            case YYIRimeSchemaStroke:
+                _schemaName = @"stroke";
+                break;
             default:
                 break;
         }

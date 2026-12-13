@@ -26,6 +26,7 @@
     YYIInputView *_inputContentView;
     NSMutableArray *_keyboardRecoderArray;
     NSString *_documentIdentifier;
+    NSString *_layoutSettingSignature;
     
 }
 @end
@@ -86,12 +87,27 @@ static BOOL kNeedsInputModeSwitchKey;
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    [[YYILocalStorageManager share] reloadUserDefaults];
     if ([YYIPrivacyManager hasPendingCleanup]) {
         [self setupRimeWithPrivacy];
         [self reloadKeyboard];
-    } else {
-        [YYIRime setPrivacyMode:[YYIPrivacyManager isPrivacyEnabled]];
+        return;
     }
+    // 键盘外修改了双拼方案/按键提示后，重新进入键盘时按需重建，避免沿用旧提示
+    NSString *signature = [self layoutSettingSignature];
+    if (_layoutSettingSignature.length > 0 && ![signature isEqualToString:_layoutSettingSignature]) {
+        [self reloadKeyboard];
+        return;
+    }
+    [YYIRime setPrivacyMode:[YYIPrivacyManager isPrivacyEnabled]];
+}
+
+- (NSString *)layoutSettingSignature {
+    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
+    return [NSString stringWithFormat:@"%@-%d-%ld",
+            setting.doublePinyinSchema ?: @"",
+            setting.doublePinyinMnemonic,
+            (long)[YYIKeyboardLocalStorage share].keyboardType];
 }
 
 static NSString *documentIdentifier = nil;
@@ -124,6 +140,15 @@ static NSString *documentIdentifier = nil;
                     break;
                 case YYIDefaultKeyboardTypeFullEn:
                     [self handleInput:nil action:YYIKeyActionToEn];
+                    break;
+                case YYIDefaultKeyboardTypeDoublePinyin:
+                    [self handleInput:nil action:YYIKeyActionToDoublePinyin];
+                    break;
+                case YYIDefaultKeyboardTypeLx17:
+                    [self handleInput:nil action:YYIKeyActionToLx17];
+                    break;
+                case YYIDefaultKeyboardTypeStroke:
+                    [self handleInput:nil action:YYIKeyActionToStroke];
                     break;
                 default:
                     break;
@@ -198,6 +223,15 @@ static NSString *documentIdentifier = nil;
         case YYIDefaultKeyboardTypeFullEn:
             [self handleInput:nil action:YYIKeyActionToEn];
             break;
+        case YYIDefaultKeyboardTypeDoublePinyin:
+            [self handleInput:nil action:YYIKeyActionToDoublePinyin];
+            break;
+        case YYIDefaultKeyboardTypeLx17:
+            [self handleInput:nil action:YYIKeyActionToLx17];
+            break;
+        case YYIDefaultKeyboardTypeStroke:
+            [self handleInput:nil action:YYIKeyActionToStroke];
+            break;
         default:
             break;
     }
@@ -209,6 +243,7 @@ static NSString *documentIdentifier = nil;
     _inputContentView.shouldDoAction = ^(YYIKeyboardOperation action) {
         [weakSelf handleKeyboardOperation:action];
     };
+    _layoutSettingSignature = [self layoutSettingSignature];
 }
 
 - (BOOL)isNumberKeyboardActive {
@@ -313,6 +348,30 @@ static NSString *documentIdentifier = nil;
             }
             break;
         }
+        case YYIKeyActionToDoublePinyin: { // 双拼全键盘
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeDoublePinyin needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeDoublePinyin;
+                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeDoublePinyin;
+            }
+            break;
+        }
+        case YYIKeyActionToLx17: { // 乱序17
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeLx17 needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeLx17;
+                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeLx17;
+            }
+            break;
+        }
+        case YYIKeyActionToStroke: { // 笔画
+            keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeStroke needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
+            if (self.hasFullAccess) {
+                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeStroke;
+                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeStroke;
+            }
+            break;
+        }
         case YYIKeyActionToEn: { // 英文全键盘
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeEn needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
             if (self.hasFullAccess) {
@@ -338,6 +397,7 @@ static NSString *documentIdentifier = nil;
     [_inputContentView setupKeyboard:keyboard];
     keyboard.returnKeyType = self.textDocumentProxy.returnKeyType;
     [_inputContentView.keyboardView.nextButton addTarget:self action:@selector(handleInputModeListFromView:withEvent:) forControlEvents:UIControlEventAllTouchEvents];
+    _layoutSettingSignature = [self layoutSettingSignature];
     return YES;
 }
 
@@ -389,6 +449,18 @@ static NSString *documentIdentifier = nil;
         }
         case YYIKeyboardOperationToNineZh: {
             [self handleInput:nil action:YYIKeyActionToNineZh];
+            break;
+        }
+        case YYIKeyboardOperationToDoublePinyin: {
+            [self handleInput:nil action:YYIKeyActionToDoublePinyin];
+            break;
+        }
+        case YYIKeyboardOperationToLx17: {
+            [self handleInput:nil action:YYIKeyActionToLx17];
+            break;
+        }
+        case YYIKeyboardOperationToStroke: {
+            [self handleInput:nil action:YYIKeyActionToStroke];
             break;
         }
         default: {

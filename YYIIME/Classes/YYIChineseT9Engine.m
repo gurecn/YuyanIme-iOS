@@ -22,15 +22,43 @@ static NSString *YYIT9RimeKeyForDigit(NSString *digit) {
 
 @interface YYIChineseT9Engine () <YYIRimeDelegate> {
     YYIRime *_rime;
+    YYIRimeSchema _schema;
+    BOOL _rawPreedit;
 }
 
 @end
 
+/// 笔画 schema 的编码字母转成形似笔画，与 schema 的 preedit_format 保持一致
+static NSString *YYIStrokeDisplayText(NSString *preedit) {
+    if (preedit.length == 0) {
+        return preedit;
+    }
+    NSMutableString *display = [NSMutableString string];
+    NSString *glyphs = @"⼀⼁⼃⼂⼄*";
+    NSString *codes = @"HSPNZX";
+    for (NSUInteger index = 0; index < preedit.length; index++) {
+        unichar unit = [preedit characterAtIndex:index];
+        NSUInteger position = [codes rangeOfString:[NSString stringWithFormat:@"%C", (unichar)toupper(unit)]].location;
+        if (position != NSNotFound) {
+            [display appendString:[glyphs substringWithRange:NSMakeRange(position, 1)]];
+        } else {
+            [display appendFormat:@"%C", unit];
+        }
+    }
+    return display;
+}
+
 @implementation YYIChineseT9Engine
 - (instancetype)init {
+    return [self initWithSchema:YYIRimeSchemaNinePinyin rawPreedit:NO];
+}
+
+- (instancetype)initWithSchema:(YYIRimeSchema)schema rawPreedit:(BOOL)rawPreedit {
     self = [super init];
     if (self) {
-        _rime = [[YYIRime alloc] initWithSchema:YYIRimeSchemaNinePinyin];
+        _schema = schema;
+        _rawPreedit = rawPreedit;
+        _rime = [[YYIRime alloc] initWithSchema:schema];
         _rime.delegate = self;
     }
     return self;
@@ -87,23 +115,30 @@ static NSString *YYIT9RimeKeyForDigit(NSString *digit) {
 - (void)didFetchResult:(YYIRimeContext *)rimeContext candidateWords:(NSArray<NSString *> *)candidateWords onScreenText:(NSString *)onScreenText {
 
     NSString *confirmingPinyin;
-    if (rimeContext.composition.preeditedText.length > 0) {
-        confirmingPinyin = [NSString stringWithFormat:@"%@%@", [rimeContext.composition.preeditedText substringToIndex:rimeContext.composition.selectionStart], rimeContext.composition.formatPreeditedText];
+    NSRange range = NSMakeRange(0, 0);
+    if (_rawPreedit) {
+        // 笔画/乱序17 的预编辑就是输入串，笔画再转成形似笔画
+        NSString *preedit = rimeContext.composition.preeditedText;
+        confirmingPinyin = _schema == YYIRimeSchemaStroke ? YYIStrokeDisplayText(preedit) : preedit;
+        range = NSMakeRange(0, preedit.length);
+    } else {
+        if (rimeContext.composition.preeditedText.length > 0) {
+            confirmingPinyin = [NSString stringWithFormat:@"%@%@", [rimeContext.composition.preeditedText substringToIndex:rimeContext.composition.selectionStart], rimeContext.composition.formatPreeditedText];
+        }
+
+        // 结尾分词符的去留由引擎给的编码串自己决定，见 -[YYIRime formatPreedit:candidateComment:]
+        if (rimeContext.composition.preeditedText.length > 0) {
+            NSError *error;
+            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"[A-Z]([A-Z '])+" options:NSRegularExpressionCaseInsensitive error:&error];
+            NSArray<NSTextCheckingResult *> *result = [regex matchesInString:rimeContext.composition.preeditedText options:0 range:NSMakeRange(0, rimeContext.composition.preeditedText.length)];
+            if (result.count > 0) {
+                range = result.firstObject.range;
+            }
+        }
     }
 
     // 选词上屏后不再展示候选拼音，否则展示引擎给出的候选拼音
     NSArray<NSString *> *pinyins = onScreenText.length > 0 ? @[] : [_rime pinyinCandidates];
-
-    // 结尾分词符的去留由引擎给的编码串自己决定，见 -[YYIRime formatPreedit:candidateComment:]
-    NSRange range = NSMakeRange(0, 0);
-    if (rimeContext.composition.preeditedText.length > 0) {
-        NSError *error;
-        NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"[A-Z]([A-Z '])+" options:NSRegularExpressionCaseInsensitive error:&error];
-        NSArray<NSTextCheckingResult *> *result = [regex matchesInString:rimeContext.composition.preeditedText options:0 range:NSMakeRange(0, rimeContext.composition.preeditedText.length)];
-        if (result.count > 0) {
-            range = result.firstObject.range;
-        }
-    }
 
     [self.delegate didFetchResult:rimeContext candidateWords:candidateWords pinyinWords:pinyins underLineRange:range confirmingText:confirmingPinyin ?: @"" onScreenText:onScreenText];
 }

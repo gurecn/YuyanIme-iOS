@@ -265,8 +265,23 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 - (void)switchKeyboardForActiveField {
     YYIKeyboardOperation operation = YYIKeyboardOperationToFullEn;
     if (_activeField == YYIPhraseEditorFieldContent) {
-        NSInteger type = [YYIKeyboardLocalStorage share].chineseKeyboardType;
-        operation = (type == YYIDefaultKeyboardTypeFullZh) ? YYIKeyboardOperationToFullZh : YYIKeyboardOperationToNineZh;
+        switch ([YYIKeyboardLocalStorage share].chineseKeyboardType) {
+            case YYIDefaultKeyboardTypeFullZh:
+                operation = YYIKeyboardOperationToFullZh;
+                break;
+            case YYIDefaultKeyboardTypeDoublePinyin:
+                operation = YYIKeyboardOperationToDoublePinyin;
+                break;
+            case YYIDefaultKeyboardTypeLx17:
+                operation = YYIKeyboardOperationToLx17;
+                break;
+            case YYIDefaultKeyboardTypeStroke:
+                operation = YYIKeyboardOperationToStroke;
+                break;
+            default:
+                operation = YYIKeyboardOperationToNineZh;
+                break;
+        }
     }
     [self.delegate operationView:self shouldDoAction:operation];
 }

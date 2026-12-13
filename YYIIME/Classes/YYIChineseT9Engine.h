@@ -5,6 +5,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "YYIRime.h"
 @class YYIRimeContext;
 @protocol YYIChineseT9EngineDelegate <NSObject>
 
@@ -30,6 +31,11 @@
 @property (nonatomic, assign) BOOL traditionalInput;
 @property (nonatomic, assign) BOOL cnEnInput;
 @property (nonatomic, assign) BOOL datePredict;
+
+/// 默认九键（t9_pinyin）
+- (instancetype)init;
+/// 指定 schema；rawPreedit 为 YES 时预编辑直接使用引擎输入串（笔画/乱序17）
+- (instancetype)initWithSchema:(YYIRimeSchema)schema rawPreedit:(BOOL)rawPreedit;
 
 - (void)inputKeyWithKeyString:(NSString *)keyString;
 

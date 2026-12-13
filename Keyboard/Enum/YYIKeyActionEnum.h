@@ -23,6 +23,9 @@ typedef NS_ENUM (NSUInteger, YYIKeyAction) {
     YYIKeyActionToNineZh = 2005,      //切换拼音九键
     YYIKeyActionToSymbol = 2006,      //切换至符号
     YYIKeyActionToNum = 2007,         //切换至数字
+    YYIKeyActionToDoublePinyin = 2008,//切换至双拼全键盘
+    YYIKeyActionToLx17 = 2009,        //切换至乱序17
+    YYIKeyActionToStroke = 2010,      //切换至笔画
 };
 
 #endif /* YYIKeyActionEnum_h */

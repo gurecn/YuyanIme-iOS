@@ -166,6 +166,12 @@ static NSString *kCandidateFontSize = @"kCandidateFontSize";
         settingModel.datePredict = YES;
     }
 
+    // 旧版本设置里没有双拼字段，按默认小鹤双拼 + 按键提示补齐
+    if (settingModel.doublePinyinSchema.length == 0) {
+        settingModel.doublePinyinSchema = @"flypy";
+        settingModel.doublePinyinMnemonic = YES;
+    }
+
     return settingModel;
 }
 

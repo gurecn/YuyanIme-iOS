@@ -19,6 +19,8 @@
 @property (nonatomic, assign) BOOL isFullWidth; //!<是否为全角符号
 @property (nonatomic, copy) NSString *subSymbol;//!<默认值上边的副值，一般都是符号或者数字，只存在输入按钮上，功能按钮上是没有的
 @property (nonatomic, copy) NSString *code;//!<引擎键值
+@property (nonatomic, copy) NSString *inputKey;//!<送入引擎的按键字符串（九键默认用 subSymbol 的数字映射）
+@property (nonatomic, copy) NSString *mnemonic;//!<按键下方的助记提示（双拼/乱序17）
 
 
 @property (nonatomic, copy) NSString *chars;//!<长按时显示的字符
