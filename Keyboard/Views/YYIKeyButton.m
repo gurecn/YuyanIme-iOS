@@ -53,7 +53,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
     if (highlighted) {
         if (_model.highlightedImageName) {
-            [self setImage:[UIImage imageNamed:_model.highlightedImageName] forState:UIControlStateNormal];
+            UIImage *image = [[UIImage imageNamed:_model.highlightedImageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+            [self setImage:image forState:UIControlStateNormal];
+            self.tintColor = [UIColor yyi_textColor];
         }
 
         BOOL isCharacter = _model.displayType == YYIKeyButtonTypeCharacter;
@@ -63,7 +65,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
         [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
     } else {
         if (_model.imageName) {
-            [self setImage:[UIImage imageNamed:_model.imageName] forState:UIControlStateNormal];
+            UIImage *image = [[UIImage imageNamed:_model.imageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+            [self setImage:image forState:UIControlStateNormal];
+            self.tintColor = self.displayType == YYIKeyButtonTypeSend ? [UIColor whiteColor] : [UIColor yyi_textColor];
         }
         if (self.displayType == YYIKeyButtonTypeSend) {
             self.gradientLayer.hidden = NO;
@@ -264,8 +268,10 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 - (void)setModel:(YYISymbolsModel *)model {
     _model = model;
     if (model.imageName.length > 0) {
-        [self setImage:[UIImage imageNamed:model.imageName] forState:UIControlStateNormal];
+        UIImage *image = [[UIImage imageNamed:model.imageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        [self setImage:image forState:UIControlStateNormal];
         [self setTitle:nil forState:UIControlStateNormal];
+        self.tintColor = model.displayType == YYIKeyButtonTypeSend ? [UIColor whiteColor] : [UIColor yyi_textColor];
     } else {
         NSRange range = [model.symbol rangeOfString:@"/"];
         NSDictionary *lowercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:18], NSForegroundColorAttributeName:[UIColor yyi_colorWithHexString:@"#131415"]};

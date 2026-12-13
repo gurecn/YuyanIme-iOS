@@ -366,6 +366,10 @@ static NSString *documentIdentifier = nil;
             break;
         }
         case YYIKeyboardOperationShowMoreSetting: {
+            if (!self.hasFullAccess) {
+                [_inputContentView yyi_showToast:@"请先在系统设置中开启语燕的「允许完全访问」"];
+                break;
+            }
             [self openMoreSetting];
             break;
         }

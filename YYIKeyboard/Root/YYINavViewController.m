@@ -52,7 +52,7 @@
 - (void)pushViewController:(UIViewController *)viewController animated:(BOOL)animated {
     viewController.hidesBottomBarWhenPushed = self.viewControllers.count > 0;
     if (self.viewControllers.count > 0) {
-        viewController.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_back_black"] style:UIBarButtonItemStylePlain target:self action:@selector(back)];
+        viewController.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_menu_back"] style:UIBarButtonItemStylePlain target:self action:@selector(back)];
     }
     [super pushViewController:viewController animated:animated];
 }

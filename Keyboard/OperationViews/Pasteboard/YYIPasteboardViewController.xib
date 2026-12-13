@@ -32,7 +32,7 @@
                             <constraints>
                                 <constraint firstAttribute="width" constant="44" id="V9H-fH-gBC"/>
                             </constraints>
-                            <state key="normal" image="yyi_icon_forward"/>
+                            <state key="normal" image="ic_menu_back"/>
                             <connections>
                                 <action selector="shouldBack:" destination="-1" eventType="touchUpInside" id="4oO-gO-J65"/>
                             </connections>
@@ -64,7 +64,7 @@
                         </button>
                         <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RT9-H4-rOS">
                             <rect key="frame" x="325" y="0.0" width="24" height="42"/>
-                            <state key="normal" image="yyi_del_color_full"/>
+                            <state key="normal" image="ic_menu_delete"/>
                             <connections>
                                 <action selector="deleteSelected" destination="-1" eventType="touchUpInside" id="rZW-ZB-sFh"/>
                             </connections>
@@ -113,8 +113,8 @@
         </view>
     </objects>
     <resources>
-        <image name="yyi_del_color_full" width="24" height="24"/>
-        <image name="yyi_icon_forward" width="15" height="15"/>
+        <image name="ic_menu_delete" width="24" height="24"/>
+        <image name="ic_menu_back" width="15" height="15"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

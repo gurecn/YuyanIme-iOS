@@ -135,9 +135,9 @@
         self.isCapsLock = YES;
     }
     if (_alwaysCapsLock) {
-        _shiftButton.model.imageName = @"yyi_kb_shift_lock";
+        _shiftButton.model.imageName = @"shift_lock_2_icon";
     } else {
-        _shiftButton.model.imageName = _isCapsLock ? @"yyi_kb_shift_s" : @"yyi_kb_shift";
+        _shiftButton.model.imageName = _isCapsLock ? @"shift_on_1_icon" : @"shift_off_0_icon";
     }
 }
 
@@ -309,9 +309,9 @@
         }
 
         if (_alwaysCapsLock) {
-            _shiftButton.model.imageName = @"yyi_kb_shift_lock";
+            _shiftButton.model.imageName = @"shift_lock_2_icon";
         } else {
-            _shiftButton.model.imageName = _isCapsLock ? @"yyi_kb_shift_s" : @"yyi_kb_shift";
+            _shiftButton.model.imageName = _isCapsLock ? @"shift_on_1_icon" : @"shift_off_0_icon";
         }
     }
 }

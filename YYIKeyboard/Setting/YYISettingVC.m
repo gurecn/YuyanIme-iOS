@@ -84,7 +84,7 @@ typedef NS_ENUM (NSUInteger, YYISettingType) {
     ];
     
     if (_isPresent) {
-        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_back_black"] style:UIBarButtonItemStylePlain target:self action:@selector(dismiss)];
+        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_menu_back"] style:UIBarButtonItemStylePlain target:self action:@selector(dismiss)];
     }
 
 }

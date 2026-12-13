@@ -16,17 +16,45 @@
     if (![url hasPrefix:@"YYIForKeyboard"]) {
         url = [NSString stringWithFormat:@"%@://%@", @"YYIForKeyboard", url];
     }
+    Class applicationClass = NSClassFromString(@"UIApplication");
     UIResponder *responder = self;
 
     while ((responder = [responder nextResponder])) {
-        if ([responder _isInHostAPP]) {
-            url = [url stringByReplacingOccurrencesOfString:@"YYIForKeyboard" withString:@"YYIInAPP"];
+        // iOS 26 的 UIScene 也实现了 openURL:options:completionHandler:，
+        // 但只是转发桩，调用即 doesNotRecognizeSelector 崩溃，必须跳过，只认 UIApplication
+        if (applicationClass && ![responder isKindOfClass:applicationClass]) {
+            continue;
         }
-       NSString * urlcodingString =  [url stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]];
+
+        NSString *target = url;
+        if ([responder _isInHostAPP]) {
+            target = [target stringByReplacingOccurrencesOfString:@"YYIForKeyboard" withString:@"YYIInAPP"];
+        }
+        NSURL *targetURL = [NSURL URLWithString:target];
+        if (!targetURL) {
+            continue;
+        }
+
+        // iOS 18 起 responder 链上的 openURL: 被系统停用（只返回 NO 并打日志），
+        // 优先使用 openURL:options:completionHandler:；老系统回退到 openURL:
+        SEL openSelector = NSSelectorFromString(@"openURL:options:completionHandler:");
+        if ([responder respondsToSelector:openSelector]) {
+            typedef void (*YYIOpenURLFunction)(id, SEL, NSURL *, NSDictionary *, void (^)(BOOL));
+            YYIOpenURLFunction function = (YYIOpenURLFunction)[responder methodForSelector:openSelector];
+            function(responder, openSelector, targetURL, @{}, ^(BOOL success) {
+                if (!success) {
+                    NSLog(@"YYI: openURL failed: %@", targetURL);
+                }
+            });
+            return;
+        }
         if ([responder respondsToSelector:@selector(openURL:)]) {
-            [responder performSelector:@selector(openURL:) withObject:[NSURL URLWithString:urlcodingString]];
+            [responder performSelector:@selector(openURL:) withObject:targetURL];
+            return;
         }
     }
+
+    NSLog(@"YYI: no UIApplication found in responder chain, cannot open %@", url);
 }
 
 - (BOOL)_isInHostAPP {
@@ -49,4 +77,3 @@
 }
 
 @end
-

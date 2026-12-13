@@ -10,6 +10,7 @@
 #import "YYIPhraseStore.h"
 
 #import "UIColor+YYIColor.h"
+#import "UIColor+YYIColorStandard.h"
 #import "YYIEmptyView.h"
 #import "YYIPrivacyManager.h"
 #import "YYIKeyboardLocalStorage.h"
@@ -61,6 +62,9 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
     _tableView.backgroundColor = [UIColor yyi_grayColor];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYIShortcutPhraseCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
     _tableView.rowHeight = UITableViewAutomaticDimension;
+    UIImage *addImage = [[UIImage imageNamed:@"ic_menu_plus"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_addButton setImage:addImage forState:UIControlStateNormal];
+    _addButton.tintColor = [UIColor blue_1];
 
     [self reloadData];
 
@@ -84,7 +88,8 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 }
 
 - (IBAction)shouldBack:(id)sender {
-    [self.delegate operationView:self shouldDoAction:YYIKeyboardOperationSetting];
+    // 左上角返回统一回到输入键盘，不再退回设置面板
+    [self.delegate operationView:self shouldDoAction:YYIKeyboardOperationRemove];
 }
 
 - (void)reloadData {

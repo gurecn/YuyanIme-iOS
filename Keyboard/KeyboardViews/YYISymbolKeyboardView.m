@@ -173,7 +173,7 @@ static CGFloat kCellTitleFont = 20;
 }
 - (void)lockOrUnlock:(UIButton *)button {
     _isLock = !_isLock;
-    [button setImage:[UIImage imageNamed:_isLock ? @"yyi_lock" : @"yyi_unlock"] forState:UIControlStateNormal];
+    [button setImage:[UIImage imageNamed:_isLock ? @"icon_symbol_lock" : @"yyi_unlock"] forState:UIControlStateNormal];
 }
 
 - (void)handleLongDelete:(UILongPressGestureRecognizer *)longPress {
@@ -280,17 +280,17 @@ static CGFloat kCellTitleFont = 20;
     button.backgroundColor = [UIColor yyi_colorWithHexString:@"#F7F7F7"];
     switch (index) {
         case 0:
-            [button setImage:[UIImage imageNamed:@"yyi_kb_del"] forState:UIControlStateNormal];
-            [button setImage:[UIImage imageNamed:@"yyi_kb_del_black"] forState:UIControlStateHighlighted];
+            [button setImage:[UIImage imageNamed:@"sdk_skb_key_delete_icon"] forState:UIControlStateNormal];
+            [button setImage:[UIImage imageNamed:@"sdk_skb_key_delete_icon"] forState:UIControlStateHighlighted];
             [button addTarget:self action:@selector(deleteBack) forControlEvents:UIControlEventTouchUpInside];
             [button addGestureRecognizer:[[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongDelete:)]];
             break;
         case 1:
-            [button setImage:[UIImage imageNamed:@"yyi_kb_arr_up"] forState:UIControlStateNormal];
+            [button setImage:[UIImage imageNamed:@"ic_menu_arrow_up"] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(prePage) forControlEvents:UIControlEventTouchUpInside];
             break;
         case 2:
-            [button setImage:[UIImage imageNamed:@"yyi_kb_arr_down"] forState:UIControlStateNormal];
+            [button setImage:[UIImage imageNamed:@"ic_menu_arrow_down"] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(nextPage) forControlEvents:UIControlEventTouchUpInside];
             break;
         case 3:

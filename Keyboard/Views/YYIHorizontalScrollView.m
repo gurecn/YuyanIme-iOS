@@ -47,7 +47,7 @@
     cell.backgroundColor = [UIColor yyi_colorWithHexString:_selectedIndex == indexPath.row ? @"#DBDEE7" : @"#EDEEF3"];
     cell.dividingLine.hidden = indexPath.row == _data.count - 1 || _selectedIndex == indexPath.row;
     if ([_data[indexPath.row] isEqualToString:@"常用"]) {
-        cell.iconImageView.image = [UIImage imageNamed:@"yyi_common_icon"];
+        cell.iconImageView.image = [UIImage imageNamed:@"icon_emojibar_recents"];
         cell.titleLabel.text = @"";
     }else{
         cell.iconImageView.image = nil;

@@ -7,6 +7,7 @@
 #import "YYIPasteboardViewController.h"
 #import "YYILocalStorageManager.h"
 #import "UIColor+YYIColor.h"
+#import "UIColor+YYIColorStandard.h"
 #import "YYIPasteboardCell.h"
 #import "YYIPasteboardStorageModel.h"
 #import "YYIEmptyView.h"
@@ -38,6 +39,9 @@
     _tableView.backgroundColor = [UIColor yyi_grayColor];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYIPasteboardCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
     _tableView.rowHeight = UITableViewAutomaticDimension;
+    UIImage *deleteImage = [[UIImage imageNamed:@"ic_menu_delete"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_delButton setImage:deleteImage forState:UIControlStateNormal];
+    _delButton.tintColor = [UIColor blue_1];
     [self reloadData];
 }
 
@@ -57,9 +61,8 @@
         [self endEditing];
         [self reloadData];
     } else {
-
-        [self.delegate operationView:self shouldDoAction:YYIKeyboardOperationSetting];
-
+        // 左上角返回统一回到输入键盘，不再退回设置面板
+        [self.delegate operationView:self shouldDoAction:YYIKeyboardOperationRemove];
     }
 }
 

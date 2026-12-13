@@ -290,7 +290,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 - (UIButton *)cancelButton {
     if (!_cancelButton) {
         _cancelButton = [UIButton buttonWithType:UIButtonTypeCustom];
-        [_cancelButton setImage:[UIImage imageNamed:@"yyi_mark"] forState:UIControlStateNormal];
+        [_cancelButton setImage:[UIImage imageNamed:@"ic_menu_close"] forState:UIControlStateNormal];
         [_cancelButton addTarget:self action:@selector(dismiss) forControlEvents:UIControlEventTouchUpInside];
     }
     return _cancelButton;

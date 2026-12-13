@@ -24,11 +24,11 @@ static NSInteger kNumberForPage = 8;
     [super viewDidLoad];
 
     _dataArray = @[
-        [YYIKeyboardSettingModel modelWithImageName:@"yyi_emoji" title:@"表情" operation:YYIKeyboardOperationEmoji],
-        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_keyboard" title:@"键盘选择" operation:YYIKeyboardOperationSelectKeyboardLayout],
-        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
-        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_short" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
-        [YYIKeyboardSettingModel modelWithImageName:@"yyi_setting_more" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_emoji" title:@"表情" operation:YYIKeyboardOperationEmoji],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_keyboard" title:@"键盘选择" operation:YYIKeyboardOperationSelectKeyboardLayout],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_phrases" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_setting" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
     ];
     [self configCollectionView];
 

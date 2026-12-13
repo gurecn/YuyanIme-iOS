@@ -39,7 +39,7 @@
                             <rect key="frame" x="0.0" y="75.5" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                            <state key="normal" image="yyi_kb_del">
+                            <state key="normal" image="sdk_skb_key_delete_icon">
                                 <color key="titleColor" red="0.074509803920000006" green="0.078431372550000003" blue="0.08235294118" alpha="1" colorSpace="calibratedRGB"/>
                             </state>
                             <connections>
@@ -61,7 +61,7 @@
                             <rect key="frame" x="0.0" y="226.5" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                            <state key="normal" image="yyi_kb_arr_up">
+                            <state key="normal" image="ic_menu_arrow_up">
                                 <color key="titleColor" red="0.074509803920000006" green="0.078431372550000003" blue="0.08235294118" alpha="1" colorSpace="calibratedRGB"/>
                             </state>
                             <connections>
@@ -72,7 +72,7 @@
                             <rect key="frame" x="0.0" y="302" width="64" height="75"/>
                             <color key="backgroundColor" red="0.96862745100000003" green="0.96862745100000003" blue="0.96862745100000003" alpha="1" colorSpace="calibratedRGB"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                            <state key="normal" image="yyi_kb_arr_down">
+                            <state key="normal" image="ic_menu_arrow_down">
                                 <color key="titleColor" red="0.074509803920000006" green="0.078431372550000003" blue="0.08235294118" alpha="1" colorSpace="calibratedRGB"/>
                             </state>
                             <connections>
@@ -144,9 +144,9 @@
         </view>
     </objects>
     <resources>
-        <image name="yyi_kb_arr_down" width="18.5" height="10"/>
-        <image name="yyi_kb_arr_up" width="18.5" height="10"/>
-        <image name="yyi_kb_del" width="27" height="19"/>
+        <image name="ic_menu_arrow_down" width="18.5" height="10"/>
+        <image name="ic_menu_arrow_up" width="18.5" height="10"/>
+        <image name="sdk_skb_key_delete_icon" width="27" height="19"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

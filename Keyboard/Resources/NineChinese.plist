@@ -190,9 +190,9 @@
 			<key>symbol</key>
 			<string>删除</string>
 			<key>imageName</key>
-			<string>yyi_kb_del</string>
+			<string>sdk_skb_key_delete_icon</string>
 			<key>highlightedImageName</key>
-			<string>yyi_kb_del_black</string>
+			<string>sdk_skb_key_delete_icon</string>
 			<key>displayType</key>
 			<integer>1</integer>
 			<key>keyAction</key>
@@ -231,7 +231,7 @@
 			<key>subSymbol</key>
 			<string>0</string>
 			<key>imageName</key>
-			<string>yyi_kb_space</string>
+			<string>sdk_skb_key_space_icon</string>
 			<key>keyAction</key>
 			<integer>1</integer>
 			<key>chars</key>
@@ -249,9 +249,9 @@
 			<key>symbol</key>
 			<string>发送</string>
 			<key>imageName</key>
-			<string>yyi_kb_enter</string>
+			<string>sdk_skb_key_enter_icon</string>
 			<key>highlightedImageName</key>
-			<string>yyi_kb_enter_black</string>
+			<string>sdk_skb_key_enter_icon</string>
 			<key>displayType</key>
 			<integer>2</integer>
 			<key>keyAction</key>

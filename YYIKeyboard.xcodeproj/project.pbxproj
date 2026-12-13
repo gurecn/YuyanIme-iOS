@@ -54,6 +54,8 @@
 		154278C026452B9D00675860 /* YYIPasteboardCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 154278BE26452B9D00675860 /* YYIPasteboardCell.xib */; };
 		1544F29E2699798D00403BDD /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1544F29D2699798D00403BDD /* Colors.xcassets */; };
 		1544F2A12699799100403BDD /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1544F29D2699798D00403BDD /* Colors.xcassets */; };
+		EBCB01012F5A100000000002 /* AndroidIcons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EBCB01002F5A100000000001 /* AndroidIcons.xcassets */; };
+		EBCB01022F5A100000000003 /* AndroidIcons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EBCB01002F5A100000000001 /* AndroidIcons.xcassets */; };
 		1544F2DC269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */ = {isa = PBXBuildFile; fileRef = 1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */; };
 		1544F2DD269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */ = {isa = PBXBuildFile; fileRef = 1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */; };
 		15489303262ADE4A00CF8672 /* SpecificSymbol.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15489302262ADE4A00CF8672 /* SpecificSymbol.plist */; };
@@ -261,6 +263,7 @@
 		154278BD26452B9D00675860 /* YYIPasteboardCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardCell.m; sourceTree = "<group>"; };
 		154278BE26452B9D00675860 /* YYIPasteboardCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIPasteboardCell.xib; sourceTree = "<group>"; };
 		1544F29D2699798D00403BDD /* Colors.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Colors.xcassets; sourceTree = "<group>"; };
+		EBCB01002F5A100000000001 /* AndroidIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AndroidIcons.xcassets; sourceTree = "<group>"; };
 		1544F2DA269984BD00403BDD /* UIColor+YYIColorStandard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+YYIColorStandard.h"; sourceTree = "<group>"; };
 		1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+YYIColorStandard.m"; sourceTree = "<group>"; };
 		15489302262ADE4A00CF8672 /* SpecificSymbol.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SpecificSymbol.plist; sourceTree = "<group>"; };
@@ -594,6 +597,7 @@
 			isa = PBXGroup;
 			children = (
 				1544F29D2699798D00403BDD /* Colors.xcassets */,
+				EBCB01002F5A100000000001 /* AndroidIcons.xcassets */,
 				1544F2DA269984BD00403BDD /* UIColor+YYIColorStandard.h */,
 				1544F2DB269984BD00403BDD /* UIColor+YYIColorStandard.m */,
 			);
@@ -1041,6 +1045,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1544F29E2699798D00403BDD /* Colors.xcassets in Resources */,
+				EBCB01012F5A100000000002 /* AndroidIcons.xcassets in Resources */,
 				15FB869B2649243D002B5C04 /* YYIInputSettingVC.xib in Resources */,
 				15A024412678952200325803 /* YYIAgreementVC.xib in Resources */,
 				152D69F126291BD100AF5428 /* NineChinese.plist in Resources */,
@@ -1083,6 +1088,7 @@
 				1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */,
 				15A3A068262935AF005A7A4C /* YYICandidateWordCell.xib in Resources */,
 				155317202643DC73009EA7C4 /* Assets.xcassets in Resources */,
+				EBCB01022F5A100000000003 /* AndroidIcons.xcassets in Resources */,
 				15C4A1402654C1A700C49305 /* YYIEmojiViewController.xib in Resources */,
 				156582F826465D9600AEB9E3 /* YYIShortcutPhraseViewController.xib in Resources */,
 				15219BD3265C9DC500F81932 /* YYIVerticalScrollViewCell.xib in Resources */,
