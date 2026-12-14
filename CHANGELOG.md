@@ -30,11 +30,13 @@
 - 修复键盘内「更多设置」点击无反应、无法跳转 App：iOS 18 起 responder 链上的 `openURL:` 被系统停用，改用 `openURL:options:completionHandler:` 打开 `YYIForKeyboard://moreSetting`；该调用只落在 responder 链的 `UIApplication` 上，跳过 iOS 26 的 `UIScene` 同名转发桩（调用即 `doesNotRecognizeSelector` 崩溃、键盘回落到系统键盘）（待提交）
 - 键盘内「更多设置」增加完全访问检测：真机未开启「允许完全访问」时无法跳转，改为在键盘内浮层提示先开启，不再静默失败（iOS 26.3 模拟器未开也可跳转，以真机行为为准）（待提交）
 - 修复中文键盘布局选择不生效：`setChineseKeyboardType:` 把 `_keyboardType` 写进了 `kChineseKeyboardType`，重启后回到旧布局；同时旧版本设置缺双拼字段时按默认小鹤双拼 + 按键提示补齐（`a0d69f3`）
+- 修复「去 App Store 评分」会弹出「允许语燕输入法使用无线数据」：`YYIAboutUsVC.m` 的 `gotoReview` 原先先调 `SKStoreReviewController requestReviewInScene:`，StoreKit 的应用内评价面板以本进程发起连接，触发国区首次联网闸门；现只保留 `itms-apps://…?action=write-review` 的 `openURL`，连接由 App Store 进程发起，端内不再申请也无需网络权限，端内隐私页「本应用不联网」的声明随之站住（StoreKit 已不再链接进产物）（待提交）
 
 ### 移除
 
 - 键盘选择面板移除「英文全键」入口，只保留拼音九键与拼音全键；同步删除仅供该面板使用的 `yyi_kb_full_en` / `_s` 预览图（待提交）
 - 键盘选择面板五格改用共享 SVG 后，删除只服务于该面板的 `yyi_kb_nine_zh` / `_s`、`yyi_kb_full_zh` / `_s` 四个预览 imageset（待提交）
+- 删除 `YYIKeyboard/Web/`（`YYIWebVC.h` / `.m` / `.xib`）：它是端内唯一的 WKWebView 容器，唯一调用点在首启协议页 `YYIAgreementVC` 的「非 `yyi://` 链接」兜底分支，而协议文本目前只有 `yyi://privacy` 一个链接，整段不可达；该分支改为 `openURL` 交给 Safari（连接由浏览器进程发起，不触发国区「允许使用无线数据」弹窗）。端内自此没有任何以自身进程起 HTTP 连接的代码路径，`YYIKeyboard` 与 `Keyboard.appex` 二进制的 `otool -L` 已不含 WebKit（待提交）
 
 ## [2026.12.1] - 2026-12-10
 

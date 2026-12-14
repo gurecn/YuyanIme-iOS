@@ -7,7 +7,6 @@
 #import "YYIAboutUsVC.h"
 #import "YYISettingCell.h"
 #import "UIColor+YYIColor.h"
-#import <StoreKit/StoreKit.h>
 
 typedef NS_ENUM (NSUInteger, YYIAboutSettingType) {
     /// 隐私政策
@@ -123,20 +122,12 @@ static NSString *YYIPrivacyPolicyText(void) {
 
 #pragma mark- actions
 /// 跳转App Store
+/// 只用 openURL 交给 App Store 打开：SKStoreReviewController 的原生评分面板由本进程发起 StoreKit 连接，
+/// 会触发国区的「允许使用无线数据」弹窗，与「本应用不联网」的声明冲突。
 - (void)gotoReview {
-    // StoreKit 2 的 AppStore.requestReview 只有 Swift 接口，ObjC 工程只能继续用这个已弃用 API
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    [SKStoreReviewController requestReviewInScene:self.view.window.windowScene];
-#pragma clang diagnostic pop
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        //如果没有弹窗评论，就跳转到苹果商店
-        if (self.view.window.windowScene.windows.count < 3) {
-            NSString *appStoreID = @"6839591875";
-            NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"itms-apps://itunes.apple.com/app/id%@?action=write-review", appStoreID]];
-            [[UIApplication sharedApplication] openURL:url options:@{UIApplicationOpenURLOptionsSourceApplicationKey:@YES} completionHandler:nil];
-        }
-    });
+    NSString *appStoreID = @"6839591875";
+    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"itms-apps://itunes.apple.com/app/id%@?action=write-review", appStoreID]];
+    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
 }
 
 @end

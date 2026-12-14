@@ -84,8 +84,6 @@
 		1599FE6326528F09008B5D5E /* YYICandidateWordsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1599FE6226528F09008B5D5E /* YYICandidateWordsView.xib */; };
 		15A024402678952200325803 /* YYIAgreementVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A0243E2678952200325803 /* YYIAgreementVC.m */; };
 		15A024412678952200325803 /* YYIAgreementVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A0243F2678952200325803 /* YYIAgreementVC.xib */; };
-		15A0244E2678A26400325803 /* YYIWebVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A0244C2678A26400325803 /* YYIWebVC.m */; };
-		15A0244F2678A26400325803 /* YYIWebVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A0244D2678A26400325803 /* YYIWebVC.xib */; };
 		15A3A067262935AF005A7A4C /* YYICandidateWordCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A3A065262935AF005A7A4C /* YYICandidateWordCell.m */; };
 		15A3A068262935AF005A7A4C /* YYICandidateWordCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15A3A066262935AF005A7A4C /* YYICandidateWordCell.xib */; };
 		15A6A52E2632AFD20012CDFD /* YYIPasteboardMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 15A6A52D2632AFD20012CDFD /* YYIPasteboardMonitor.m */; };
@@ -308,9 +306,6 @@
 		15A0243D2678952200325803 /* YYIAgreementVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIAgreementVC.h; sourceTree = "<group>"; };
 		15A0243E2678952200325803 /* YYIAgreementVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIAgreementVC.m; sourceTree = "<group>"; };
 		15A0243F2678952200325803 /* YYIAgreementVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIAgreementVC.xib; sourceTree = "<group>"; };
-		15A0244B2678A26400325803 /* YYIWebVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIWebVC.h; sourceTree = "<group>"; };
-		15A0244C2678A26400325803 /* YYIWebVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIWebVC.m; sourceTree = "<group>"; };
-		15A0244D2678A26400325803 /* YYIWebVC.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIWebVC.xib; sourceTree = "<group>"; };
 		15A3A064262935AF005A7A4C /* YYICandidateWordCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYICandidateWordCell.h; sourceTree = "<group>"; };
 		15A3A065262935AF005A7A4C /* YYICandidateWordCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYICandidateWordCell.m; sourceTree = "<group>"; };
 		15A3A066262935AF005A7A4C /* YYICandidateWordCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYICandidateWordCell.xib; sourceTree = "<group>"; };
@@ -488,7 +483,6 @@
 				15F361992635429C00F8CBE2 /* AppDelegate */,
 				15A0243C2678950400325803 /* Guide */,
 				15378B31264919F9009CD969 /* Setting */,
-				15A0244A2678A22600325803 /* Web */,
 				15BC04C22679CBAE00B908DB /* Root */,
 				15B62024264D478C00450F19 /* Categories */,
 			);
@@ -715,16 +709,6 @@
 				15A0243F2678952200325803 /* YYIAgreementVC.xib */,
 			);
 			path = Guide;
-			sourceTree = "<group>";
-		};
-		15A0244A2678A22600325803 /* Web */ = {
-			isa = PBXGroup;
-			children = (
-				15A0244B2678A26400325803 /* YYIWebVC.h */,
-				15A0244C2678A26400325803 /* YYIWebVC.m */,
-				15A0244D2678A26400325803 /* YYIWebVC.xib */,
-			);
-			path = Web;
 			sourceTree = "<group>";
 		};
 		15A3A16426295B19005A7A4C /* KeyboardViews */ = {
@@ -1053,7 +1037,6 @@
 				15378B3626491A35009CD969 /* YYISettingCell.xib in Resources */,
 				F8DD88F8267AF906001826FD /* YYIAboutUsVC.xib in Resources */,
 				15FB86942649232D002B5C04 /* YYISwitchSettingCell.xib in Resources */,
-				15A0244F2678A26400325803 /* YYIWebVC.xib in Resources */,
 				15378B282649101B009CD969 /* YYISettingVC.xib in Resources */,
 				150AC7922625270B00307B1D /* Assets.xcassets in Resources */,
 				155A606E262D5BB700951DC3 /* Settings.bundle in Resources */,
@@ -1189,7 +1172,6 @@
 				151F8B7627D9D1D4004FA0BB /* YYIKeyboardSetting.m in Sources */,
 				151D930D27DAFA4D00C0A3B1 /* YYISlider.m in Sources */,
 				15378B3526491A35009CD969 /* YYISettingCell.m in Sources */,
-				15A0244E2678A26400325803 /* YYIWebVC.m in Sources */,
 				15CA0B78262EBB4900420149 /* AppDelegate+SchemeHandler.m in Sources */,
 				150AC7872625270A00307B1D /* AppDelegate.m in Sources */,
 				EBCB00122F4F013F00548DA8 /* SceneDelegate.m in Sources */,

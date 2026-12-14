@@ -6,7 +6,6 @@
 
 #import "YYIAgreementVC.h"
 #import "UIColor+YYIColor.h"
-#import "YYIWebVC.h"
 #import "YYIAboutUsVC.h"
 #import "YYINavViewController.h"
 @interface YYIAgreementVC ()<UITextViewDelegate>
@@ -70,7 +69,8 @@
         }
         return NO;
     }
-    [YYIWebVC presentInViewController:self url:URL];
+    // 交给 Safari 打开：连接由浏览器进程发起，本 App 不会触发国区的「允许使用无线数据」弹窗
+    [[UIApplication sharedApplication] openURL:URL options:@{} completionHandler:nil];
     return NO;
 }
 @end
