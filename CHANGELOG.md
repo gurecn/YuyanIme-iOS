@@ -24,6 +24,7 @@
 ### 修复
 
 - 修复乱序 17 键单键候选词失败（`3fb4348`）
+- 修复笔画键面与词库口径不一致：`data-v3` 起 `stroke.prism.bin` 由完整 `speller/algebra` 重编（最终 `data-v5` 为 11.04 MB；data-v4 全组合曾为 51.9 MB，`data-v5` 收敛为单通配，每码最多一个 `X`），prism 里只剩大写音节与通配 `X`，原先送小写 `hspnzx` 的 `YYISymbolManager` 笔画键表改为送大写 `HSPNZX`（「分词」仍走 `YYIKeyActionParticiple`，不受影响）；随包 `Assets/RimeResource/build/` 同步换入 14 个 `.bin`（82.48 MiB）（待提交）
 - 修复 iOS 26/27 键盘候选词、拼音顶部发虚：关闭滚动视图的 Liquid Glass 顶部滚动边缘效果（待提交）
 - 修复键盘选择面板「拼音九键 / 拼音全键」预览图过小：共享 SVG 的画布留白比 iOS 旧插图多（`selece_input_mode_*` 可见字形只占视口约 50%），按转换脚本的 `IOS_SIZE_OVERRIDES` 把五个图标画布回调到 48pt——iOS 的 `UIImageView` 按图片固有尺寸参与布局，只在 xib 里放大图框不会生效；面板五格统一改用 Android 同名 SVG、单元格同高 64pt，选中态由 `UIImageRenderingModeAlwaysTemplate` + `tintColor` 表达并改用标准色 `blue_1` / `gray_2`，不再依赖 iOS 的 `_s` 位图变体（待提交）
 - 修复菜单栏图标比切换前偏小：转换脚本对 `ic_menu_yuyan_normal` / `ic_menu_yuyan_active` / `ic_menu_emoji` / `ic_menu_hide_keyboard` 按原视觉尺寸回调 iOS 画布（36 / 30 / 32pt），可见字形恢复到切换前的 24 / 20 / 16pt（待提交）

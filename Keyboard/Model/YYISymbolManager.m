@@ -47,7 +47,8 @@ static NSMutableArray<YYISymbolsModel *> *YYINineBottomKeys(BOOL switchKey) {
     model.punctuations = nine.punctuations;
 
     NSArray<NSString *> *symbols = @[@"一", @"丨", @"丿", @"丶", @"⼄", @"通配", @"分词", @"-", @"="];
-    NSArray<NSString *> *inputKeys = @[@"h", @"s", @"p", @"n", @"z", @"x", @"", @"-", @"="];
+    // 笔画 prism 由 speller/algebra 的 xform 转成大写编码，送小写查不到音节
+    NSArray<NSString *> *inputKeys = @[@"H", @"S", @"P", @"N", @"Z", @"X", @"", @"-", @"="];
     NSMutableArray<YYISymbolsModel *> *inputs = [NSMutableArray array];
     for (NSInteger index = 0; index < symbols.count; index++) {
         BOOL isParticiple = index == 6;
