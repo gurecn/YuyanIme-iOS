@@ -89,7 +89,7 @@
         [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYIVerticalScrollViewCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
         _tableView.separatorInset = UIEdgeInsetsZero;
         _tableView.layer.cornerRadius = 6;
-        _tableView.separatorColor = [UIColor yyi_colorWithHexString:@"#DDE4ED"];
+        _tableView.separatorColor = [UIColor yyi_colorWithLightHexString:@"#DDE4ED" darkHexString:@"#3A3A3C"];
         _tableView.backgroundColor = [UIColor clearColor];
     }
     return _tableView;

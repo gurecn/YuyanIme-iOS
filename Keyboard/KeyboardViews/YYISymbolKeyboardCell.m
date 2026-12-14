@@ -5,12 +5,13 @@
 //
 
 #import "YYISymbolKeyboardCell.h"
+#import "UIColor+YYIColor.h"
 
 @implementation YYISymbolKeyboardCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    // Initialization code
+    self.titleLabel.textColor = [UIColor yyi_textColor];
 }
 
 @end

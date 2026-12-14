@@ -38,7 +38,5 @@
 		<key>NSExtensionPrincipalClass</key>
 		<string>YYIKeyboardViewController</string>
 	</dict>
-	<key>UIUserInterfaceStyle</key>
-	<string>Light</string>
 </dict>
 </plist>

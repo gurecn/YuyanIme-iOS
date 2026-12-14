@@ -18,6 +18,7 @@
                 <outlet property="pageDownButton" destination="M7t-en-UNV" id="7KR-kv-XYm"/>
                 <outlet property="pageUpButton" destination="4D8-xa-Cba" id="39y-yW-vXE"/>
                 <outlet property="resetButton" destination="Rxg-V2-eMB" id="WYa-ed-cBk"/>
+                <outlet property="rightContainerView" destination="hij-AW-qZn" id="Rgt-Ct-007"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>

@@ -60,8 +60,8 @@ NSString *kDeleteTimer = @"kDeleteTimer";
         }
 
         BOOL isCharacter = _model.displayType == YYIKeyButtonTypeCharacter;
-        self.backgroundColor = isCharacter ? [UIColor yyi_colorWithHexString:@"#A9B1C1"] : [UIColor whiteColor];
-        self.layer.shadowColor = [UIColor yyi_colorWithHexString:isCharacter ? @"#8B98AA" : @"#B1B6C8"].CGColor;
+        self.backgroundColor = isCharacter ? [self characterHighlightedColor] : [self actionHighlightedColor];
+        [self applyShadowColor:[UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:isCharacter ? @"#8B98AA" : @"#B1B6C8"] darkColor:[UIColor clearColor]]];
         self.gradientLayer.hidden = YES;
         [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
     } else {
@@ -72,16 +72,60 @@ NSString *kDeleteTimer = @"kDeleteTimer";
         }
         if (self.displayType == YYIKeyButtonTypeSend) {
             self.gradientLayer.hidden = NO;
-            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#4376DD"].CGColor;
+            [self applyShadowColor:self.sendShadowColor];
             [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         } else {
             BOOL isCharacter = _model.displayType == YYIKeyButtonTypeCharacter;
-            self.backgroundColor = isCharacter ? [UIColor whiteColor] : [UIColor yyi_colorWithHexString:@"#B4B6BA"];
-            self.layer.shadowColor = [UIColor yyi_colorWithHexString:isCharacter ? @"#B1B6C8" : @"#888888"].CGColor;
+            self.backgroundColor = isCharacter ? [self characterBackgroundColor] : [self actionBackgroundColor];
+            [self applyShadowColor:isCharacter ? [self characterShadowColor] : [self actionShadowColor]];
             [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
         }
     }
 
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection] && !self.isHighlighted) {
+            [self setDisplayType:_displayType];
+        }
+    }
+}
+
+- (UIColor *)characterBackgroundColor {
+    return [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#46464A"];
+}
+
+- (UIColor *)actionBackgroundColor {
+    return [UIColor yyi_colorWithLightHexString:@"#B4B6BA" darkHexString:@"#2E2E30"];
+}
+
+- (UIColor *)characterHighlightedColor {
+    return [UIColor yyi_colorWithLightHexString:@"#A9B1C1" darkHexString:@"#5C5C60"];
+}
+
+- (UIColor *)actionHighlightedColor {
+    return [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#48484A"];
+}
+
+- (UIColor *)characterShadowColor {
+    return [UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:@"#B1B6C8"] darkColor:[UIColor clearColor]];
+}
+
+- (UIColor *)actionShadowColor {
+    return [UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:@"#888888"] darkColor:[UIColor clearColor]];
+}
+
+- (UIColor *)sendShadowColor {
+    return [UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:@"#4376DD"] darkColor:[UIColor clearColor]];
+}
+
+- (void)applyShadowColor:(UIColor *)color {
+    if (@available(iOS 13.0, *)) {
+        color = [color resolvedColorWithTraitCollection:self.traitCollection];
+    }
+    self.layer.shadowColor = color.CGColor;
 }
 
 - (void)layoutSubviews {
@@ -250,7 +294,7 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
 #pragma mark - UIs
 - (void)setupUI {
-    self.backgroundColor = [UIColor whiteColor];
+    self.backgroundColor = [self characterBackgroundColor];
     [self.layer insertSublayer:self.gradientLayer atIndex:0];
     [self bringSubviewToFront:self.imageView];
     self.layer.cornerRadius = 6;
@@ -278,8 +322,8 @@ NSString *kDeleteTimer = @"kDeleteTimer";
         self.tintColor = model.displayType == YYIKeyButtonTypeSend ? [UIColor whiteColor] : [UIColor yyi_textColor];
     } else {
         NSRange range = [model.symbol rangeOfString:@"/"];
-        NSDictionary *lowercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:18], NSForegroundColorAttributeName:[UIColor yyi_colorWithHexString:@"#131415"]};
-        NSDictionary *uppercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:12], NSForegroundColorAttributeName:[UIColor yyi_colorWithHexString:@"#5D5D5D"]};
+        NSDictionary *lowercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:18], NSForegroundColorAttributeName:[UIColor yyi_textColor]};
+        NSDictionary *uppercasedAttributes = @{NSFontAttributeName:[UIFont systemFontOfSize:12], NSForegroundColorAttributeName:[UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"]};
 
         if (model.keyAction == YYIKeyActionToEn && range.location != NSNotFound) {
 
@@ -333,20 +377,20 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     switch (displayType) {
         case YYIKeyButtonTypeSend:
         {
-            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#4376DD"].CGColor;
+            [self applyShadowColor:self.sendShadowColor];
             [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
             break;
         }
         case YYIKeyButtonTypeAction: {
-            self.backgroundColor = [UIColor yyi_colorWithHexString:@"#B4B6BA"];
-            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#888888"].CGColor;
+            self.backgroundColor = [self actionBackgroundColor];
+            [self applyShadowColor:self.actionShadowColor];
             [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
             break;
         }
         default:
         {
-            self.backgroundColor = [UIColor whiteColor];
-            self.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#B1B6C8"].CGColor;
+            self.backgroundColor = [self characterBackgroundColor];
+            [self applyShadowColor:self.characterShadowColor];
             [self setTitleColor:[UIColor yyi_textColor] forState:UIControlStateNormal];
             break;
         }
@@ -357,7 +401,7 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     if (!_subTitleLabel) {
         _subTitleLabel = [[UILabel alloc] init];
         _subTitleLabel.font = [UIFont systemFontOfSize:9];
-        _subTitleLabel.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        _subTitleLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#8E8E93"];
         _subTitleLabel.textAlignment = NSTextAlignmentCenter;
     }
     return _subTitleLabel;
@@ -367,7 +411,7 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     if (!_mnemonicLabel) {
         _mnemonicLabel = [[UILabel alloc] init];
         _mnemonicLabel.font = [UIFont systemFontOfSize:8];
-        _mnemonicLabel.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        _mnemonicLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#8E8E93"];
         _mnemonicLabel.textAlignment = NSTextAlignmentCenter;
         _mnemonicLabel.adjustsFontSizeToFitWidth = YES;
         _mnemonicLabel.minimumScaleFactor = 0.5;

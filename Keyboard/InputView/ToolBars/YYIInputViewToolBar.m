@@ -12,6 +12,8 @@
 @property (nonatomic, strong) CAShapeLayer *bottomLineLayer;
 @property (weak, nonatomic) IBOutlet UIButton *settingButton;
 @property (weak, nonatomic) IBOutlet UIButton *emojiButton;
+@property (weak, nonatomic) IBOutlet UIButton *hideButton;
+@property (weak, nonatomic) IBOutlet UIView *separatorView;
 
 
 @end
@@ -20,6 +22,28 @@
 - (void)setupUI {
     [super setupUI];
     [self.layer addSublayer:self.bottomLineLayer];
+    _separatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    _hideButton.tintColor = [UIColor yyi_textColor];
+    [_hideButton setImage:[[UIImage imageNamed:@"ic_menu_hide_keyboard"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
+
+    [self updateColors];
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            [self updateColors];
+        }
+    }
+}
+
+- (void)updateColors {
+    _separatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    _bottomLineLayer.strokeColor = [UIColor yyi_dividingLineColor].CGColor;
+    _hideButton.tintColor = [UIColor yyi_textColor];
+    [self updateSettingButtonImage];
+    [self updateEmojiButton];
 }
 
 - (void)layoutSubviews {
@@ -61,14 +85,26 @@
  
     _bottomLineLayer.hidden = currentOpertion != YYIKeyboardOperationSetting;
     _settingButton.selected = currentOpertion == YYIKeyboardOperationSetting;
-    [_settingButton setImage:[UIImage imageNamed:_settingButton.selected ? @"ic_menu_yuyan_active" : @"ic_menu_yuyan_normal"] forState:UIControlStateNormal];
+    [self updateSettingButtonImage];
     
     _emojiButton.selected = currentOpertion == YYIKeyboardOperationEmoji;
-    _emojiButton.backgroundColor = _emojiButton.selected ? [UIColor yyi_colorWithHexString:@"#F7F7F7"] : [UIColor clearColor];
+    [self updateEmojiButton];
+}
+
+- (void)updateSettingButtonImage {
+    if (_settingButton.selected) {
+        [_settingButton setImage:[[UIImage imageNamed:@"ic_menu_yuyan_active"] imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal] forState:UIControlStateNormal];
+    } else {
+        [_settingButton setImage:[[UIImage imageNamed:@"ic_menu_yuyan_normal"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
+        _settingButton.tintColor = [UIColor yyi_textColor];
+    }
+}
+
+- (void)updateEmojiButton {
+    _emojiButton.backgroundColor = _emojiButton.selected ? [UIColor yyi_grayColor] : [UIColor clearColor];
     UIImage *emojiImage = [[UIImage imageNamed:@"ic_menu_emoji"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
     [_emojiButton setImage:emojiImage forState:UIControlStateNormal];
-    _emojiButton.tintColor = _emojiButton.selected ? [UIColor blue_1] : [UIColor yyi_colorWithHexString:@"#5D5D5D"];
-
+    _emojiButton.tintColor = _emojiButton.selected ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
 }
 
 - (CAShapeLayer *)bottomLineLayer {

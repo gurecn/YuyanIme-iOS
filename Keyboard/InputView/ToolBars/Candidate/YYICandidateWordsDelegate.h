@@ -31,6 +31,9 @@ typedef NS_ENUM(NSUInteger,YYICandidateWordsAction) {
 /// 长按候选词（用于删除用户词典中自动学习的词）
 - (void)candidateWordsView:(UIView *)candidateWordsView didLongPressAtIndex:(NSInteger)index text:(NSString *)text;
 
+/// 候选词区显示状态变化（候选词显示时隐藏工具栏，避免重叠）
+- (void)candidateWordsView:(UIView *)candidateWordsView didChangeVisible:(BOOL)visible;
+
 @end
 
 #endif /* YYICandidateWordsDelegate_h */

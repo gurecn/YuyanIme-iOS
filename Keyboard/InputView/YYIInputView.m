@@ -21,6 +21,7 @@
 #import "YYIKeyboardLocalStorage.h"
 #import "YYIInputView+Keyboard.h"
 #import "YYIKeyboardViewController.h"
+#import "UIColor+YYIColor.h"
 
 typedef NS_ENUM (NSInteger, YYIKeyboardAdjustDragType) {
     YYIKeyboardAdjustDragTypeNone = 0,
@@ -236,9 +237,6 @@ static const CGFloat kAdjustHandleHitInset = 14;
 /// 状态栏
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *topConstraint;
 
-/// 工具栏
-@property (weak, nonatomic) IBOutlet YYIInputViewToolBar *toolBar;
-
 /// 操作页面
 @property (weak, nonatomic) IBOutlet YYIOperationContainerView *operationContainer;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *operationContainerTop;
@@ -446,18 +444,18 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
 - (UIView *)adjustHeaderViewWithBackAction {
     UIView *header = [[UIView alloc] init];
-    header.backgroundColor = [UIColor systemBackgroundColor];
+    header.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
 
     UIButton *backButton = [UIButton buttonWithType:UIButtonTypeCustom];
     [backButton setImage:[[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
-    backButton.tintColor = [UIColor labelColor];
+    backButton.tintColor = [UIColor yyi_textColor];
     backButton.translatesAutoresizingMaskIntoConstraints = NO;
     [backButton addTarget:self action:@selector(exitKeyboardAdjustMode) forControlEvents:UIControlEventTouchUpInside];
     [header addSubview:backButton];
 
     UILabel *titleLabel = [[UILabel alloc] init];
     titleLabel.text = @"键盘调节";
-    titleLabel.textColor = [UIColor labelColor];
+    titleLabel.textColor = [UIColor yyi_textColor];
     titleLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightMedium];
     titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
     [header addSubview:titleLabel];

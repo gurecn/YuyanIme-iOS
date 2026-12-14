@@ -57,6 +57,7 @@
                 <outlet property="checkImageView" destination="9xz-B8-NMh" id="2nN-WD-FYo"/>
                 <outlet property="contentLabel" destination="ock-nv-UkX" id="dJL-gL-R2p"/>
                 <outlet property="contentLabelLeft" destination="UjN-Ki-bPC" id="Gtg-KG-teY"/>
+                <outlet property="separatorView" destination="489-2O-5Tp" id="Sep-Vw-009"/>
             </connections>
             <point key="canvasLocation" x="225.36231884057972" y="108.81696428571428"/>
         </tableViewCell>

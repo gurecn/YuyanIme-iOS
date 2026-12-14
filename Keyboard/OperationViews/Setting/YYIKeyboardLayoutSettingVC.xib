@@ -10,6 +10,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIKeyboardLayoutSettingVC">
             <connections>
+                <outlet property="backButton" destination="C0X-NV-FNE" id="Bck-Bt-014"/>
+                <outlet property="headerSeparatorView" destination="0o1-Az-rPT" id="Sep-Vw-015"/>
+                <outlet property="headerView" destination="PVf-fc-zsW" id="Hdr-Vw-017"/>
+                <outlet property="titleLabel" destination="nr6-9l-qgz" id="Ttl-Lb-016"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>

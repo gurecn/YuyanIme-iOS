@@ -176,7 +176,7 @@ static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeS
 
 #pragma mark - UIs
 - (void)setupUI {
-    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#D5D8DC"];
+    self.backgroundColor = [UIColor clearColor];
     [self.keyboardView registerButton:[YYIKeyButton class]];
     [self addSubview:self.keyboardView];
 

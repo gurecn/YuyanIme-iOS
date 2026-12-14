@@ -10,6 +10,8 @@
 #import "YYIKeyboardView.h"
 #import "YYICandidateWordsView.h"
 #import "YYIStatusBarView.h"
+#import "YYIInputViewToolBar.h"
+#import "UIColor+YYIColor.h"
 #import <objc/runtime.h>
 
 static const NSInteger kYYIUserDictConfirmTag = 0x59444231;
@@ -38,8 +40,8 @@ static char kYYIUserDictConfirmHandlerKey;
     keyboardView.delegate = self;
     self.keyboardViewContainer.keyboardView = keyboardView;
 
-    self.candidateWordsView.words = nil;
     self.candidateWordsView.delegate = self;
+    self.candidateWordsView.words = nil;
     [self.statusBarView updatePreViewText:nil underLineRange:NSMakeRange(0, 0)];
 }
 
@@ -97,6 +99,12 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 #pragma mark ---YYICandidateWordsDelegate
+- (void)candidateWordsView:(UIView *)candidateWordsView didChangeVisible:(BOOL)visible {
+    if (candidateWordsView == self.candidateWordsView) {
+        self.toolBar.hidden = visible;
+    }
+}
+
 - (void)candidateWordsView:(YYICandidateWordsView *)candidateWordsView didSelectedAtIndex:(NSInteger)index {
     [self.keyboardViewContainer.keyboardView selectCandidateAt:index];
 }
@@ -156,7 +164,7 @@ static char kYYIUserDictConfirmHandlerKey;
     objc_setAssociatedObject(overlay, &kYYIUserDictConfirmHandlerKey, [handler copy], OBJC_ASSOCIATION_COPY_NONATOMIC);
 
     UIView *card = [[UIView alloc] init];
-    card.backgroundColor = [UIColor whiteColor];
+    card.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#2C2C2E"];
     card.layer.cornerRadius = 12;
     card.layer.masksToBounds = YES;
     card.translatesAutoresizingMaskIntoConstraints = NO;
@@ -165,7 +173,7 @@ static char kYYIUserDictConfirmHandlerKey;
     UILabel *title = [[UILabel alloc] init];
     title.text = @"删除用户词";
     title.font = [UIFont boldSystemFontOfSize:16];
-    title.textColor = [UIColor colorWithWhite:0.15 alpha:1];
+    title.textColor = [UIColor yyi_textColor];
     title.textAlignment = NSTextAlignmentCenter;
     title.translatesAutoresizingMaskIntoConstraints = NO;
     [card addSubview:title];
@@ -173,7 +181,7 @@ static char kYYIUserDictConfirmHandlerKey;
     UILabel *message = [[UILabel alloc] init];
     message.text = [NSString stringWithFormat:@"确定删除“%@”吗？删除后该词将不再被自动联想。", word ?: @""];
     message.font = [UIFont systemFontOfSize:14];
-    message.textColor = [UIColor colorWithWhite:0.35 alpha:1];
+    message.textColor = [UIColor yyi_colorWithLightHexString:@"#595959" darkHexString:@"#A7A7AD"];
     message.textAlignment = NSTextAlignmentCenter;
     message.numberOfLines = 0;
     message.translatesAutoresizingMaskIntoConstraints = NO;
@@ -182,7 +190,7 @@ static char kYYIUserDictConfirmHandlerKey;
     UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem];
     [cancel setTitle:@"取消" forState:UIControlStateNormal];
     cancel.titleLabel.font = [UIFont systemFontOfSize:15];
-    [cancel setTitleColor:[UIColor colorWithWhite:0.4 alpha:1] forState:UIControlStateNormal];
+    [cancel setTitleColor:[UIColor yyi_colorWithLightHexString:@"#666666" darkHexString:@"#A7A7AD"] forState:UIControlStateNormal];
     cancel.translatesAutoresizingMaskIntoConstraints = NO;
     [cancel addTarget:self action:@selector(yyi_cancelConfirm:) forControlEvents:UIControlEventTouchUpInside];
     [card addSubview:cancel];
@@ -190,7 +198,7 @@ static char kYYIUserDictConfirmHandlerKey;
     UIButton *confirm = [UIButton buttonWithType:UIButtonTypeSystem];
     [confirm setTitle:@"删除" forState:UIControlStateNormal];
     confirm.titleLabel.font = [UIFont boldSystemFontOfSize:15];
-    [confirm setTitleColor:[UIColor colorWithRed:0.85 green:0.2 blue:0.2 alpha:1] forState:UIControlStateNormal];
+    [confirm setTitleColor:[UIColor yyi_colorWithLightHexString:@"#D93333" darkHexString:@"#FF6961"] forState:UIControlStateNormal];
     confirm.translatesAutoresizingMaskIntoConstraints = NO;
     [confirm addTarget:self action:@selector(yyi_doConfirm:) forControlEvents:UIControlEventTouchUpInside];
     [card addSubview:confirm];

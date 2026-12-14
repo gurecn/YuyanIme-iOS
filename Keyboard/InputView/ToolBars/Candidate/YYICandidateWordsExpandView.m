@@ -30,6 +30,7 @@
 @property (weak, nonatomic) IBOutlet UIButton *resetButton;
 @property (weak, nonatomic) IBOutlet UIButton *backButton;
 @property (weak, nonatomic) IBOutlet YYIVerticalScrollView *leftView;
+@property (weak, nonatomic) IBOutlet UIView *rightContainerView;
 @end
 static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 static NSUInteger kRowCount = 5;
@@ -64,6 +65,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 
     _leftView.delegate = self;
     _leftView.fontSize = _fontSize;
+    [self applyColors];
     UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongDelete:)];
     [_deleteButton addGestureRecognizer:longPressGestureRecognizer];
 
@@ -71,6 +73,29 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
     UILongPressGestureRecognizer *candidateLongPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleCandidateLongPress:)];
     candidateLongPress.minimumPressDuration = 0.4;
     [_expandCollectionView addGestureRecognizer:candidateLongPress];
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            [self applyColors];
+        }
+    }
+}
+
+- (void)applyColors {
+    self.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
+    _leftView.backgroundColor = [UIColor yyi_colorWithLightColor:[UIColor colorWithRed:0.949 green:0.957 blue:0.961 alpha:0.847] darkColor:[UIColor yyi_colorWithHexString:@"#1C1C1E"]];
+    _rightContainerView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#E3E3E3" darkHexString:@"#3A3A3C"];
+    _expandCollectionView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#DBE2EC" darkHexString:@"#1C1C1E"];
+    _expandCollectionView.indicatorStyle = UIScrollViewIndicatorStyleDefault;
+    UIColor *tintColor = [UIColor yyi_textColor];
+    _resetButton.tintColor = tintColor;
+    _backButton.tintColor = tintColor;
+    _pageUpButton.tintColor = tintColor;
+    _pageDownButton.tintColor = tintColor;
+    _deleteButton.tintColor = tintColor;
 }
 
 - (void)handleCandidateLongPress:(UILongPressGestureRecognizer *)gesture {
@@ -206,8 +231,8 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
     YYICandidateWordCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:KCandidateWordCellIdentifier forIndexPath:indexPath];
     cell.titleLabel.text = _allWords[indexPath.row];
     cell.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
-    cell.backgroundColor = [UIColor whiteColor];
-    cell.titleLabel.textColor = [UIColor yyi_colorWithHexString:@"#131415"];
+    cell.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#2C2C2E"];
+    cell.titleLabel.textColor = [UIColor yyi_textColor];
 
     return cell;
 }
@@ -225,13 +250,13 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 }
 - (void)collectionView:(UICollectionView *)collectionView didHighlightItemAtIndexPath:(NSIndexPath *)indexPath {
     UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
-    cell.backgroundColor = [UIColor yyi_colorWithHexString:@"#EEEEEE"];
+    cell.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#EEEEEE" darkHexString:@"#3A3A3C"];
     
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didUnhighlightItemAtIndexPath:(NSIndexPath *)indexPath {
     UICollectionViewCell *cell = [collectionView cellForItemAtIndexPath:indexPath];
-    cell.backgroundColor = [UIColor whiteColor];
+    cell.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#2C2C2E"];
 }
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
     if (scrollView == _expandCollectionView) {

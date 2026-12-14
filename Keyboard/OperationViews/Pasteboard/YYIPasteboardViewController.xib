@@ -11,7 +11,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIPasteboardViewController">
             <connections>
+                <outlet property="backButton" destination="dcv-Ye-C0W" id="Bck-Bt-008"/>
                 <outlet property="delButton" destination="RT9-H4-rOS" id="pK5-q2-Wyc"/>
+                <outlet property="headerView" destination="pHn-8w-umi" id="Hdr-Vw-018"/>
                 <outlet property="numberLabel" destination="LsL-4A-gG9" id="GOf-Ac-OZb"/>
                 <outlet property="selectedAllButton" destination="4lw-Rb-gfR" id="plK-vU-Vw5"/>
                 <outlet property="tableView" destination="wiu-8D-jbw" id="Gqi-jc-Qu9"/>

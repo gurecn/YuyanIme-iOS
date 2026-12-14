@@ -26,7 +26,7 @@
     return self;
 }
 - (void)setupUI {
-    self.backgroundColor = [UIColor whiteColor];
+    self.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     [self addSubview:self.imageView];
     [self addSubview:self.messageLabel];
 }
@@ -52,7 +52,7 @@
         _messageLabel = [[UILabel alloc] init];
         _messageLabel.font = [UIFont systemFontOfSize:12];
         _messageLabel.textAlignment = NSTextAlignmentCenter;
-        _messageLabel.textColor = [UIColor yyi_colorWithHexString:@"#5D5D5D"];
+        _messageLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
     }
     return _messageLabel;
 }

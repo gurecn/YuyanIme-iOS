@@ -8,6 +8,7 @@
 #import "YYIKeyboardLocalStorage.h"
 #import "YYILocalStorageManager.h"
 #import "UIColor+YYIColorStandard.h"
+#import "UIColor+YYIColor.h"
 
 static NSInteger const kYYILayoutItemBaseTag = 7100;
 /// 每行四项，与「语燕」菜单面板（`YYIKeyboardSettingViewController` 按 `width/4` 分格）一致
@@ -55,6 +56,10 @@ static NSString *YYILayoutIconName(YYIDefaultKeyboardType type) {
 
 @property (nonatomic, strong) NSArray<NSDictionary *> *items;
 @property (nonatomic, strong) NSArray<YYIKeyboardLayoutItemView *> *itemViews;
+@property (weak, nonatomic) IBOutlet UIButton *backButton;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UIView *headerView;
+@property (weak, nonatomic) IBOutlet UIView *headerSeparatorView;
 
 @end
 
@@ -62,6 +67,14 @@ static NSString *YYILayoutIconName(YYIDefaultKeyboardType type) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    UIColor *backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
+    self.view.backgroundColor = backgroundColor;
+    _headerView.backgroundColor = backgroundColor;
+    _titleLabel.textColor = [UIColor yyi_textColor];
+    _headerSeparatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    UIImage *backImage = [[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_backButton setImage:backImage forState:UIControlStateNormal];
+    _backButton.tintColor = [UIColor yyi_textColor];
     [self setupItems];
 }
 
@@ -94,13 +107,13 @@ static NSString *YYILayoutIconName(YYIDefaultKeyboardType type) {
         BOOL selected = type == current;
 
         YYIKeyboardLayoutItemView *container = [[YYIKeyboardLayoutItemView alloc] initWithFrame:CGRectMake(0, kYYILayoutGridTop, kYYILayoutItemHeight, kYYILayoutItemHeight)];
-        container.backgroundColor = self.view.backgroundColor ?: [UIColor whiteColor];
+        container.backgroundColor = self.view.backgroundColor;
 
         // 模板渲染 + 着色表达选中，省掉 iOS 的 `_s` 位图变体
         UIImageView *icon = [[UIImageView alloc] init];
         icon.contentMode = UIViewContentModeScaleAspectFit;
         icon.image = [[UIImage imageNamed:YYILayoutIconName(type)] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-        icon.tintColor = selected ? [UIColor blue_1] : [UIColor gray_2];
+        icon.tintColor = selected ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
         container.iconView = icon;
         [container addSubview:icon];
 
@@ -108,7 +121,7 @@ static NSString *YYILayoutIconName(YYIDefaultKeyboardType type) {
         titleLabel.text = item[@"title"];
         titleLabel.font = [UIFont systemFontOfSize:12];
         titleLabel.textAlignment = NSTextAlignmentCenter;
-        titleLabel.textColor = [UIColor colorWithWhite:0.53 alpha:1];
+        titleLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#878787" darkHexString:@"#A7A7AD"];
         titleLabel.adjustsFontSizeToFitWidth = YES;
         titleLabel.minimumScaleFactor = 0.7;
         container.titleLabel = titleLabel;

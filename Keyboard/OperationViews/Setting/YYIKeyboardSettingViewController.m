@@ -8,6 +8,7 @@
 #import "YYIKeyboardSettingCell.h"
 #import "YYIKeyboardSettingModel.h"
 #import "UIColor+YYIColorStandard.h"
+#import "UIColor+YYIColor.h"
 @interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
     NSArray <YYIKeyboardSettingModel *> *_dataArray;
     NSInteger _pageCount;
@@ -32,6 +33,11 @@ static NSInteger kNumberForPage = 8;
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_setting" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
     ];
     [self configCollectionView];
+
+    UIColor *backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
+    self.view.backgroundColor = backgroundColor;
+    _collectionView.backgroundColor = backgroundColor;
+    _pageControl.pageIndicatorTintColor = [UIColor yyi_colorWithLightHexString:@"#D8D8D8" darkHexString:@"#48484A"];
 
     _pageCount = _dataArray.count / kNumberForPage + (_dataArray.count % kNumberForPage == 0 ? 0 : 1);
     _pageControl.numberOfPages = 1;
@@ -71,7 +77,9 @@ static NSInteger kNumberForPage = 8;
     }
     YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
     cell.titleLabel.text = model.title;
-    cell.imageView.image = [UIImage imageNamed:model.imageName];
+    UIImage *image = [UIImage imageNamed:model.imageName];
+    cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    cell.imageView.tintColor = [UIColor yyi_textColor];
 
     return cell;
 }

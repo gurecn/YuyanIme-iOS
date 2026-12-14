@@ -25,6 +25,8 @@
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UILabel *numberLabel;
 @property (weak, nonatomic) IBOutlet UIButton *selectedAllButton;
+@property (weak, nonatomic) IBOutlet UIButton *backButton;
+@property (weak, nonatomic) IBOutlet UIView *headerView;
 
 @property (nonatomic, strong) YYIEmptyView *emptyView;
 @property (nonatomic, weak) UIView *confirmMask;
@@ -36,7 +38,17 @@
     [super viewDidLoad];
     _selectedContent = [NSMutableSet set];
 
+    UIColor *backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
+    self.view.backgroundColor = backgroundColor;
+    _headerView.backgroundColor = backgroundColor;
     _tableView.backgroundColor = [UIColor yyi_grayColor];
+    _titleLabel.textColor = [UIColor yyi_textColor];
+    _numberLabel.textColor = [UIColor yyi_textColor];
+    [_selectedAllButton setTitleColor:[UIColor blue_1] forState:UIControlStateNormal];
+    [_selectedAllButton setTitleColor:[[UIColor blue_1] colorWithAlphaComponent:0.4] forState:UIControlStateDisabled];
+    UIImage *backImage = [[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_backButton setImage:backImage forState:UIControlStateNormal];
+    _backButton.tintColor = [UIColor yyi_textColor];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYIPasteboardCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
     _tableView.rowHeight = UITableViewAutomaticDimension;
     UIImage *deleteImage = [[UIImage imageNamed:@"ic_menu_delete"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
@@ -84,7 +96,7 @@
     [_selectedAllButton setTitle:@"全选" forState:UIControlStateNormal];
     _delButton.hidden = !_isEditing;
     
-    self.tableView.backgroundColor = [UIColor whiteColor];
+    self.tableView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     [self reloadData];
 }
 
@@ -96,7 +108,7 @@
     [_selectedAllButton setTitle:@"整理" forState:UIControlStateNormal];
     _delButton.hidden = YES;
     _numberLabel.hidden = NO;
-    self.tableView.backgroundColor = [UIColor yyi_colorWithHexString:@"#F7F7F7"];
+    self.tableView.backgroundColor = [UIColor yyi_grayColor];
 }
 
 - (void)changeSelectedAllStatus {
@@ -126,38 +138,38 @@
     self.confirmMask = mask;
 
     UIView *card = [[UIView alloc] init];
-    card.backgroundColor = [UIColor whiteColor];
+    card.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#2C2C2E"];
     card.layer.cornerRadius = 10;
     card.translatesAutoresizingMaskIntoConstraints = NO;
 
     UILabel *label = [[UILabel alloc] init];
     label.text = [NSString stringWithFormat:@"确定删除剪贴板 %lu 条内容？", (unsigned long)_selectedContent.count];
     label.font = [UIFont systemFontOfSize:15];
-    label.textColor = [UIColor darkTextColor];
+    label.textColor = [UIColor yyi_textColor];
     label.textAlignment = NSTextAlignmentCenter;
     label.numberOfLines = 2;
     label.translatesAutoresizingMaskIntoConstraints = NO;
 
     UIView *separator = [[UIView alloc] init];
-    separator.backgroundColor = [UIColor colorWithWhite:0 alpha:0.1];
+    separator.backgroundColor = [UIColor yyi_colorWithLightColor:[UIColor colorWithWhite:0 alpha:0.1] darkColor:[UIColor colorWithWhite:1 alpha:0.15]];
     separator.translatesAutoresizingMaskIntoConstraints = NO;
 
     UIButton *cancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [cancelButton setTitle:@"取消" forState:UIControlStateNormal];
     cancelButton.titleLabel.font = [UIFont systemFontOfSize:16];
-    [cancelButton setTitleColor:[UIColor darkGrayColor] forState:UIControlStateNormal];
+    [cancelButton setTitleColor:[UIColor yyi_colorWithLightHexString:@"#666666" darkHexString:@"#A7A7AD"] forState:UIControlStateNormal];
     [cancelButton addTarget:self action:@selector(cancelDelete:) forControlEvents:UIControlEventTouchUpInside];
     cancelButton.translatesAutoresizingMaskIntoConstraints = NO;
 
     UIButton *confirmButton = [UIButton buttonWithType:UIButtonTypeSystem];
     [confirmButton setTitle:@"删除" forState:UIControlStateNormal];
     confirmButton.titleLabel.font = [UIFont boldSystemFontOfSize:16];
-    [confirmButton setTitleColor:[UIColor systemRedColor] forState:UIControlStateNormal];
+    [confirmButton setTitleColor:[UIColor yyi_colorWithLightHexString:@"#D93333" darkHexString:@"#FF6961"] forState:UIControlStateNormal];
     [confirmButton addTarget:self action:@selector(confirmDelete:) forControlEvents:UIControlEventTouchUpInside];
     confirmButton.translatesAutoresizingMaskIntoConstraints = NO;
 
     UIView *divider = [[UIView alloc] init];
-    divider.backgroundColor = [UIColor colorWithWhite:0 alpha:0.1];
+    divider.backgroundColor = [UIColor yyi_colorWithLightColor:[UIColor colorWithWhite:0 alpha:0.1] darkColor:[UIColor colorWithWhite:1 alpha:0.15]];
     divider.translatesAutoresizingMaskIntoConstraints = NO;
 
     [card addSubview:label];

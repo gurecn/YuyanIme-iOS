@@ -5,12 +5,13 @@
 //
 
 #import "YYICandidateWordCell.h"
+#import "UIColor+YYIColor.h"
 
 @implementation YYICandidateWordCell
 
 - (void)awakeFromNib {
     [super awakeFromNib];
-    // Initialization code
+    self.titleLabel.textColor = [UIColor yyi_textColor];
 }
 
 @end

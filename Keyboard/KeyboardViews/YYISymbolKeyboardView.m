@@ -108,7 +108,7 @@ static CGFloat kCellTitleFont = 20;
 }
 #pragma mark - UIs
 - (void)setupUI {
-    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#DDE4ED"];
+    self.backgroundColor = [UIColor clearColor];
     self.collectionView.backgroundColor = [UIColor clearColor];
     [self addSubview:self.collectionView];
     [self addSubview:self.bottomView];
@@ -173,7 +173,8 @@ static CGFloat kCellTitleFont = 20;
 }
 - (void)lockOrUnlock:(UIButton *)button {
     _isLock = !_isLock;
-    [button setImage:[UIImage imageNamed:_isLock ? @"icon_symbol_lock" : @"yyi_unlock"] forState:UIControlStateNormal];
+    UIImage *image = [UIImage imageNamed:_isLock ? @"icon_symbol_lock" : @"yyi_unlock"];
+    [button setImage:[image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
 }
 
 - (void)handleLongDelete:(UILongPressGestureRecognizer *)longPress {
@@ -213,7 +214,8 @@ static CGFloat kCellTitleFont = 20;
     YYISymbolKeyboardCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:kSymbolKeyboardReuseIdentifier forIndexPath:indexPath];
     cell.titleLabel.text = _dataArray[_selectedIndex].symbolArrays[indexPath.row];
     cell.titleLabel.font = [UIFont fontWithName:@"PingFangSC-Regular" size:kCellTitleFont];
-    cell.backgroundColor = [UIColor whiteColor];
+    cell.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#2C2C2E"];
+    cell.titleLabel.textColor = [UIColor yyi_textColor];
     return cell;
 }
 
@@ -277,24 +279,24 @@ static CGFloat kCellTitleFont = 20;
 
 - (UIView *)dividedLayoutView:(YYIDividedLayoutView *)dividedLayoutView itemViewAtIndex:(NSInteger)index {
     UIButton *button = [YYISymbolKeyboardButton buttonWithType:UIButtonTypeCustom];
-    button.backgroundColor = [UIColor yyi_colorWithHexString:@"#F7F7F7"];
+    button.backgroundColor = [UIColor yyi_grayColor];
+    button.tintColor = [UIColor yyi_textColor];
     switch (index) {
         case 0:
-            [button setImage:[UIImage imageNamed:@"sdk_skb_key_delete_icon"] forState:UIControlStateNormal];
-            [button setImage:[UIImage imageNamed:@"sdk_skb_key_delete_icon"] forState:UIControlStateHighlighted];
+            [button setImage:[[UIImage imageNamed:@"sdk_skb_key_delete_icon"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(deleteBack) forControlEvents:UIControlEventTouchUpInside];
             [button addGestureRecognizer:[[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongDelete:)]];
             break;
         case 1:
-            [button setImage:[UIImage imageNamed:@"ic_menu_arrow_up"] forState:UIControlStateNormal];
+            [button setImage:[[UIImage imageNamed:@"ic_menu_arrow_up"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(prePage) forControlEvents:UIControlEventTouchUpInside];
             break;
         case 2:
-            [button setImage:[UIImage imageNamed:@"ic_menu_arrow_down"] forState:UIControlStateNormal];
+            [button setImage:[[UIImage imageNamed:@"ic_menu_arrow_down"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(nextPage) forControlEvents:UIControlEventTouchUpInside];
             break;
         case 3:
-            [button setImage:[UIImage imageNamed:@"yyi_unlock"] forState:UIControlStateNormal];
+            [button setImage:[[UIImage imageNamed:@"yyi_unlock"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(lockOrUnlock:) forControlEvents:UIControlEventTouchUpInside];
             break;
         case 4:

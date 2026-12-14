@@ -13,7 +13,11 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIShortcutPhraseViewController">
             <connections>
                 <outlet property="addButton" destination="sTe-x8-d1f" id="Bnw-EH-y3h"/>
+                <outlet property="backButton" destination="my3-iN-yay" id="Bck-Bt-010"/>
+                <outlet property="headerSeparatorView" destination="rlz-w5-U2w" id="Sep-Vw-011"/>
+                <outlet property="headerView" destination="Nmc-mH-Beo" id="Hdr-Vw-019"/>
                 <outlet property="tableView" destination="1kj-TK-eLh" id="LWp-i0-HVQ"/>
+                <outlet property="titleLabel" destination="5gl-YH-0Zy" id="Ttl-Lb-012"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>

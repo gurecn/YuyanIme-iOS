@@ -58,7 +58,7 @@
 - (UILabel *)label {
     if (!_label) {
         _label = [[YYIUnderLineLabel alloc] init];
-        _label.textColor = [UIColor yyi_colorWithHexString:@"#131415"];
+        _label.textColor = [UIColor yyi_textColor];
         _label.font = [UIFont systemFontOfSize:14];
     }
     return _label;
@@ -76,7 +76,7 @@
     
     if (_underLineRange.location != NSNotFound && _underLineRange.length > 0 && _content.length >= _underLineRange.location + _underLineRange.length) {
         NSMutableAttributedString *attStr = [[NSMutableAttributedString alloc] initWithString:_content];
-        [attStr addAttributes:@{NSUnderlineColorAttributeName:[UIColor yyi_colorWithHexString:@"#131415"]} range:underLineRange];
+        [attStr addAttributes:@{NSUnderlineColorAttributeName:[UIColor yyi_textColor]} range:underLineRange];
         self.label.attributedText = attStr;
     }
 }
@@ -102,7 +102,11 @@
 
             NSString *subString = [attStr.string substringWithRange:range];
             CGRect textRect = [subString boundingRectWithSize:CGSizeMake(CGRectGetWidth(self.frame), CGRectGetHeight(self.frame)) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:font} context:nil];
-            CGContextSetStrokeColorWithColor(contextRef, color.CGColor);
+            UIColor *resolvedColor = color;
+            if (@available(iOS 13.0, *)) {
+                resolvedColor = [color resolvedColorWithTraitCollection:self.traitCollection];
+            }
+            CGContextSetStrokeColorWithColor(contextRef, resolvedColor.CGColor);
             CGContextSetLineWidth(contextRef, 1);
             CGContextMoveToPoint(contextRef, X, Y);
             CGContextAddLineToPoint(contextRef, textRect.size.width + X , Y);

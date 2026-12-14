@@ -46,6 +46,7 @@
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
                 <outlet property="contentLabel" destination="xB1-un-fsr" id="pqM-LN-HRV"/>
+                <outlet property="separatorView" destination="fSG-sL-alt" id="Sep-Vw-013"/>
             </connections>
             <point key="canvasLocation" x="369.56521739130437" y="139.95535714285714"/>
         </tableViewCell>

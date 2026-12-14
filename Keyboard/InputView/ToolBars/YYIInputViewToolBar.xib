@@ -11,6 +11,8 @@
             <connections>
                 <outlet property="emojiButton" destination="QVh-bt-q2D" id="1MR-Au-pVU"/>
                 <outlet property="settingButton" destination="qQj-oh-U4Q" id="dOd-GK-dAw"/>
+                <outlet property="hideButton" destination="36R-CR-WvB" id="Hid-Bt-003"/>
+                <outlet property="separatorView" destination="2pM-6O-jRb" id="Sep-Vw-004"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -58,7 +60,7 @@
                 </button>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2pM-6O-jRb">
                     <rect key="frame" x="697" y="10" width="1" height="24"/>
-                    <color key="backgroundColor" red="0.83137254901960778" green="0.85098039215686272" blue="0.87450980392156863" alpha="1" colorSpace="calibratedRGB"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="1" id="7tb-i1-vHp"/>
                         <constraint firstAttribute="height" constant="24" id="BK3-Ub-3wa"/>

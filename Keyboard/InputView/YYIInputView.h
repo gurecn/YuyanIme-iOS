@@ -16,6 +16,7 @@
 @class YYIKeyboardContainer;
 @class YYIBubbleView;
 @class YYIStatusBarView;
+@class YYIInputViewToolBar;
 
 extern CGFloat const kTopTipbarHeight;
 extern CGFloat const kToolBarHeight;
@@ -46,6 +47,8 @@ extern CGFloat const kKeyboardHeight;
 @property (weak, nonatomic) IBOutlet YYIBubbleView *bubbleView;
 /// 状态栏
 @property (weak, nonatomic) IBOutlet YYIStatusBarView *statusBarView;
+/// 工具栏
+@property (weak, nonatomic) IBOutlet YYIInputViewToolBar *toolBar;
 
 - (__kindof YYIOperationViewController *)setupOperationViewControllerWithOperation:(YYIKeyboardOperation)operation;
 

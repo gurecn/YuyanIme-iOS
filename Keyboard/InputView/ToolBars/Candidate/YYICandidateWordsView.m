@@ -21,6 +21,8 @@
 @property (weak, nonatomic) IBOutlet UIView *buttonContainerView;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *rightConstraint;
 @property (weak, nonatomic) IBOutlet UIButton *actionButton;
+@property (weak, nonatomic) IBOutlet UIButton *clearButton;
+@property (weak, nonatomic) IBOutlet UIView *separatorView;
 @property (nonatomic, weak) YYICandidateWordsExpandView *expandView;
 
 
@@ -43,15 +45,41 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     _collectionView.showsHorizontalScrollIndicator = NO;
     [_collectionView registerNib:[UINib nibWithNibName:@"YYICandidateWordCell" bundle:[NSBundle mainBundle]] forCellWithReuseIdentifier:KCandidateWordCellIdentifier];
 
-    _buttonContainerView.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#A9B1C1"].CGColor;
     _buttonContainerView.layer.shadowOffset = CGSizeMake(0, 1);
     _buttonContainerView.layer.shadowRadius = 3;
     _buttonContainerView.layer.shadowOpacity = 0.57;
+    _separatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    [_clearButton setImage:[[UIImage imageNamed:@"ic_menu_close"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
+    [_actionButton setImage:[[UIImage imageNamed:@"ic_menu_arrow_down"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
+    _clearButton.hidden = !_isThink;
+    _actionButton.hidden = _isThink;
+    [self updateColors];
 
     // 长按候选词删除用户词（系统词库词不生效）
     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleCandidateLongPress:)];
     longPress.minimumPressDuration = 0.4;
     [_collectionView addGestureRecognizer:longPress];
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            [self updateColors];
+        }
+    }
+}
+
+- (void)updateColors {
+    UIColor *shadowColor = [UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:@"#A9B1C1"] darkColor:[UIColor clearColor]];
+    if (@available(iOS 13.0, *)) {
+        shadowColor = [shadowColor resolvedColorWithTraitCollection:self.traitCollection];
+    }
+    _buttonContainerView.layer.shadowColor = shadowColor.CGColor;
+    _separatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    UIColor *iconColor = [UIColor yyi_textColor];
+    _clearButton.tintColor = iconColor;
+    _actionButton.tintColor = iconColor;
 }
 
 - (void)handleCandidateLongPress:(UILongPressGestureRecognizer *)gesture {
@@ -107,9 +135,9 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 
 
     if (!_isThink && indexPath.row == 0) {
-        cell.titleLabel.textColor = [UIColor yyi_colorWithHexString:@"#0251FF"];
+        cell.titleLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#0251FF" darkHexString:@"#4C8DFF"];
     } else {
-        cell.titleLabel.textColor = [UIColor yyi_colorWithHexString:@"#131415"];
+        cell.titleLabel.textColor = [UIColor yyi_textColor];
     }
     return cell;
 }
@@ -133,6 +161,9 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 - (void)setWords:(NSArray<NSString *> *)words {
     _words = [words copy];
     self.hidden = words.count == 0;
+    if ([self.delegate respondsToSelector:@selector(candidateWordsView:didChangeVisible:)]) {
+        [self.delegate candidateWordsView:self didChangeVisible:words.count > 0];
+    }
     _itemWidths = [NSMutableArray array];
     for (NSString *word in _words) {
         CGFloat width = [self widthWithText:word maxSize:CGSizeMake(MAXFLOAT, CGRectGetHeight(self.bounds)) font:[UIFont systemFontOfSize:_fontSize]];
@@ -146,7 +177,8 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 
 - (void)setIsThink:(BOOL)isThink {
     _isThink = isThink;
-    _actionButton.hidden = _isThink ? YES : NO;
+    _actionButton.hidden = _isThink;
+    _clearButton.hidden = !_isThink;
 }
 
 - (void)setPinyin:(NSArray<NSString *> *)pinyin {

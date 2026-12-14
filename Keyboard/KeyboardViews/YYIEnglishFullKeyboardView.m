@@ -92,7 +92,7 @@
    🔢 🔢 🔢 🈳️ 🔢 🔢 🔍
  */
 - (void)setupUI {
-    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#D5D8DC"];
+    self.backgroundColor = [UIColor clearColor];
     _dataArray = [NSMutableArray arrayWithArray:[YYISymbolManager getAllEnglishKeyboardSymbol]];
     [self.keyboardView registerButton:[YYIKeyButton class]];
     [self addSubview:self.keyboardView];

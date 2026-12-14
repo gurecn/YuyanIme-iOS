@@ -39,6 +39,10 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 }
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
 @property (weak, nonatomic) IBOutlet UIButton *addButton;
+@property (weak, nonatomic) IBOutlet UIButton *backButton;
+@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UIView *headerView;
+@property (weak, nonatomic) IBOutlet UIView *headerSeparatorView;
 
 @property (nonatomic, strong) YYIEmptyView *emptyView;
 
@@ -59,7 +63,15 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 - (void)viewDidLoad {
     [super viewDidLoad];
 
+    UIColor *backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
+    self.view.backgroundColor = backgroundColor;
+    _headerView.backgroundColor = backgroundColor;
     _tableView.backgroundColor = [UIColor yyi_grayColor];
+    _titleLabel.textColor = [UIColor yyi_textColor];
+    _headerSeparatorView.backgroundColor = [UIColor yyi_dividingLineColor];
+    UIImage *backImage = [[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_backButton setImage:backImage forState:UIControlStateNormal];
+    _backButton.tintColor = [UIColor yyi_textColor];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYIShortcutPhraseCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
     _tableView.rowHeight = UITableViewAutomaticDimension;
     UIImage *addImage = [[UIImage imageNamed:@"ic_menu_plus"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
@@ -304,7 +316,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
 - (void)buildEditorBar {
     UIView *bar = [[UIView alloc] init];
-    bar.backgroundColor = [UIColor whiteColor];
+    bar.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     bar.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:bar];
     self.editorBar = bar;
@@ -319,7 +331,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
     UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem];
     [cancel setTitle:@"取消" forState:UIControlStateNormal];
-    [cancel setTitleColor:[UIColor yyi_colorWithHexString:@"#666666"] forState:UIControlStateNormal];
+    [cancel setTitleColor:[UIColor yyi_colorWithLightHexString:@"#666666" darkHexString:@"#A7A7AD"] forState:UIControlStateNormal];
     cancel.titleLabel.font = [UIFont systemFontOfSize:15];
     cancel.translatesAutoresizingMaskIntoConstraints = NO;
     [cancel addTarget:self action:@selector(shouldCancelAdding) forControlEvents:UIControlEventTouchUpInside];
@@ -327,7 +339,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
     UIButton *save = [UIButton buttonWithType:UIButtonTypeSystem];
     [save setTitle:@"保存" forState:UIControlStateNormal];
-    [save setTitleColor:[UIColor yyi_colorWithHexString:@"#2869FF"] forState:UIControlStateNormal];
+    [save setTitleColor:[UIColor yyi_colorWithLightHexString:@"#2869FF" darkHexString:@"#4C8DFF"] forState:UIControlStateNormal];
     save.titleLabel.font = [UIFont boldSystemFontOfSize:15];
     save.translatesAutoresizingMaskIntoConstraints = NO;
     [save addTarget:self action:@selector(shouldSaveAdding) forControlEvents:UIControlEventTouchUpInside];
@@ -369,7 +381,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
     fieldView.translatesAutoresizingMaskIntoConstraints = NO;
     fieldView.layer.cornerRadius = 6;
     fieldView.layer.borderWidth = 1;
-    fieldView.layer.borderColor = [UIColor yyi_colorWithHexString:@"#DDDDDD"].CGColor;
+    fieldView.layer.borderColor = [UIColor yyi_colorWithLightHexString:@"#DDDDDD" darkHexString:@"#3A3A3C"].CGColor;
     fieldView.tag = field;
     [fieldView addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(onTapEditorField:)]];
 
@@ -397,7 +409,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
     self.contentValueLabel = label;
 
     UIView *caret = [[UIView alloc] init];
-    caret.backgroundColor = [UIColor yyi_colorWithHexString:@"#2869FF"];
+    caret.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#2869FF" darkHexString:@"#4C8DFF"];
     caret.hidden = YES;
     self.contentCaretView = caret;
 
@@ -454,13 +466,13 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
     UILabel *label = self.contentValueLabel;
     if (showPlaceholder) {
         label.text = @"常用语内容";
-        label.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        label.textColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#8E8E93"];
     } else {
         label.text = _draftContent;
         label.textColor = [UIColor yyi_textColor];
     }
     self.contentCaretView.hidden = (!active || showPlaceholder);
-    self.contentFieldView.layer.borderColor = (active ? [UIColor yyi_colorWithHexString:@"#2869FF"] : [UIColor yyi_colorWithHexString:@"#DDDDDD"]).CGColor;
+    self.contentFieldView.layer.borderColor = (active ? [UIColor yyi_colorWithLightHexString:@"#2869FF" darkHexString:@"#4C8DFF"] : [UIColor yyi_colorWithLightHexString:@"#DDDDDD" darkHexString:@"#3A3A3C"]).CGColor;
     [self layoutContentEditor];
 }
 
@@ -570,9 +582,9 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
         label.textColor = [UIColor yyi_textColor];
     } else {
         label.text = placeholder;
-        label.textColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        label.textColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#8E8E93"];
     }
-    fieldView.layer.borderColor = (active ? [UIColor yyi_colorWithHexString:@"#2869FF"] : [UIColor yyi_colorWithHexString:@"#DDDDDD"]).CGColor;
+    fieldView.layer.borderColor = (active ? [UIColor yyi_colorWithLightHexString:@"#2869FF" darkHexString:@"#4C8DFF"] : [UIColor yyi_colorWithLightHexString:@"#DDDDDD" darkHexString:@"#3A3A3C"]).CGColor;
 }
 
 - (void)shouldCancelAdding {
@@ -636,7 +648,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
                                                                                            NSFontAttributeName : [UIFont systemFontOfSize:15] }];
     if (code.length > 0) {
         [text appendAttributedString:[[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"  %@", code]
-                                                                     attributes:@{ NSForegroundColorAttributeName : [UIColor yyi_colorWithHexString:@"#999999"],
+                                                                     attributes:@{ NSForegroundColorAttributeName : [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#8E8E93"],
                                                                                    NSFontAttributeName : [UIFont systemFontOfSize:12] }]];
     }
     return text;
@@ -680,7 +692,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
             [weakSelf beginEditingPhrase:phrase];
         });
     }];
-    editAction.backgroundColor = [UIColor yyi_colorWithHexString:@"#2869FF"];
+    editAction.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#2869FF" darkHexString:@"#4C8DFF"];
 
     UISwipeActionsConfiguration *configuration = [UISwipeActionsConfiguration configurationWithActions:@[deleteAction, editAction]];
     // 关掉整条滑出直接删除，避免误触

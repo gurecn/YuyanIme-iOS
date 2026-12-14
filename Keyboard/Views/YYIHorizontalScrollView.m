@@ -44,10 +44,13 @@
 - (__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     YYIHorizontalScrollViewCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:@"cell" forIndexPath:indexPath];
     cell.titleLabel.text = _data[indexPath.row];
-    cell.backgroundColor = [UIColor yyi_colorWithHexString:_selectedIndex == indexPath.row ? @"#DBDEE7" : @"#EDEEF3"];
+    cell.backgroundColor = _selectedIndex == indexPath.row
+        ? [UIColor yyi_colorWithLightHexString:@"#DBDEE7" darkHexString:@"#48484A"]
+        : [UIColor yyi_colorWithLightHexString:@"#EDEEF3" darkHexString:@"#2C2C2E"];
     cell.dividingLine.hidden = indexPath.row == _data.count - 1 || _selectedIndex == indexPath.row;
     if ([_data[indexPath.row] isEqualToString:@"常用"]) {
-        cell.iconImageView.image = [UIImage imageNamed:@"icon_emojibar_recents"];
+        cell.iconImageView.image = [[UIImage imageNamed:@"icon_emojibar_recents"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        cell.iconImageView.tintColor = [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
         cell.titleLabel.text = @"";
     }else{
         cell.iconImageView.image = nil;
@@ -71,7 +74,7 @@
 #pragma mark - UIs
 - (void)setupUIs {
     [self addSubview:self.collectionView];
-    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#EDEEF3"];
+    self.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#EDEEF3" darkHexString:@"#2C2C2E"];
     
 }
 

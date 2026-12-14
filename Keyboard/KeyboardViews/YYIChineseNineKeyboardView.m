@@ -68,6 +68,15 @@
     [self updateFrame];
 }
 
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            [self updateLeftKeysViewShadowColor];
+        }
+    }
+}
+
 - (void)selectCandidateAt:(NSInteger)index {
 
     [_engine selectCandidateAtIndex:index];
@@ -206,7 +215,7 @@
 #pragma mark - UIs
 
 - (void)setupUI {
-    self.backgroundColor = [UIColor yyi_colorWithHexString:@"#D5D8DC"];
+    self.backgroundColor = [UIColor clearColor];
     [self addSubview:self.leftKeysView];
     if ([self hasRightColumn]) {
         [self addSubview:self.rightKeysView];
@@ -532,13 +541,21 @@
         _leftKeysView.layer.shadowOffset = CGSizeMake(0, 1.5);
         _leftKeysView.layer.shadowRadius = 0;
         _leftKeysView.layer.shadowOpacity = 0.9;
-        _leftKeysView.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#888888"].CGColor;
+        [self updateLeftKeysViewShadowColor];
         _leftKeysView.delegate = self;
-        _leftKeysView.backgroundColor = [UIColor yyi_colorWithHexString:@"#B4B6BA"];
-        _leftKeysView.separatorColor = [UIColor yyi_colorWithHexString:@"#999999"];
+        _leftKeysView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#B4B6BA" darkHexString:@"#2E2E30"];
+        _leftKeysView.separatorColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#48484A"];
         _leftKeysView.separatorInset = UIEdgeInsetsMake(0, 6, 0, 6);
     }
     return _leftKeysView;
+}
+
+- (void)updateLeftKeysViewShadowColor {
+    UIColor *shadowColor = [UIColor yyi_colorWithLightColor:[UIColor yyi_colorWithHexString:@"#888888"] darkColor:[UIColor clearColor]];
+    if (@available(iOS 13.0, *)) {
+        shadowColor = [shadowColor resolvedColorWithTraitCollection:self.traitCollection];
+    }
+    _leftKeysView.layer.shadowColor = shadowColor.CGColor;
 }
 
 - (YYINineGridView *)mainKeysView {

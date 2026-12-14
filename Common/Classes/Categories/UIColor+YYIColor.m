@@ -8,13 +8,32 @@
 
 @implementation UIColor (YYIColor)
 + (UIColor *)yyi_dividingLineColor {
-    return [self yyi_colorWithHexString:@"DBE2EC"];
+    return [self yyi_colorWithLightHexString:@"DBE2EC" darkHexString:@"3A3A3C"];
 }
 + (UIColor *)yyi_grayColor {
-    return [self yyi_colorWithHexString:@"#F7F7F7"];
+    return [self yyi_colorWithLightHexString:@"#F7F7F7" darkHexString:@"#242426"];
 }
 + (UIColor *)yyi_textColor {
-    return [self yyi_colorWithHexString:@"#131415"];
+    return [self yyi_colorWithLightHexString:@"#131415" darkHexString:@"#F2F2F7"];
+}
++ (UIColor *)yyi_colorWithLightHexString:(NSString *)lightHexString darkHexString:(NSString *)darkHexString {
+    UIColor *lightColor = [self yyi_colorWithHexString:lightHexString];
+    UIColor *darkColor = [self yyi_colorWithHexString:darkHexString];
+    if (!lightColor || !darkColor) {
+        return lightColor ?: darkColor;
+    }
+    return [self yyi_colorWithLightColor:lightColor darkColor:darkColor];
+}
++ (UIColor *)yyi_colorWithLightColor:(UIColor *)lightColor darkColor:(UIColor *)darkColor {
+    if (@available(iOS 13.0, *)) {
+        return [UIColor colorWithDynamicProvider:^UIColor * _Nonnull(UITraitCollection * _Nonnull traits) {
+            if (traits.userInterfaceStyle == UIUserInterfaceStyleDark) {
+                return darkColor ?: lightColor;
+            }
+            return lightColor ?: darkColor;
+        }];
+    }
+    return lightColor ?: darkColor;
 }
 #pragma mark - Helper
 + (UIColor *)yyi_colorWithHexString:(NSString *)hexString {

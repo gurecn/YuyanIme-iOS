@@ -10,6 +10,7 @@
 #import "YYISymbolKeyboardCell.h"
 #import "YYIProposedAligmentFlowLayout.h"
 #import "UIColor+YYIColor.h"
+#import "UIColor+YYIColorStandard.h"
 #import "YYITimerManager.h"
 #import "YYIKeyboardLocalStorage.h"
 #import "YYIEmptyView.h"
@@ -102,11 +103,21 @@ static NSString *kYYIEmojiHistory = @"kYYIEmojiHistory";
     }
     
 
-    _delButton.backgroundColor = [[UIColor yyi_colorWithHexString:@"#A9B1C1"] colorWithAlphaComponent:0.2];
+    self.view.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#DBE2EC" darkHexString:@"#1C1C1E"];
+    _bottomView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#EDEEF3" darkHexString:@"#2C2C2E"];
+    _backButton.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#EDEEF3" darkHexString:@"#2C2C2E"];
+    [_backButton setTitleColor:[UIColor blue_1] forState:UIControlStateNormal];
+
+    _delButton.backgroundColor = [UIColor yyi_colorWithLightColor:[[UIColor yyi_colorWithHexString:@"#A9B1C1"] colorWithAlphaComponent:0.2]
+                                                           darkColor:[[UIColor whiteColor] colorWithAlphaComponent:0.15]];
+    UIImage *deleteImage = [[UIImage imageNamed:@"sdk_skb_key_delete_icon"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [_delButton setImage:deleteImage forState:UIControlStateNormal];
+    [_delButton setImage:deleteImage forState:UIControlStateHighlighted];
+    _delButton.tintColor = [UIColor yyi_textColor];
     UILongPressGestureRecognizer *longpress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
     [_delButton addGestureRecognizer:longpress];
 
-    _backButton.layer.shadowColor = [UIColor yyi_colorWithHexString:@"#A9B1C1"].CGColor;
+    _backButton.layer.shadowColor = [UIColor yyi_colorWithLightHexString:@"#A9B1C1" darkHexString:@"#000000"].CGColor;
     _backButton.layer.shadowRadius = 3;
     _backButton.layer.shadowOpacity = 0.57;
     _backButton.layer.shadowOffset = CGSizeMake(-1, 0);
@@ -116,7 +127,7 @@ static NSString *kYYIEmojiHistory = @"kYYIEmojiHistory";
     layout.minimumLineSpacing = 0;
     layout.minimumInteritemSpacing = 0;
 
-    _collectionView.backgroundColor = [UIColor whiteColor];
+    _collectionView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     [_collectionView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISymbolKeyboardCell class]) bundle:[NSBundle bundleForClass:[self class]]] forCellWithReuseIdentifier:kSymbolKeyboardReuseIdentifier];
 
 
@@ -180,7 +191,7 @@ static NSString *kYYIEmojiHistory = @"kYYIEmojiHistory";
     YYISymbolKeyboardCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:kSymbolKeyboardReuseIdentifier forIndexPath:indexPath];
     cell.titleLabel.text = _dataArray[_selectedIndex].symbols[indexPath.row];
     cell.titleLabel.font = [UIFont systemFontOfSize:28];
-    cell.backgroundColor = [UIColor whiteColor];
+    cell.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     return cell;
 }
 
