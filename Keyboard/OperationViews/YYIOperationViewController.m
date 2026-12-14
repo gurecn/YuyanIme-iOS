@@ -10,6 +10,7 @@
 #import "YYIShortcutPhraseViewController.h"
 #import "YYIEmojiViewController.h"
 #import "YYIKeyboardLayoutSettingVC.h"
+#import "YYIInputView.h"
 #import "UIScrollView+YYIScrollEdgeEffect.h"
 
 @implementation YYIOperationViewController
@@ -72,6 +73,10 @@
 }
 
 - (CGFloat)topOffset {
-    return self.isFullScreen ? -(self.maxHeight - kTopTipbarHeight - kToolBarHeight - kKeyboardHeight) :  kTopTipbarHeight + kToolBarHeight;
+    CGFloat keyboardHeight = kKeyboardHeight;
+    if ([self.hostView isKindOfClass:[YYIInputView class]]) {
+        keyboardHeight = [(YYIInputView *)self.hostView currentKeyboardHeight];
+    }
+    return self.isFullScreen ? -(self.maxHeight - kTopTipbarHeight - kToolBarHeight - keyboardHeight) :  kTopTipbarHeight + kToolBarHeight;
 }
 @end

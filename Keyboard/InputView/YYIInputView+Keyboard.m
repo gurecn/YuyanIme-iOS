@@ -102,7 +102,7 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 - (void)candidateWordsView:(YYICandidateWordsView *)candidateWordsView shouldExpand:(BOOL)shouldExpand {
-    self.candidateHeight.constant = shouldExpand ? kKeyboardHeight + kToolBarHeight : kToolBarHeight;
+    self.candidateHeight.constant = shouldExpand ? [self currentKeyboardHeight] + kToolBarHeight : kToolBarHeight;
     [self layoutIfNeeded];
 }
 

@@ -23,6 +23,8 @@ typedef NS_ENUM (NSUInteger, YYIKeyboardOperation) {
     YYIKeyboardOperationDismissKeyboard,
     /// 打开APP跳转 更多设置
     YYIKeyboardOperationShowMoreSetting,
+    /// 键盘调整（高度/宽度/水平位置）
+    YYIKeyboardOperationAdjustKeyboard,
 
     /// 移除操作页面
     YYIKeyboardOperationRemove,

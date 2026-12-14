@@ -52,6 +52,13 @@ extern CGFloat const kKeyboardHeight;
 /// 面板切换了 topOffset/contentHeight 后，重新算一次键盘整体高度
 - (void)refreshOperationLayout;
 
+/// 当前键盘按键区高度（含用户调整）
+- (CGFloat)currentKeyboardHeight;
+
+/// 进入/退出键盘调整模式
+- (void)enterKeyboardAdjustMode;
+- (void)exitKeyboardAdjustMode;
+
 - (void)reloadAssociateWord:(NSString *)keyword;
 @end
 

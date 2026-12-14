@@ -28,6 +28,7 @@ static NSInteger kNumberForPage = 8;
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_keyboard" title:@"键盘选择" operation:YYIKeyboardOperationSelectKeyboardLayout],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_phrases" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_height" title:@"键盘调节" operation:YYIKeyboardOperationAdjustKeyboard],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_setting" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
     ];
     [self configCollectionView];

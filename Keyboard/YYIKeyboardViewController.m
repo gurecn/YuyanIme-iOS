@@ -82,7 +82,7 @@ static BOOL kNeedsInputModeSwitchKey;
 - (void)viewWillDisappear:(BOOL)animated {
     [super viewWillDisappear:animated];
     YYILOG(@"键盘controller viewWillDisappear ==%@", self);
-
+    [_inputContentView exitKeyboardAdjustMode];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -210,6 +210,7 @@ static NSString *documentIdentifier = nil;
 }
 
 - (void)reloadKeyboard {
+    [_inputContentView exitKeyboardAdjustMode];
     _inputContentView = [[YYIInputView alloc] init];
     _inputContentView.inputVC = self;
 
@@ -461,6 +462,11 @@ static NSString *documentIdentifier = nil;
         }
         case YYIKeyboardOperationToStroke: {
             [self handleInput:nil action:YYIKeyActionToStroke];
+            break;
+        }
+        case YYIKeyboardOperationAdjustKeyboard: {
+            [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
+            [_inputContentView enterKeyboardAdjustMode];
             break;
         }
         default: {
