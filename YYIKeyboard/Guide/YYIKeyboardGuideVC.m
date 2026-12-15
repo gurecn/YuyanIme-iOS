@@ -353,8 +353,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 
 + (BOOL)isYuyanIMESelected {
     UIWindow *keyWindow = [self keyWindow];
-    //防止获取取到的键盘状态不对
-    [UITextInputMode activeInputModes];
+    // showGuideIfNeed 里 isYuyanIMEAdded 已先查过一次 activeInputModes，这里不再重复调用
     UITextInputMode *model = [keyWindow.rootViewController textInputMode];
     NSString *keyboardIdentifier = [model valueForKey:@"identifier"];
     return [keyboardIdentifier isEqualToString:KInputIdentifier];

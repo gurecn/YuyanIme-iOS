@@ -10,6 +10,79 @@
 #import "YYITimerManager.h"
 #import "YYIKeyboardFeedbackManager.h"
 
+@interface YYIEdgeCursorMover : NSObject
+@property (nonatomic, assign, readonly) NSInteger dir;
+@property (nonatomic, assign, readonly) BOOL running;
+@property (nonatomic, copy) void(^onMove)(NSInteger dir);
+- (void)updateX:(CGFloat)x width:(CGFloat)width;
+- (void)cancel;
+@end
+
+@implementation YYIEdgeCursorMover {
+    NSInteger _generation;
+    NSTimeInterval _interval;
+}
+
+- (void)updateX:(CGFloat)x width:(CGFloat)width {
+    if (width <= 0) {
+        [self cancel];
+        return;
+    }
+    CGFloat enterZone = MAX(width * 0.14, 44.0);
+    CGFloat exitZone = MAX(width * 0.24, 80.0);
+    BOOL inLeft = (_dir == -1) ? (x <= exitZone) : (x <= enterZone);
+    BOOL inRight = (_dir == 1) ? (x >= width - exitZone) : (x >= width - enterZone);
+    NSInteger newDir = inLeft ? -1 : (inRight ? 1 : 0);
+    if (newDir == 0) {
+        if (_dir != 0) {
+            [self cancel];
+        }
+        return;
+    }
+    if (newDir == _dir) {
+        return;
+    }
+    [self cancel];
+    _dir = newDir;
+    _interval = 0.070;
+    [self scheduleAfter:0.120];
+}
+
+- (void)scheduleAfter:(NSTimeInterval)delay {
+    NSInteger gen = _generation;
+    __weak typeof(self) wSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        __strong typeof(wSelf) self = wSelf;
+        if (!self || self->_dir == 0 || self->_generation != gen) {
+            return;
+        }
+        [self tick];
+    });
+}
+
+- (void)tick {
+    if (_dir == 0) {
+        return;
+    }
+    _running = YES;
+    if (self.onMove) {
+        self.onMove(_dir);
+    }
+    _interval = MAX(_interval - 0.005, 0.035);
+    [self scheduleAfter:_interval];
+}
+
+- (void)cancel {
+    _generation += 1;
+    _dir = 0;
+    _running = NO;
+    _interval = 0;
+}
+
+@end
+
+static const CGFloat kSpaceCursorTouchSlop = 10.0;
+
 @interface YYIKeyButton (){
     BOOL _isLongPress;
     CGPoint _touchBeginPoint;
@@ -17,6 +90,12 @@
     BOOL _isUpSwipe;
     NSInteger _longPressSelectedIndex;
     CGPoint _longPressStartPoint;
+
+    BOOL _spaceCursorActive;
+    CGPoint _spaceCursorBeginPoint;
+    CGFloat _spaceCursorLastStepX;
+    CGFloat _spaceCursorAnchorX;
+    YYIEdgeCursorMover *_spaceCursorMover;
 
     UIView *_bubbleView;
 }
@@ -155,6 +234,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 }
 
 - (void)handleLongPress:(UILongPressGestureRecognizer *)longPress {
+    if (_spaceCursorActive) {
+        return;
+    }
     if ([longPress.view isKindOfClass:[YYIKeyButton class]]) {
         YYISymbolsModel *model = ((YYIKeyButton *)(longPress.view)).model;
         if (model.keyAction == YYIKeyActionDelete) {
@@ -233,8 +315,16 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     [super touchesBegan:touches withEvent:event];
     [[YYIKeyboardFeedbackManager share] play];
     _isUpSwipe = NO;
+    UITouch *touch = [touches anyObject];
+    if (_model.keyAction == YYIKeyActionSpace) {
+        _spaceCursorActive = NO;
+        [_spaceCursorMover cancel];
+        _spaceCursorBeginPoint = [self spaceCursorLocation:touch];
+        _spaceCursorLastStepX = _spaceCursorBeginPoint.x;
+        _spaceCursorAnchorX = _spaceCursorBeginPoint.x;
+    }
     if (_model.keyAction == YYIKeyActionCharacter) {
-        _touchBeginPoint = [[touches anyObject] locationInView:self];
+        _touchBeginPoint = [touch locationInView:self];
         if (_showTapBubble && [self.delegate respondsToSelector:@selector(showBubbleWithContent:fromSourceView:type:)]) {
             NSString *content = [self titleForState:UIControlStateNormal] ? : @"";
             [self.delegate showBubbleWithContent:@[content] fromSourceView:self type:YYIBubbleTypeTap];
@@ -245,8 +335,25 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
 - (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesMoved:touches withEvent:event];
+    UITouch *touch = [touches anyObject];
+    if (_model.keyAction == YYIKeyActionSpace && self.spaceSwipeMoveCursor) {
+        CGPoint location = [self spaceCursorLocation:touch];
+        if (_spaceCursorActive) {
+            [self updateSpaceCursorAtX:location.x];
+            return;
+        }
+        if (!_isUpSwipe) {
+            CGFloat dx = location.x - _spaceCursorBeginPoint.x;
+            CGFloat dy = location.y - _spaceCursorBeginPoint.y;
+            if (fabs(dx) >= kSpaceCursorTouchSlop && fabs(dx) * 1.5 >= fabs(dy)) {
+                [self beginSpaceCursor];
+                [self updateSpaceCursorAtX:location.x];
+                return;
+            }
+        }
+    }
     if (_model.subSymbol.length > 0) {
-        CGPoint point = [[touches anyObject] locationInView:self];
+        CGPoint point = [touch locationInView:self];
         if (point.y < 0 && point.y < _touchBeginPoint.y) {
             _isUpSwipe = YES;
             if ([self.delegate respondsToSelector:@selector(showBubbleWithContent:fromSourceView:type:)]) {
@@ -260,6 +367,19 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 }
 
 - (void)touchesEnded:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    if (_model.keyAction == YYIKeyActionSpace) {
+        BOOL swiped = _spaceCursorActive;
+        [_spaceCursorMover cancel];
+        _spaceCursorActive = NO;
+        if (swiped) {
+            if ([self.delegate respondsToSelector:@selector(hideBubble)]) {
+                [self.delegate hideBubble];
+            }
+            [self cancelTrackingWithEvent:event];
+            [self setHighlighted:NO];
+            return;
+        }
+    }
     if ([self.delegate respondsToSelector:@selector(hideBubble)]) {
         [self.delegate hideBubble];
     }
@@ -274,6 +394,92 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     }
 
     [self setHighlighted:NO];
+}
+
+- (void)touchesCancelled:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
+    if (_model.keyAction == YYIKeyActionSpace) {
+        [_spaceCursorMover cancel];
+        _spaceCursorActive = NO;
+    }
+    [super touchesCancelled:touches withEvent:event];
+}
+
+#pragma mark - 空格键移动光标
+
+- (YYIEdgeCursorMover *)spaceCursorMover {
+    if (!_spaceCursorMover) {
+        _spaceCursorMover = [[YYIEdgeCursorMover alloc] init];
+        __weak typeof(self) wSelf = self;
+        _spaceCursorMover.onMove = ^(NSInteger dir) {
+            __strong typeof(wSelf) self = wSelf;
+            if (!self) {
+                return;
+            }
+            self->_spaceCursorLastStepX = self->_spaceCursorAnchorX;
+            if (self.spaceCursorMoveHandler) {
+                self.spaceCursorMoveHandler(dir);
+            }
+        };
+    }
+    return _spaceCursorMover;
+}
+
+- (UIView *)spaceCursorReferenceView {
+    if (self.window) {
+        return self.window;
+    }
+    if (self.superview) {
+        return self.superview;
+    }
+    return self;
+}
+
+- (CGPoint)spaceCursorLocation:(UITouch *)touch {
+    return [touch locationInView:[self spaceCursorReferenceView]];
+}
+
+- (void)beginSpaceCursor {
+    _spaceCursorActive = YES;
+    _isLongPress = NO;
+    for (UIGestureRecognizer *recognizer in self.gestureRecognizers) {
+        if ([recognizer isKindOfClass:[UILongPressGestureRecognizer class]]) {
+            recognizer.enabled = NO;
+            recognizer.enabled = YES;
+        }
+    }
+    if ([self.delegate respondsToSelector:@selector(hideBubble)]) {
+        [self.delegate hideBubble];
+    }
+    [self setHighlighted:NO];
+}
+
+- (void)updateSpaceCursorAtX:(CGFloat)x {
+    _spaceCursorAnchorX = x;
+    CGFloat width = CGRectGetWidth([self spaceCursorReferenceView].bounds);
+    BOOL wasOnEdge = self.spaceCursorMover.dir != 0;
+    [self.spaceCursorMover updateX:x width:width];
+    if (wasOnEdge && self.spaceCursorMover.dir == 0) {
+        _spaceCursorLastStepX = x;
+    }
+    if (!self.spaceCursorMover.running) {
+        [self handleSpaceCursorAtX:x];
+    }
+}
+
+- (void)handleSpaceCursorAtX:(CGFloat)x {
+    CGFloat speed = self.spaceSwipeCursorSpeed;
+    if (speed <= 0) {
+        return;
+    }
+    CGFloat step = x - _spaceCursorLastStepX;
+    if (fabs(step) < speed) {
+        return;
+    }
+    NSInteger dir = step < 0 ? -1 : 1;
+    _spaceCursorLastStepX = x;
+    if (self.spaceCursorMoveHandler) {
+        self.spaceCursorMoveHandler(dir);
+    }
 }
 
 - (void)startDel {
@@ -315,6 +521,8 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 #pragma mark - setter && getter
 - (void)setModel:(YYISymbolsModel *)model {
     _model = model;
+    [_spaceCursorMover cancel];
+    _spaceCursorActive = NO;
     if (model.imageName.length > 0) {
         UIImage *image = [[UIImage imageNamed:model.imageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
         [self setImage:image forState:UIControlStateNormal];

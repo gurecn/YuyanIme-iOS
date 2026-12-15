@@ -164,12 +164,22 @@ static NSString *kCandidateFontSize = @"kCandidateFontSize";
         settingModel.showEmoji = YES;
         settingModel.cnEnInput = YES;
         settingModel.datePredict = YES;
+        settingModel.spaceSwipeMoveCursor = YES;
+        settingModel.spaceSwipeMoveCursorSpeed = 10;
     }
 
     // 旧版本设置里没有双拼字段，按默认小鹤双拼 + 按键提示补齐
     if (settingModel.doublePinyinSchema.length == 0) {
         settingModel.doublePinyinSchema = @"flypy";
         settingModel.doublePinyinMnemonic = YES;
+    }
+
+    // 旧版本设置里没有空格移光标字段，补默认开启 + 10pt
+    if (dict[@"spaceSwipeMoveCursor"] == nil) {
+        settingModel.spaceSwipeMoveCursor = YES;
+    }
+    if (dict[@"spaceSwipeMoveCursorSpeed"] == nil || settingModel.spaceSwipeMoveCursorSpeed <= 0) {
+        settingModel.spaceSwipeMoveCursorSpeed = 10;
     }
 
     return settingModel;

@@ -302,6 +302,12 @@
             [wSelf.delegate keyboardView:self confirmText:contet];
         };
         [button addTarget:self action:@selector(handleKeyButtonClick:) forControlEvents:UIControlEventTouchUpInside];
+        button.spaceSwipeMoveCursor = self.spaceSwipeMoveCursor;
+        button.spaceSwipeCursorSpeed = self.spaceSwipeCursorSpeed;
+        button.spaceCursorMoveHandler = ^(NSInteger dir) {
+            __strong typeof(wSelf)self = wSelf;
+            [self.delegate keyboardView:self moveCursorBy:dir];
+        };
 
         if (model.keyAction == YYIKeyActionShift) {
             if (_shiftButton != button) {

@@ -33,6 +33,8 @@ static char kYYIUserDictConfirmHandlerKey;
     keyboardView.showAssociateWords = setting.chineseThink;
     keyboardView.spaceSelectedCandidateWords = setting.spaceThink;
     keyboardView.autoCapsLock = setting.autoShift;
+    keyboardView.spaceSwipeMoveCursor = setting.spaceSwipeMoveCursor;
+    keyboardView.spaceSwipeCursorSpeed = setting.spaceSwipeMoveCursorSpeed > 0 ? setting.spaceSwipeMoveCursorSpeed : 10;
     keyboardView.inputVC = self.inputVC;
 
     keyboardView.hostView = self;
@@ -79,6 +81,13 @@ static char kYYIUserDictConfirmHandlerKey;
     if (self.keyButtonClick) {
         self.keyButtonClick(nil, action);
     }
+}
+
+- (void)keyboardView:(YYIKeyboardView *)keyboardView moveCursorBy:(NSInteger)offset {
+    if (self.operationViewController.isLocalTextEditing) {
+        return;
+    }
+    [self.inputVC.textDocumentProxy adjustTextPositionByCharacterOffset:offset];
 }
 
 - (void)keyboardView:(YYIKeyboardView *)keyboardView

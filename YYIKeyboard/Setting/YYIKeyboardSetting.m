@@ -6,6 +6,7 @@
 
 #import "YYIKeyboardSetting.h"
 #import "YYILocalStorageManager.h"
+#import "YYIKBSettingModel.h"
 #import "YYISlider.h"
 #import "UIColor+YYIColor.h"
 
@@ -20,6 +21,9 @@
 @property (weak, nonatomic) IBOutlet UILabel *exampleLabel;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *cursorCenterX;
 @property (weak, nonatomic) IBOutlet UILabel *fontSizeLabel;
+@property (weak, nonatomic) IBOutlet UISwitch *cursorSwitchButton;
+@property (weak, nonatomic) IBOutlet UISlider *cursorSpeedSlider;
+@property (weak, nonatomic) IBOutlet UILabel *cursorSpeedLabel;
 
 @end
 
@@ -50,6 +54,21 @@
         [wSelf fontSizeSliderValueChanged:value];
     };
     _fontSizeLabel.text = _fontSizeTitleArray[_fontSizeSlider.value];
+    [self setupCursorSettings];
+}
+
+- (void)setupCursorSettings {
+    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
+    _cursorSwitchButton.on = setting.spaceSwipeMoveCursor;
+    _cursorSwitchButton.onTintColor = [UIColor yyi_accentColor];
+    _cursorSpeedSlider.minimumValue = 1;
+    _cursorSpeedSlider.maximumValue = 50;
+    NSInteger speed = setting.spaceSwipeMoveCursorSpeed > 0 ? setting.spaceSwipeMoveCursorSpeed : 10;
+    _cursorSpeedSlider.value = speed;
+    _cursorSpeedSlider.minimumTrackTintColor = [UIColor yyi_accentColor];
+    _cursorSpeedSlider.maximumTrackTintColor = [UIColor yyi_trackColor];
+    _cursorSpeedSlider.enabled = _cursorSwitchButton.isOn;
+    _cursorSpeedLabel.text = [NSString stringWithFormat:@"%ld", (long)speed];
 }
 
 
@@ -68,6 +87,24 @@
 - (IBAction)volumeSliderValueChanged:(id)sender {
     if (!_volumeSlider.isTracking) {
         [YYILocalStorageManager share].keyVolume = _volumeSlider.value;
+    }
+}
+
+- (IBAction)cursorSwitchValueChanged:(id)sender {
+    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
+    setting.spaceSwipeMoveCursor = _cursorSwitchButton.isOn;
+    [[YYILocalStorageManager share] saveInputSetting:setting];
+    _cursorSpeedSlider.enabled = _cursorSwitchButton.isOn;
+}
+
+- (IBAction)cursorSpeedSliderValueChanged:(id)sender {
+    NSInteger speed = (NSInteger)lroundf(_cursorSpeedSlider.value);
+    _cursorSpeedLabel.text = [NSString stringWithFormat:@"%ld", (long)speed];
+    if (!_cursorSpeedSlider.isTracking) {
+        _cursorSpeedSlider.value = speed;
+        YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
+        setting.spaceSwipeMoveCursorSpeed = speed;
+        [[YYILocalStorageManager share] saveInputSetting:setting];
     }
 }
 

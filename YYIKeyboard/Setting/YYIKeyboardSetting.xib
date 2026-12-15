@@ -13,6 +13,9 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YYIKeyboardSetting">
             <connections>
                 <outlet property="cursorCenterX" destination="wfO-iB-6ZM" id="68A-2m-FDE"/>
+                <outlet property="cursorSpeedLabel" destination="9cV-01-001" id="9cO-01-002"/>
+                <outlet property="cursorSpeedSlider" destination="9cR-01-001" id="9cO-01-003"/>
+                <outlet property="cursorSwitchButton" destination="9cW-01-001" id="9cO-01-001"/>
                 <outlet property="exampleLabel" destination="LiB-0f-3de" id="7EL-w1-Tps"/>
                 <outlet property="fontSizeLabel" destination="9Jq-0X-Eu1" id="BPG-Fz-p5U"/>
                 <outlet property="fontSizeSlider" destination="EnZ-Tb-A8T" id="ToX-Mq-c8n"/>
@@ -221,6 +224,105 @@
                                 <constraint firstAttribute="trailing" secondItem="gaa-xK-PfJ" secondAttribute="trailing" constant="16" id="vKQ-Pl-4sl"/>
                             </constraints>
                         </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9cP-01-001">
+                            <rect key="frame" x="12" y="382" width="390" height="0.5"/>
+                            <color key="backgroundColor" systemColor="separatorColor"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="9cH-01-001"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9cS-01-001">
+                            <rect key="frame" x="0.0" y="382.5" width="414" height="169"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="滑动空格键移动光标" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cT-01-001">
+                                    <rect key="frame" x="16" y="21" width="146" height="19.5"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" name="black_1"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="9cW-01-001">
+                                    <rect key="frame" x="349" y="15.5" width="51" height="31"/>
+                                    <color key="onTintColor" red="0.15686274509803921" green="0.56862745098039214" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <connections>
+                                        <action selector="cursorSwitchValueChanged:" destination="-1" eventType="valueChanged" id="9cA-01-002"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="触发移动光标所需距离" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cT-01-002">
+                                    <rect key="frame" x="16" y="58.5" width="162" height="19.5"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" name="black_1"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="right" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cV-01-001">
+                                    <rect key="frame" x="382" y="60" width="16" height="17"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                    <color key="textColor" name="gray_1"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9cC-01-001">
+                                    <rect key="frame" x="16" y="92" width="382" height="60"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="小" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cA-01-003">
+                                            <rect key="frame" x="18" y="22" width="13.5" height="16"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="13.5" id="9cH-01-002"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                            <color key="textColor" name="gray_1"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" minValue="1" maxValue="50" translatesAutoresizingMaskIntoConstraints="NO" id="9cR-01-001">
+                                            <rect key="frame" x="40.5" y="15" width="300" height="31"/>
+                                            <color key="minimumTrackTintColor" red="0.15686274509803921" green="0.56862745098039214" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="maximumTrackTintColor" red="0.90980392156862744" green="0.90980392156862744" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
+                                            <connections>
+                                                <action selector="cursorSpeedSliderValueChanged:" destination="-1" eventType="valueChanged" id="9cA-01-004"/>
+                                            </connections>
+                                        </slider>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="大" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9cB-01-001">
+                                            <rect key="frame" x="350.5" y="22" width="13.5" height="16"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="13.5" id="9cH-01-003"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                            <color key="textColor" name="gray_1"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <color key="backgroundColor" name="field_1"/>
+                                    <constraints>
+                                        <constraint firstItem="9cA-01-003" firstAttribute="centerY" secondItem="9cC-01-001" secondAttribute="centerY" id="9cK-01-008"/>
+                                        <constraint firstItem="9cR-01-001" firstAttribute="leading" secondItem="9cA-01-003" secondAttribute="trailing" constant="11" id="9cK-01-009"/>
+                                        <constraint firstAttribute="trailing" secondItem="9cB-01-001" secondAttribute="trailing" constant="18" id="9cK-01-010"/>
+                                        <constraint firstItem="9cB-01-001" firstAttribute="centerY" secondItem="9cC-01-001" secondAttribute="centerY" id="9cK-01-011"/>
+                                        <constraint firstAttribute="height" constant="60" id="9cK-01-012"/>
+                                        <constraint firstItem="9cA-01-003" firstAttribute="leading" secondItem="9cC-01-001" secondAttribute="leading" constant="18" id="9cK-01-013"/>
+                                        <constraint firstItem="9cR-01-001" firstAttribute="centerY" secondItem="9cC-01-001" secondAttribute="centerY" id="9cK-01-014"/>
+                                        <constraint firstItem="9cB-01-001" firstAttribute="leading" secondItem="9cR-01-001" secondAttribute="trailing" constant="12" id="9cK-01-015"/>
+                                    </constraints>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                            <integer key="value" value="5"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="9cT-01-001" firstAttribute="top" secondItem="9cS-01-001" secondAttribute="top" constant="21" id="9cK-01-016"/>
+                                <constraint firstItem="9cT-01-001" firstAttribute="leading" secondItem="9cS-01-001" secondAttribute="leading" constant="16" id="9cK-01-017"/>
+                                <constraint firstAttribute="trailing" secondItem="9cW-01-001" secondAttribute="trailing" constant="16" id="9cK-01-018"/>
+                                <constraint firstItem="9cW-01-001" firstAttribute="centerY" secondItem="9cT-01-001" secondAttribute="centerY" id="9cK-01-019"/>
+                                <constraint firstItem="9cT-01-002" firstAttribute="top" secondItem="9cT-01-001" secondAttribute="bottom" constant="16" id="9cK-01-020"/>
+                                <constraint firstItem="9cT-01-002" firstAttribute="leading" secondItem="9cS-01-001" secondAttribute="leading" constant="16" id="9cK-01-021"/>
+                                <constraint firstAttribute="trailing" secondItem="9cV-01-001" secondAttribute="trailing" constant="16" id="9cK-01-022"/>
+                                <constraint firstItem="9cV-01-001" firstAttribute="centerY" secondItem="9cT-01-002" secondAttribute="centerY" id="9cK-01-023"/>
+                                <constraint firstItem="9cC-01-001" firstAttribute="leading" secondItem="9cS-01-001" secondAttribute="leading" constant="16" id="9cK-01-024"/>
+                                <constraint firstAttribute="trailing" secondItem="9cC-01-001" secondAttribute="trailing" constant="16" id="9cK-01-025"/>
+                                <constraint firstItem="9cC-01-001" firstAttribute="top" secondItem="9cT-01-002" secondAttribute="bottom" constant="14" id="9cK-01-026"/>
+                                <constraint firstAttribute="bottom" secondItem="9cC-01-001" secondAttribute="bottom" constant="20" id="9cK-01-027"/>
+                            </constraints>
+                        </view>
                     </subviews>
                     <constraints>
                         <constraint firstItem="UqG-V5-f2Z" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" id="4d6-Z0-ofG"/>
@@ -232,11 +334,17 @@
                         <constraint firstItem="99t-9X-jCN" firstAttribute="top" secondItem="e9C-MI-eZx" secondAttribute="bottom" id="Rx5-Jg-Kcj"/>
                         <constraint firstAttribute="trailing" secondItem="UqG-V5-f2Z" secondAttribute="trailing" id="aNc-HA-F2s"/>
                         <constraint firstItem="e9C-MI-eZx" firstAttribute="top" secondItem="lW4-K5-oAI" secondAttribute="bottom" id="bsp-wy-iKu"/>
-                        <constraint firstAttribute="bottom" secondItem="UqG-V5-f2Z" secondAttribute="bottom" id="fmJ-pu-XaL"/>
                         <constraint firstItem="lW4-K5-oAI" firstAttribute="top" secondItem="2Mi-ev-DM4" secondAttribute="top" id="iyK-lu-cHb"/>
                         <constraint firstAttribute="trailing" secondItem="99t-9X-jCN" secondAttribute="trailing" constant="12" id="jIX-tf-aPt"/>
                         <constraint firstItem="e9C-MI-eZx" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" id="rEC-0K-5Wm"/>
                         <constraint firstItem="lW4-K5-oAI" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" id="rht-dN-1ze"/>
+                        <constraint firstItem="9cP-01-001" firstAttribute="top" secondItem="UqG-V5-f2Z" secondAttribute="bottom" id="9cK-01-028"/>
+                        <constraint firstItem="9cP-01-001" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" constant="12" id="9cK-01-029"/>
+                        <constraint firstAttribute="trailing" secondItem="9cP-01-001" secondAttribute="trailing" constant="12" id="9cK-01-030"/>
+                        <constraint firstItem="9cS-01-001" firstAttribute="top" secondItem="9cP-01-001" secondAttribute="bottom" id="9cK-01-031"/>
+                        <constraint firstItem="9cS-01-001" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" id="9cK-01-032"/>
+                        <constraint firstAttribute="trailing" secondItem="9cS-01-001" secondAttribute="trailing" id="9cK-01-033"/>
+                        <constraint firstAttribute="bottom" secondItem="9cS-01-001" secondAttribute="bottom" id="9cK-01-034"/>
                     </constraints>
                 </scrollView>
             </subviews>

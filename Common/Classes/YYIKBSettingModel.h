@@ -40,6 +40,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// 双拼按键提示
 @property (nonatomic, assign) BOOL doublePinyinMnemonic;
 
+/// 滑动空格键移动光标
+@property (nonatomic, assign) BOOL spaceSwipeMoveCursor;
+
+/// 触发移动光标所需距离（pt）
+@property (nonatomic, assign) NSInteger spaceSwipeMoveCursorSpeed;
+
 /// 双拼方案标识（flypy/natural/abc/mspy/sogou/ziguang）
 + (NSArray<NSString *> *)doublePinyinSchemaIdentifiers;
 /// 双拼方案显示名

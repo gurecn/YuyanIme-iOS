@@ -353,6 +353,11 @@ static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeS
         button.gestureComplete = ^(NSString *contet) {
             [wSelf handleCharacter:contet];
         };
+        button.spaceSwipeMoveCursor = self.spaceSwipeMoveCursor;
+        button.spaceSwipeCursorSpeed = self.spaceSwipeCursorSpeed;
+        button.spaceCursorMoveHandler = ^(NSInteger dir) {
+            [wSelf.delegate keyboardView:wSelf moveCursorBy:dir];
+        };
     }
 }
 

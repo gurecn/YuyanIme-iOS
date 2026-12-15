@@ -27,6 +27,9 @@
 /// 操作按钮
 - (void)keyboardView:(YYIKeyboardView *)keyboardView shouldDoAction:(YYIKeyAction)action;
 
+/// 移动光标
+- (void)keyboardView:(YYIKeyboardView *)keyboardView moveCursorBy:(NSInteger)offset;
+
 /// 引擎处理过的数据
 /// @param keyboardView 输入法键盘
 /// @param candidateWords 候选词列表
@@ -73,6 +76,12 @@
 
 /// 首字母自动大写
 @property (nonatomic, assign) BOOL autoCapsLock;
+
+/// 滑动空格键移动光标
+@property (nonatomic, assign) BOOL spaceSwipeMoveCursor;
+
+/// 触发移动光标所需距离（pt）
+@property (nonatomic, assign) CGFloat spaceSwipeCursorSpeed;
 
 
 @property (nonatomic, weak) id<YYIKeyboardViewDelegate>delegate;
