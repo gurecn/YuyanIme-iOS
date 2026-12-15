@@ -56,6 +56,10 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
     _fontSize = [YYILocalStorageManager share].candidateFontSize;
     _resetButton.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
     _backButton.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
+    _resetButton.titleLabel.adjustsFontSizeToFitWidth = YES;
+    _resetButton.titleLabel.minimumScaleFactor = 0.8;
+    _backButton.titleLabel.adjustsFontSizeToFitWidth = YES;
+    _backButton.titleLabel.minimumScaleFactor = 0.8;
     _pageUpButton.enabled = NO;
     YYINineChineseModel *model = [YYISymbolManager nineChineseKeyboardSymbolWithSwitchKey:NO];
     _punctuations = model.punctuations;
@@ -210,7 +214,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
         return;
     }
     for (NSString *word in words) {
-        CGFloat width = [self widthWithText:word maxSize:CGSizeMake(MAXFLOAT, CGRectGetHeight(self.bounds)) font:[UIFont systemFontOfSize:18]] + 26;
+        CGFloat width = [self widthWithText:word maxSize:CGSizeMake(MAXFLOAT, CGRectGetHeight(self.bounds)) font:[UIFont systemFontOfSize:_fontSize]] + 26;
         [_itemWidths addObject:@(width)];
     }
     

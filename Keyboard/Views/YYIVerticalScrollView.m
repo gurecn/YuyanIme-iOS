@@ -58,6 +58,8 @@
     cell.titleLabel.text = [self.delegate verticalScrollView:self textAtIndex:indexPath.row];
     if (_fontSize > 0) {
         cell.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
+        cell.titleLabel.adjustsFontSizeToFitWidth = YES;
+        cell.titleLabel.minimumScaleFactor = 0.6;
     }
     return cell;
 }

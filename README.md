@@ -85,7 +85,7 @@ xcodebuild -workspace YYIKeyboard.xcworkspace -scheme YYIKeyboard \
   -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
 ```
 
-## 易踩的坑
+## 已知风险
 
 - **`BUILD SUCCEEDED` ≠ 键盘能加载。** 命令行构建跳过签名后，键盘扩展的 App Group entitlements 没进产物，模拟器里键盘不会出现。手动签回去：
 
@@ -95,7 +95,14 @@ xcodebuild -workspace YYIKeyboard.xcworkspace -scheme YYIKeyboard \
   codesign --force --sign - --entitlements YYIKeyboard/YYIKeyboard.entitlements "$APP"
   xcrun simctl install booted "$APP"
   ```
-
+- **网络权限与「无线数据」弹窗**
+  ```sh
+  语燕输入法应用与键盘扩展均不发起任何网络请求，也不包含统计、广告、崩溃上报等联网能力。
+  但是我们测试中发现，语燕输入法使用时，会有一定概率弹出「允许“语燕输入法”使用无线数据？」的系统弹窗。
+  经分析，在中国大陆地区销售的 iPhone 上，系统有一定概率会弹出该弹窗，弹窗展示时机由系统控制，不代表应用在联网或上传数据。
+  选择「不允许」不会影响本地输入、词库、键盘与剪贴板等语燕输入法的任何功能。
+  选择「允许」也不会产生任何数据上传（应用没有联网调用），系统只是为该 bundle id 记录无线数据权限。
+  ```
 ## 许可证与授权声明
 
 本仓库源码依据 [BSD-3-Clause License](./LICENSE) **永久免费开源**，可自由使用、研究、修改、再分发（含闭源商业项目，无需公开你的源码），采用**双授权模式**；完整条款见 [Android 仓库 README 的同名章节](https://github.com/gurecn/YuyanIme-android#许可证与授权声明)。要点：

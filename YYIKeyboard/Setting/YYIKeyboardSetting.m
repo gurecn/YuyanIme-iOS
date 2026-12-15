@@ -5,6 +5,7 @@
 //
 
 #import "YYIKeyboardSetting.h"
+#import <math.h>
 #import "YYILocalStorageManager.h"
 #import "YYIKBSettingModel.h"
 #import "YYISlider.h"
@@ -41,12 +42,23 @@
     _volumeSlider.value = [YYILocalStorageManager share].keyVolume;
     _volumeSlider.enabled = [YYILocalStorageManager share].isKeyVolumeOn;
 
-    _fontSizeArray = @[@17, @18, @19, @20, @21];
+    _fontSizeArray = @[@14, @16, @19, @24, @32];
     _fontSizeTitleArray = @[@"小", @"偏小", @"标准", @"偏大", @"大"];
     
     NSInteger fontSize = [YYILocalStorageManager share].candidateFontSize;
-    _exampleLabel.font = [UIFont systemFontOfSize:[YYILocalStorageManager share].candidateFontSize];
-    _fontSizeSlider.value = [_fontSizeArray indexOfObject:@(fontSize)];
+    _exampleLabel.font = [UIFont systemFontOfSize:fontSize];
+    // 旧版本存下的字号可能不在新档位里，控件就近显示，不改写存储值，重新选档后才保存
+    NSInteger fontSizeIndex = [_fontSizeArray indexOfObject:@(fontSize)];
+    if (fontSizeIndex == NSNotFound) {
+        fontSizeIndex = 0;
+        for (NSInteger i = 1; i < (NSInteger)_fontSizeArray.count; i++) {
+            if (fabs([_fontSizeArray[i] doubleValue] - fontSize) <
+                fabs([_fontSizeArray[fontSizeIndex] doubleValue] - fontSize)) {
+                fontSizeIndex = i;
+            }
+        }
+    }
+    _fontSizeSlider.value = fontSizeIndex;
     _fontSizeSlider.minimumTrackTintColor = [UIColor yyi_accentColor];
     _fontSizeSlider.maximumTrackTintColor = [UIColor yyi_trackColor];
     __weak typeof(self)wSelf = self;

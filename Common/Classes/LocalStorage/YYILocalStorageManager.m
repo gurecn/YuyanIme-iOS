@@ -94,10 +94,7 @@ static NSString *kCandidateFontSize = @"kCandidateFontSize";
     _keyVolume = [_groupUserDefaults floatForKey:kKeyVolume];
     _isKeyVolumeOn = [_groupUserDefaults boolForKey:kIsKeyVolumeOn];
     float fontSize = [_groupUserDefaults floatForKey:kCandidateFontSize];
-    if (fontSize == 0) {
-        fontSize = 19;
-    }
-    _candidateFontSize = fontSize;
+    _candidateFontSize = fontSize == 0 ? 19 : fontSize;
 }
 
 - (void)createDB {
