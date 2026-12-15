@@ -29,6 +29,7 @@
     [super viewDidLoad];
     self.title = @"键盘设置";
     _volumeSwitchButton.on = [YYILocalStorageManager share].isKeyVolumeOn;
+    _volumeSwitchButton.onTintColor = [UIColor yyi_accentColor];
     [_volumeSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
     [_volumeSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
     [_volumeSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
@@ -42,8 +43,8 @@
     NSInteger fontSize = [YYILocalStorageManager share].candidateFontSize;
     _exampleLabel.font = [UIFont systemFontOfSize:[YYILocalStorageManager share].candidateFontSize];
     _fontSizeSlider.value = [_fontSizeArray indexOfObject:@(fontSize)];
-    _fontSizeSlider.minimumTrackTintColor = [UIColor yyi_colorWithHexString:@"#2891FF"];
-    _fontSizeSlider.maximumTrackTintColor = [UIColor yyi_colorWithHexString:@"#E8E8E8"];
+    _fontSizeSlider.minimumTrackTintColor = [UIColor yyi_accentColor];
+    _fontSizeSlider.maximumTrackTintColor = [UIColor yyi_trackColor];
     __weak typeof(self)wSelf = self;
     _fontSizeSlider.valueDidChanged = ^(NSInteger value) {
         [wSelf fontSizeSliderValueChanged:value];

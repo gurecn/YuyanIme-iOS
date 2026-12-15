@@ -69,7 +69,8 @@ typedef NS_ENUM (NSUInteger, YYISettingType) {
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"设置";
-    [self.navigationController.navigationBar setBarTintColor:[UIColor whiteColor]];
+    [self.navigationController.navigationBar setBarTintColor:[UIColor yyi_pageBackgroundColor]];
+    _tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"cell"];
     _tableView.rowHeight = 54;
 
@@ -127,7 +128,7 @@ typedef NS_ENUM (NSUInteger, YYISettingType) {
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     UIView *view = [UIView new];
-    view.backgroundColor = [UIColor yyi_colorWithHexString:@"#F5F5F5"];
+    view.backgroundColor = [UIColor yyi_pageBackgroundColor];
     return view;
 }
 

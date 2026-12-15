@@ -49,7 +49,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.view.backgroundColor = [UIColor yyi_guideBackgroundColor];
     [self.view addSubview:self.cancelButton];
     [self.view addSubview:self.titleLabel];
     [self.view addSubview:self.subtitleLabel];
@@ -245,6 +245,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
         _titleLabel.textAlignment = NSTextAlignmentCenter;
         _titleLabel.text = @"添加语燕输入法";
         _titleLabel.font = [UIFont systemFontOfSize:25];
+        _titleLabel.textColor = [UIColor yyi_textColor];
     }
     return _titleLabel;
 }
@@ -256,7 +257,7 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
         _subtitleLabel.textAlignment = NSTextAlignmentCenter;
         _subtitleLabel.text = @"设置 > 语燕输入法 > 键盘 > 开启";
         _subtitleLabel.font = [UIFont systemFontOfSize:16];
-        _subtitleLabel.textColor = [UIColor colorWithRed:0.26 green:0.26 blue:0.26 alpha:1];
+        _subtitleLabel.textColor = [UIColor yyi_detailColor];
     }
     return _subtitleLabel;
 
@@ -274,10 +275,12 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 - (UITextField *)textField {
     if (!_textField) {
         _textField = [[UITextField alloc] init];
-        _textField.backgroundColor = [UIColor yyi_colorWithHexString:@"#F9F9F9"];
-        _textField.layer.borderColor = [UIColor yyi_colorWithHexString:@"#D1D1D5"].CGColor;
+        _textField.backgroundColor = [UIColor yyi_fieldBackgroundColor];
+        _textField.layer.borderColor = [UIColor yyi_guideBorderColor].CGColor;
         _textField.layer.borderWidth = 1.0f;
-        _textField.placeholder = @"点击或长按小地球";
+        _textField.textColor = [UIColor yyi_textColor];
+        _textField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"点击或长按小地球"
+                                                                          attributes:@{NSForegroundColorAttributeName: [UIColor yyi_detailColor]}];
         _textField.leftView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 18, kTextFieldHeight)];
         _textField.rightView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 18, kTextFieldHeight)];
         _textField.leftViewMode = UITextFieldViewModeAlways;
@@ -290,7 +293,9 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 - (UIButton *)cancelButton {
     if (!_cancelButton) {
         _cancelButton = [UIButton buttonWithType:UIButtonTypeCustom];
-        [_cancelButton setImage:[UIImage imageNamed:@"ic_menu_close"] forState:UIControlStateNormal];
+        UIImage *closeImage = [[UIImage imageNamed:@"ic_menu_close"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        [_cancelButton setImage:closeImage forState:UIControlStateNormal];
+        _cancelButton.tintColor = [UIColor yyi_closeColor];
         [_cancelButton addTarget:self action:@selector(dismiss) forControlEvents:UIControlEventTouchUpInside];
     }
     return _cancelButton;

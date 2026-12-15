@@ -57,7 +57,8 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.navigationController.navigationBar.barTintColor = [UIColor whiteColor];
+    self.navigationController.navigationBar.barTintColor = [UIColor yyi_pageBackgroundColor];
+    _tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
     self.title = @"输入设置";
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"defaultCell"];
     [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISwitchSettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"switchCell"];
@@ -176,9 +177,9 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
 
 - (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
     UIView *view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(tableView.frame), 40)];
-    view.backgroundColor = [UIColor yyi_colorWithHexString:@"#F5F5F5"];
+    view.backgroundColor = [UIColor yyi_pageBackgroundColor];
     UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(16, 16, CGRectGetWidth(view.bounds), 16)];
-    label.textColor = [UIColor yyi_colorWithHexString:@"#888888"];
+    label.textColor = [UIColor yyi_detailColor];
     label.font = [UIFont systemFontOfSize:12];
     label.text = _sectionTitles[section];
     [view addSubview:label];

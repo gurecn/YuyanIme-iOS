@@ -1,6 +1,7 @@
 //
 
 #import "YYINavViewController.h"
+#import "UIColor+YYIColor.h"
 #import <objc/runtime.h>
 
 @interface YYIPlaceholderBar : UIView
@@ -33,7 +34,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.view.backgroundColor = [UIColor yyi_pageBackgroundColor];
     self.navigationBar.isShouldHook = YES;
 
     // 透明导航栏
@@ -52,7 +53,8 @@
 - (void)pushViewController:(UIViewController *)viewController animated:(BOOL)animated {
     viewController.hidesBottomBarWhenPushed = self.viewControllers.count > 0;
     if (self.viewControllers.count > 0) {
-        viewController.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_menu_back"] style:UIBarButtonItemStylePlain target:self action:@selector(back)];
+        UIImage *backImage = [[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        viewController.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:backImage style:UIBarButtonItemStylePlain target:self action:@selector(back)];
     }
     [super pushViewController:viewController animated:animated];
 }

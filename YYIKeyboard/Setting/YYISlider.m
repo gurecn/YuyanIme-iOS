@@ -65,6 +65,15 @@
     [self addSubview:self.thumbImageView];
     
 }
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            [self setNeedsLayout];
+        }
+    }
+}
+
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     self.value = [[touches anyObject] locationInView:self].x / CGRectGetWidth(self.bounds) * _count + 0.5;
 }

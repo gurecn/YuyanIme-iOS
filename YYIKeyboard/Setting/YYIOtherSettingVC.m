@@ -17,11 +17,13 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"其他";
-    self.view.backgroundColor = [UIColor yyi_colorWithHexString:@"#F5F5F5"];
+    self.view.backgroundColor = [UIColor yyi_pageBackgroundColor];
 
-    _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStyleInsetGrouped];
+    _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     _tableView.translatesAutoresizingMaskIntoConstraints = NO;
-    _tableView.backgroundColor = [UIColor clearColor];
+    _tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
+    _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    _tableView.contentInset = UIEdgeInsetsMake(10, 0, 0, 0);
     _tableView.dataSource = self;
     _tableView.delegate = self;
     _tableView.rowHeight = UITableViewAutomaticDimension;

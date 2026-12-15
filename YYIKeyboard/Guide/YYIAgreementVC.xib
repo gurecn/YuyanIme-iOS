@@ -30,13 +30,13 @@
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="欢  迎  您  体  验" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jv3-nS-tX7">
                     <rect key="frame" x="20" y="222" width="374" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <color key="textColor" red="0.46666666666666667" green="0.46666666666666667" blue="0.46666666666666667" alpha="1" colorSpace="calibratedRGB"/>
+                    <color key="textColor" systemColor="secondaryLabelColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="语燕输入法" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nzy-18-M4k">
                     <rect key="frame" x="20" y="253" width="374" height="29"/>
                     <fontDescription key="fontDescription" type="system" weight="medium" pointSize="24"/>
-                    <nil key="textColor"/>
+                    <color key="textColor" systemColor="labelColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pU5-MW-egG" customClass="YYIGradientButton">
@@ -68,7 +68,7 @@
                     <rect key="frame" x="159" y="743" width="96" height="27"/>
                     <fontDescription key="fontDescription" type="system" pointSize="12"/>
                     <state key="normal" title="不同意并退出应用">
-                        <color key="titleColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="titleColor" systemColor="secondaryLabelColor"/>
                     </state>
                     <connections>
                         <action selector="shouldExit" destination="-1" eventType="touchUpInside" id="9tf-ot-Zer"/>
@@ -80,7 +80,7 @@
                     <string key="text">感谢您使用本输入法！
 我们非常重视用户的隐私和个人信息保护，本输入法谨遵循必要、最小化权限，只为输入而存在，纯净、安全、更高效。输入法仅使用剪贴板（剪贴板功能）、设备运动与方向（屏幕方向变更）、媒体音控制（按键音效）、振动（按键振动）权限，不获取网络、存储、位置、辅助功能等其他权限，完全离线不上传云端，输入数据不采集、不记录，不访问任何个人、终端、位置、存储等信息。
 如您同意我们的声明和以上权限，请点击“同意并继续”并开始使用我们的产品及服务。若点击“不同意”，则相关服务不可使用。</string>
-                    <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
+                    <color key="textColor" systemColor="secondaryLabelColor"/>
                     <fontDescription key="fontDescription" type="system" pointSize="13"/>
                     <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                 </textView>
@@ -110,6 +110,12 @@
     </objects>
     <resources>
         <image name="yyi_logo" width="112.5" height="110"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
