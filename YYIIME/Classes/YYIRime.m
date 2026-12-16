@@ -101,6 +101,7 @@ static const unsigned char vUTF8codeUnitNum[256] = { // Lookup table for code un
 static void (^YYIDeployHandler)(YYIRimeDeployStatus deployStatus);
 static RimeSessionId kSessionID;
 static BOOL kSetupSucceeded;
+static BOOL kRimeInitialized;
 
 void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, const char *message_type, const char *message_value) {
     YYILog(@"YYIRimeNotificationHandler : %s -> %s", message_type, message_value);
@@ -156,6 +157,15 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
     RimeFinalize();
     YYIDeployHandler = NULL;
     kSetupSucceeded = NO;
+    kRimeInitialized = NO;
+    kSessionID = 0;
+}
+
++ (void)flushUserData {
+    if (kSetupSucceeded && kSessionID && RimeFindSession(kSessionID)) {
+        RimeDestroySession(kSessionID);
+    }
+    kSessionID = 0;
 }
 
 + (NSString *)shareDataPath {
@@ -190,10 +200,14 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
         return NO;
     }
     if (!RimeFindSession(kSessionID)) {
-        RimeFinalize();
-        RimeInitialize(NULL);
+        if (!kRimeInitialized) {
+            RimeFinalize();
+            RimeInitialize(NULL);
+            kRimeInitialized = YES;
+        }
         kSessionID = RimeCreateSession();
         if (!kSessionID) { // If still failed to create Rime session, do not handle this event.
+            kRimeInitialized = NO;
             YYILog(@"failed to create Rime session");
             return NO;
         }

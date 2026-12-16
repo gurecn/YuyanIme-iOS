@@ -64,12 +64,14 @@ static BOOL kNeedsInputModeSwitchKey;
         [YYIRime cleanupRime];
         [YYIPrivacyManager removeUserDictionaryFiles];
         [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
+    } else {
+        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
+    }
+    if (hasPending) {
         if (mode == YYIPrivacyModeIncognito) {
             [YYIPhraseStore clearAll];
         }
         [YYIPrivacyManager markCleanupApplied:[YYIPrivacyManager pendingCleanupToken]];
-    } else {
-        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
     }
     [YYIRime setPrivacyMode:(mode != YYIPrivacyModeNormal)];
 }

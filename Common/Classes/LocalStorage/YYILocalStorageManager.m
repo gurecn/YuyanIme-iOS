@@ -5,7 +5,7 @@
 //
 
 #import "YYILocalStorageManager.h"
-#import "NSObject+YYIJsonToModel.h"
+#import <math.h>
 #import "YYICommonHeader.h"
 #import "YYIGroupFileManager.h"
 #import "YYIDataBase.h"
@@ -13,12 +13,25 @@
 NSInteger const kYYIMaxHistoryCount = 150;
 
 static NSString *kHasAgreeAgreementVersions = @"kHasAgreeAgreementVersions";
-
-static NSString *kInputSettingKey = @"YYIInputSetting";
 static NSString *kEntryCount = @"kEntryCount";
-static NSString *kKeyVolume = @"kKeyVolume";
-static NSString *kIsKeyVolumeOn = @"kIsKeyVolumeOn";
-static NSString *kCandidateFontSize = @"kCandidateFontSize";
+
+NSString * const YYISettingKeyChineseJianFanEnable = @"chinese_jian_fan_enable";
+NSString * const YYISettingKeyChineseAssociationEnable = @"chinese_association_enable";
+NSString * const YYISettingKeyChineseAssociationDateEnable = @"chinese_association_date_enable";
+NSString * const YYISettingKeySpaceThinkEnable = @"space_think_enable";
+NSString * const YYISettingKeyCnEnInputEnable = @"cn_en_input_enable";
+NSString * const YYISettingKeyAutoShiftEnable = @"auto_shift_enable";
+NSString * const YYISettingKeyEmojiInputEnable = @"emoji_input_enable";
+NSString * const YYISettingKeyDoublePinyinSchemaMode = @"double_pinyin_schema_mode";
+NSString * const YYISettingKeyKeyboardMnemonicShowEnable = @"keyboard_mnemonic_show_enable";
+NSString * const YYISettingKeySpaceSwipeMoveCursor = @"space_swipe_move_cursor";
+NSString * const YYISettingKeySwipeMoveCursorSpeed = @"swipe_move_cursor_speed";
+NSString * const YYISettingKeyCandidateSize = @"candidate_size";
+NSString * const YYISettingKeyKeyPressSoundVolume = @"key_press_sound_volume";
+
+static NSArray<NSString *> *YYICandidateSizeStrings(void) {
+    return @[@"18", @"21", @"24", @"30", @"40"];
+}
 
 @interface YYIGroupUserDefaults : NSUserDefaults
 @end
@@ -90,11 +103,6 @@ static NSString *kCandidateFontSize = @"kCandidateFontSize";
 
     // 词条数
     _entryCount = [_groupUserDefaults integerForKey:kEntryCount];
-
-    _keyVolume = [_groupUserDefaults floatForKey:kKeyVolume];
-    _isKeyVolumeOn = [_groupUserDefaults boolForKey:kIsKeyVolumeOn];
-    float fontSize = [_groupUserDefaults floatForKey:kCandidateFontSize];
-    _candidateFontSize = fontSize == 0 ? 19 : fontSize;
 }
 
 - (void)createDB {
@@ -148,57 +156,141 @@ static NSString *kCandidateFontSize = @"kCandidateFontSize";
 
 #pragma mark - 设置
 
+- (BOOL)yyi_boolForKey:(NSString *)key defaultValue:(BOOL)defaultValue {
+    id value = [_groupUserDefaults objectForKey:key];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        return [(NSNumber *)value boolValue];
+    }
+    return defaultValue;
+}
+
 - (YYIKBSettingModel *)inputSetting {
-    NSDictionary *dict = [_groupUserDefaults objectForKey:kInputSettingKey];
-    YYIKBSettingModel *settingModel;
-    if ([dict isKindOfClass:[NSDictionary class]]) {
-        settingModel = [YYIKBSettingModel yyi_objectWithKeyValues:dict];
-    }
+    YYIKBSettingModel *settingModel = [YYIKBSettingModel new];
+    settingModel.jianFanChange = [self yyi_boolForKey:YYISettingKeyChineseJianFanEnable defaultValue:NO];
+    settingModel.chineseThink = [self yyi_boolForKey:YYISettingKeyChineseAssociationEnable defaultValue:YES];
+    settingModel.datePredict = [self yyi_boolForKey:YYISettingKeyChineseAssociationDateEnable defaultValue:YES];
+    settingModel.spaceThink = [self yyi_boolForKey:YYISettingKeySpaceThinkEnable defaultValue:NO];
+    settingModel.cnEnInput = [self yyi_boolForKey:YYISettingKeyCnEnInputEnable defaultValue:YES];
+    settingModel.autoShift = [self yyi_boolForKey:YYISettingKeyAutoShiftEnable defaultValue:NO];
+    settingModel.showEmoji = [self yyi_boolForKey:YYISettingKeyEmojiInputEnable defaultValue:YES];
 
-    if (settingModel == nil) {
-        settingModel = [YYIKBSettingModel new];
-        settingModel.chineseThink = YES;
-        settingModel.showEmoji = YES;
-        settingModel.cnEnInput = YES;
-        settingModel.datePredict = YES;
-        settingModel.spaceSwipeMoveCursor = YES;
-        settingModel.spaceSwipeMoveCursorSpeed = 10;
-    }
-
-    // 旧版本设置里没有双拼字段，按默认小鹤双拼 + 按键提示补齐
-    if (settingModel.doublePinyinSchema.length == 0) {
+    id schema = [_groupUserDefaults objectForKey:YYISettingKeyDoublePinyinSchemaMode];
+    if ([schema isKindOfClass:[NSString class]] &&
+        [[YYIKBSettingModel doublePinyinSchemaIdentifiers] containsObject:schema]) {
+        settingModel.doublePinyinSchema = schema;
+    } else {
         settingModel.doublePinyinSchema = @"flypy";
-        settingModel.doublePinyinMnemonic = YES;
     }
 
-    // 旧版本设置里没有空格移光标字段，补默认开启 + 10pt
-    if (dict[@"spaceSwipeMoveCursor"] == nil) {
-        settingModel.spaceSwipeMoveCursor = YES;
-    }
-    if (dict[@"spaceSwipeMoveCursorSpeed"] == nil || settingModel.spaceSwipeMoveCursorSpeed <= 0) {
-        settingModel.spaceSwipeMoveCursorSpeed = 10;
-    }
+    settingModel.doublePinyinMnemonic =
+        [self yyi_boolForKey:YYISettingKeyKeyboardMnemonicShowEnable defaultValue:NO];
+    settingModel.spaceSwipeMoveCursor =
+        [self yyi_boolForKey:YYISettingKeySpaceSwipeMoveCursor defaultValue:YES];
 
+    NSInteger speed = [_groupUserDefaults integerForKey:YYISettingKeySwipeMoveCursorSpeed];
+    if (speed < 1 || speed > 50) {
+        speed = 10;
+    }
+    settingModel.spaceSwipeMoveCursorSpeed = speed;
+
+    if (!settingModel.chineseThink) {
+        settingModel.spaceThink = NO;
+    }
     return settingModel;
 }
 
 - (void)saveInputSetting:(YYIKBSettingModel *)setting {
-    [_groupUserDefaults setObject:[setting yyi_keyValues] forKey:kInputSettingKey];
+    if (!setting) {
+        return;
+    }
+    [_groupUserDefaults setBool:setting.jianFanChange forKey:YYISettingKeyChineseJianFanEnable];
+    [_groupUserDefaults setBool:setting.chineseThink forKey:YYISettingKeyChineseAssociationEnable];
+    [_groupUserDefaults setBool:setting.datePredict forKey:YYISettingKeyChineseAssociationDateEnable];
+    [_groupUserDefaults setBool:(setting.chineseThink ? setting.spaceThink : NO) forKey:YYISettingKeySpaceThinkEnable];
+    [_groupUserDefaults setBool:setting.cnEnInput forKey:YYISettingKeyCnEnInputEnable];
+    [_groupUserDefaults setBool:setting.autoShift forKey:YYISettingKeyAutoShiftEnable];
+    [_groupUserDefaults setBool:setting.showEmoji forKey:YYISettingKeyEmojiInputEnable];
+    NSString *schema = setting.doublePinyinSchema;
+    if (schema.length == 0 || ![[YYIKBSettingModel doublePinyinSchemaIdentifiers] containsObject:schema]) {
+        schema = @"flypy";
+    }
+    [_groupUserDefaults setObject:schema forKey:YYISettingKeyDoublePinyinSchemaMode];
+    [_groupUserDefaults setBool:setting.doublePinyinMnemonic forKey:YYISettingKeyKeyboardMnemonicShowEnable];
+    [_groupUserDefaults setBool:setting.spaceSwipeMoveCursor forKey:YYISettingKeySpaceSwipeMoveCursor];
+    NSInteger speed = setting.spaceSwipeMoveCursorSpeed;
+    if (speed < 1 || speed > 50) {
+        speed = 10;
+    }
+    [_groupUserDefaults setInteger:speed forKey:YYISettingKeySwipeMoveCursorSpeed];
 }
 
-- (void)setKeyVolume:(float)keyVolume {
-    _keyVolume = keyVolume;
-    [_groupUserDefaults setFloat:_keyVolume forKey:kKeyVolume];
-}
-
-- (void)setIsKeyVolumeOn:(float)isKeyVolumeOn {
-    _isKeyVolumeOn = isKeyVolumeOn;
-    [_groupUserDefaults setBool:_isKeyVolumeOn forKey:kIsKeyVolumeOn];
+- (float)candidateFontSize {
+    id raw = [_groupUserDefaults objectForKey:YYISettingKeyCandidateSize];
+    NSString *text = nil;
+    if ([raw isKindOfClass:[NSString class]]) {
+        text = [(NSString *)raw stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    } else if ([raw isKindOfClass:[NSNumber class]]) {
+        text = [NSString stringWithFormat:@"%ld", (long)[(NSNumber *)raw integerValue]];
+    }
+    if (text.length > 0 && [YYICandidateSizeStrings() containsObject:text]) {
+        return [text floatValue];
+    }
+    return 24;
 }
 
 - (void)setCandidateFontSize:(float)candidateFontSize {
-    _candidateFontSize = candidateFontSize;
-    [_groupUserDefaults setFloat:_candidateFontSize forKey:kCandidateFontSize];
+    NSArray<NSString *> *sizes = YYICandidateSizeStrings();
+    NSString *matched = nil;
+    for (NSString *size in sizes) {
+        if (fabsf([size floatValue] - candidateFontSize) < 0.01f) {
+            matched = size;
+            break;
+        }
+    }
+    if (!matched) {
+        matched = sizes.firstObject;
+        float bestDiff = fabsf([matched floatValue] - candidateFontSize);
+        for (NSString *size in sizes) {
+            float diff = fabsf([size floatValue] - candidateFontSize);
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                matched = size;
+            }
+        }
+    }
+    [_groupUserDefaults setObject:matched forKey:YYISettingKeyCandidateSize];
+}
+
+- (NSInteger)keyPressSoundVolume {
+    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressSoundVolume];
+    NSInteger value = 0;
+    if ([raw isKindOfClass:[NSNumber class]]) {
+        value = [(NSNumber *)raw integerValue];
+    } else if ([raw isKindOfClass:[NSString class]]) {
+        value = [(NSString *)raw integerValue];
+    }
+    return MIN(MAX(value, 0), 40);
+}
+
+- (void)setKeyPressSoundVolume:(NSInteger)keyPressSoundVolume {
+    NSInteger value = MIN(MAX(keyPressSoundVolume, 0), 40);
+    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressSoundVolume];
+}
+
+- (BOOL)isKeySoundOn {
+    NSInteger value = self.keyPressSoundVolume;
+    return value < 5 || value > 10;
+}
+
+- (float)keyPressSoundVolumeLevel {
+    NSInteger value = self.keyPressSoundVolume;
+    if (value < 5) {
+        return 1.0f;
+    }
+    if (value <= 10) {
+        return 0.0f;
+    }
+    return (value - 10) / 30.0f;
 }
 
 - (BOOL)hasFullAccess {

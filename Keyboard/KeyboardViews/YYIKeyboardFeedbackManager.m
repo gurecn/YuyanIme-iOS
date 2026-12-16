@@ -31,7 +31,7 @@ static YYIKeyboardFeedbackManager *manager;
     if (!_enable) {
         return;
     }
-    self.clickSound.volume = [YYILocalStorageManager share].isKeyVolumeOn ?  [YYILocalStorageManager share].keyVolume : 0;
+    self.clickSound.volume = [YYILocalStorageManager share].keyPressSoundVolumeLevel;
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         [self.clickSound play];
     });
@@ -42,7 +42,7 @@ static YYIKeyboardFeedbackManager *manager;
         NSURL *url = [[NSBundle mainBundle] URLForResource:@"1317" withExtension:@"caf"];
         NSError *error;
         _clickSound = [[AVAudioPlayer alloc] initWithContentsOfURL:url error:&error];
-        _clickSound.volume = [YYILocalStorageManager share].isKeyVolumeOn ?  [YYILocalStorageManager share].keyVolume : 0;
+        _clickSound.volume = [YYILocalStorageManager share].keyPressSoundVolumeLevel;
         _clickSound.rate = 1;
         [_clickSound prepareToPlay];
     }

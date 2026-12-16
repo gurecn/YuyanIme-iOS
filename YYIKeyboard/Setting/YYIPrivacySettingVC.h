@@ -11,6 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface YYIPrivacySettingCell : UITableViewCell
 
 - (void)configureWithTitle:(NSString *)title detail:(NSString *)detail showsCheckmark:(BOOL)showsCheckmark;
+- (void)configureWithTitle:(NSString *)title detail:(NSString *)detail accessoryType:(UITableViewCellAccessoryType)accessoryType;
 
 @end
 

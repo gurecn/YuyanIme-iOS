@@ -33,16 +33,17 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"键盘设置";
-    _volumeSwitchButton.on = [YYILocalStorageManager share].isKeyVolumeOn;
+    _volumeSwitchButton.on = [YYILocalStorageManager share].isKeySoundOn;
     _volumeSwitchButton.onTintColor = [UIColor yyi_accentColor];
     [_volumeSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
     [_volumeSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
     [_volumeSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
-    
-    _volumeSlider.value = [YYILocalStorageManager share].keyVolume;
-    _volumeSlider.enabled = [YYILocalStorageManager share].isKeyVolumeOn;
+    _volumeSlider.minimumValue = 0;
+    _volumeSlider.maximumValue = 40;
+    _volumeSlider.value = [YYILocalStorageManager share].keyPressSoundVolume;
+    _volumeSlider.enabled = _volumeSwitchButton.isOn;
 
-    _fontSizeArray = @[@14, @16, @19, @24, @32];
+    _fontSizeArray = @[@18, @21, @24, @30, @40];
     _fontSizeTitleArray = @[@"小", @"偏小", @"标准", @"偏大", @"大"];
     
     NSInteger fontSize = [YYILocalStorageManager share].candidateFontSize;
@@ -90,15 +91,17 @@
     _cursorCenterX.constant = CGRectGetWidth(_fontSizeSlider.bounds) / _fontSizeSlider.count * _fontSizeSlider.value;
 }
 - (IBAction)volumeSwitchValueChanged:(id)sender {
-
-    [YYILocalStorageManager share].isKeyVolumeOn = _volumeSwitchButton.isOn;
-
-    _volumeSlider.enabled = [YYILocalStorageManager share].isKeyVolumeOn;
+    NSInteger volume = _volumeSwitchButton.isOn ? 0 : 10;
+    [YYILocalStorageManager share].keyPressSoundVolume = volume;
+    _volumeSlider.value = volume;
+    _volumeSlider.enabled = _volumeSwitchButton.isOn;
 }
 
 - (IBAction)volumeSliderValueChanged:(id)sender {
+    NSInteger volume = (NSInteger)lroundf(_volumeSlider.value);
     if (!_volumeSlider.isTracking) {
-        [YYILocalStorageManager share].keyVolume = _volumeSlider.value;
+        _volumeSlider.value = volume;
+        [YYILocalStorageManager share].keyPressSoundVolume = volume;
     }
 }
 

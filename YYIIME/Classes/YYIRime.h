@@ -64,6 +64,9 @@ typedef NS_ENUM (NSInteger, YYIRimeDeployStatus) {
 + (BOOL)createSession;
 + (void)cleanupRime;
 
+/// 销毁当前会话，把用户词内存事务刷入 .userdb 并关闭 leveldb；下次输入会按需重建会话
++ (void)flushUserData;
+
 - (instancetype)initWithSchema:(YYIRimeSchema)schema;
 
 

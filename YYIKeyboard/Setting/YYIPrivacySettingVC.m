@@ -59,9 +59,15 @@
 }
 
 - (void)configureWithTitle:(NSString *)title detail:(NSString *)detail showsCheckmark:(BOOL)showsCheckmark {
+    [self configureWithTitle:title
+                      detail:detail
+               accessoryType:showsCheckmark ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryDisclosureIndicator];
+}
+
+- (void)configureWithTitle:(NSString *)title detail:(NSString *)detail accessoryType:(UITableViewCellAccessoryType)accessoryType {
     self.titleTextLabel.text = title;
     self.detailLabel.text = detail;
-    self.accessoryType = showsCheckmark ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryDisclosureIndicator;
+    self.accessoryType = accessoryType;
 }
 
 @end
