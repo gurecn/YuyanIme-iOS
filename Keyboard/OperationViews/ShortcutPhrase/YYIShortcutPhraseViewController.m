@@ -150,8 +150,10 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
     _codeEditedByUser = (phrase != nil);
     [self showEditorBar];
     self.editorTitleLabel.text = phrase ? @"编辑常用语" : @"添加常用语";
-    [self renderEditorFields];
     [self requestRelayout];
+    // 编辑条刚创建时内容滚动容器 bounds 还是 0，先完成布局再渲染，否则回填的常用语会落成零宽不可见
+    [self.view layoutIfNeeded];
+    [self renderEditorFields];
     [self switchKeyboardForActiveField];
 }
 
