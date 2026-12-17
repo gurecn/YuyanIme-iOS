@@ -5,7 +5,6 @@
 //
 
 #import "YYIPasteboardMonitor.h"
-#import "UIPasteboard+Search.h"
 #import "YYITimerManager.h"
 #import "YYIKeyboardViewController.h"
 #import "YYIPrivacyManager.h"
@@ -16,6 +15,7 @@
 
 @end
 static NSString *kYYIPasteboardMonitorTimer = @"YYIPasteboardMonitorTimer";
+static NSString *kYYIPasteboardLastSyncedChangeCountKey = @"YYIPasteboardLastSyncedChangeCount";
 @implementation YYIPasteboardMonitor
 
 static YYIPasteboardMonitor *pasteboardMonitor;
@@ -36,8 +36,11 @@ static YYIPasteboardMonitor *pasteboardMonitor;
 - (void)start {
     __weak typeof(self)weakSelf = self;
     [[YYITimerManager sharedInstance] scheduledTimerWithName:kYYIPasteboardMonitorTimer timeInterval:0.5 queue:nil repeats:YES action:^{
-        __strong typeof(self) self = weakSelf;
-        [self pasteboardChanged];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            __strong typeof(self) self = weakSelf;
+            [self cleanupDetachedDelegates];
+            [self syncPasteboardIfNeeded];
+        });
     }];
 }
 
@@ -53,7 +56,7 @@ static YYIPasteboardMonitor *pasteboardMonitor;
     _pasteString = nil;
 }
 
-- (void)pasteboardChanged {
+- (void)cleanupDetachedDelegates {
     if (self.delegates.count == 0) {
         return;
     }
@@ -73,32 +76,47 @@ static YYIPasteboardMonitor *pasteboardMonitor;
         }
     }
     [table removeAllObjects];
+}
 
-    // 无痕模式下完全不访问剪贴板，避免读取内容触发系统“允许粘贴”提示
+- (BOOL)syncPasteboardIfNeeded {
+    // 后台轮询与打开剪贴板面板时都会调用；用户开启系统设置「从其他 App 粘贴 → 允许」后读取不再弹窗。
+    // 无痕模式下完全不访问剪贴板。
     if ([YYIPrivacyManager isIncognito]) {
         self.pasteString = nil;
-        return;
+        return NO;
     }
 
-    [[UIPasteboard generalPasteboard] checkPasteboardHasStrings:^(BOOL result) {
-        if (!result) {
-            return;
+    UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+    NSInteger changeCount = pasteboard.changeCount;
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    if ([defaults integerForKey:kYYIPasteboardLastSyncedChangeCountKey] == changeCount) {
+        return NO;
+    }
+    // 先记录 changeCount：即使用户拒绝本次读取，同一内容也不再重复触发系统提示
+    [defaults setInteger:changeCount forKey:kYYIPasteboardLastSyncedChangeCountKey];
+
+    // 系统设置为「允许」时读取瞬间返回；为「询问」时会阻塞等待用户点击系统弹窗，耗时会明显变长
+    CFAbsoluteTime readStart = CFAbsoluteTimeGetCurrent();
+    NSString *string = pasteboard.string;
+    BOOL prompted = (CFAbsoluteTimeGetCurrent() - readStart) >= 0.3;
+    for (id<YYIPasteboardMonitorDelegate> delegate in self.delegates.objectEnumerator) {
+        if ([delegate respondsToSelector:@selector(pasteboardMonitorDidReadPasteboard:)]) {
+            [delegate pasteboardMonitorDidReadPasteboard:prompted];
         }
-        NSString *string = [UIPasteboard generalPasteboard].string;
-        if (!string ||
-            [self.pasteString isEqualToString:string]) {
-            return;
-        }
-        self.pasteString = string;
-        for (id<YYIPasteboardMonitorDelegate>delegate in self.delegates.objectEnumerator) {
-            if ([delegate respondsToSelector:@selector(pasteboardDidChanged:)]) {
-                if (((UIViewController *)delegate).view.window != nil) {
-                    [delegate pasteboardDidChanged:string];
-                }
+    }
+    if (string.length == 0 ||
+        [self.pasteString isEqualToString:string]) {
+        return YES;
+    }
+    self.pasteString = string;
+    for (id<YYIPasteboardMonitorDelegate>delegate in self.delegates.objectEnumerator) {
+        if ([delegate respondsToSelector:@selector(pasteboardDidChanged:)]) {
+            if (((UIViewController *)delegate).view.window != nil) {
+                [delegate pasteboardDidChanged:string];
             }
         }
-
-    }];
+    }
+    return YES;
 }
 
 @end

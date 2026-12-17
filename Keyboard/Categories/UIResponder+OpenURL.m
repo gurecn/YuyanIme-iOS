@@ -12,6 +12,10 @@
     [self openUrl:@"moreSetting"];
 }
 
+- (void)openPasteboardSetting {
+    [self openUrl:@"pasteboardSetting"];
+}
+
 - (void)openUrl:(NSString *)url {
     if (![url hasPrefix:@"YYIForKeyboard"]) {
         url = [NSString stringWithFormat:@"%@://%@", @"YYIForKeyboard", url];

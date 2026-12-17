@@ -10,6 +10,7 @@
 
 @interface UIResponder (OpenURL)
 - (void)openMoreSetting;
+- (void)openPasteboardSetting;
 @end
 
 

@@ -11,6 +11,8 @@
 #import "YYIPasteboardCell.h"
 #import "YYIPasteboardStorageModel.h"
 #import "YYIEmptyView.h"
+#import "YYIPasteboardMonitor.h"
+#import "UIResponder+OpenURL.h"
 
 @interface YYIPasteboardViewController ()<UITableViewDataSource, UITableViewDelegate> {
     NSMutableArray <YYIPasteboardStorageModel *> *_dataArray;
@@ -54,6 +56,7 @@
     UIImage *deleteImage = [[UIImage imageNamed:@"ic_menu_delete"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
     [_delButton setImage:deleteImage forState:UIControlStateNormal];
     _delButton.tintColor = [UIColor blue_1];
+    [[YYIPasteboardMonitor share] syncPasteboardIfNeeded];
     [self reloadData];
 }
 

@@ -21,6 +21,7 @@
 #import "YYINumKeyboardView.h"
 #import "UIScrollView+YYIScrollEdgeEffect.h"
 #import "YYIPrivacyManager.h"
+#import "YYIPasteboardAllowGuideView.h"
 
 @interface YYIKeyboardViewController ()<YYIPasteboardMonitorDelegate> {
     YYIInputView *_inputContentView;
@@ -485,6 +486,17 @@ static NSString *documentIdentifier = nil;
 
 #pragma mark - delegate
 #pragma mark ---YYIPasteboardMonitorDelegate
+- (void)pasteboardMonitorDidReadPasteboard:(BOOL)prompted {
+    if (!prompted) {
+        [YYIPasteboardAllowGuideView handleSilentPasteboardReadInView:self.view];
+        return;
+    }
+    __weak typeof(self) weakSelf = self;
+    [YYIPasteboardAllowGuideView handlePasteboardCopyInView:self.view settingsHandler:^{
+        [weakSelf openPasteboardSetting];
+    }];
+}
+
 - (void)pasteboardDidChanged:(NSString *)string {
     if ([YYIPrivacyManager isIncognito]) {
         return;

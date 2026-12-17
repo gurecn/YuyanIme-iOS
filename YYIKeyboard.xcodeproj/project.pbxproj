@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 150966282645051A00888907 /* YYIPasteboardViewController.m */; };
+		EBCB20012F5F000000000001 /* YYIPasteboardAllowGuideView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB20032F5F000000000001 /* YYIPasteboardAllowGuideView.m */; };
 		1509662B2645051A00888907 /* YYIPasteboardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 150966292645051A00888907 /* YYIPasteboardViewController.xib */; };
 		150AC7872625270A00307B1D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 150AC7862625270A00307B1D /* AppDelegate.m */; };
 		EBCB00122F4F013F00548DA8 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB00112F4F013F00548DA8 /* SceneDelegate.m */; };
@@ -132,7 +133,6 @@
 		EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
 		EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
 		EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
-		EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
 		EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */; };
 		EBC97E932F4F013F00548DA8 /* YYIDataBase.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.m */; };
 		EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
@@ -146,7 +146,6 @@
 		EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E202F4F013F00548DA8 /* YYITimerManager.m */; };
 		EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E122F4F013F00548DA8 /* YYIGradientView.m */; };
 		EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E102F4F013F00548DA8 /* YYIGradientButton.m */; };
-		EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */; };
 		EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */; };
 		EBC97F092F4F013F00548DA8 /* YYIDataBase.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97E012F4F013F00548DA8 /* YYIDataBase.m */; };
 		EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */ = {isa = PBXBuildFile; fileRef = EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */; };
@@ -200,6 +199,8 @@
 		150966272645051A00888907 /* YYIPasteboardViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardViewController.h; sourceTree = "<group>"; };
 		150966282645051A00888907 /* YYIPasteboardViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardViewController.m; sourceTree = "<group>"; };
 		150966292645051A00888907 /* YYIPasteboardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIPasteboardViewController.xib; sourceTree = "<group>"; };
+		EBCB20022F5F000000000001 /* YYIPasteboardAllowGuideView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardAllowGuideView.h; sourceTree = "<group>"; };
+		EBCB20032F5F000000000001 /* YYIPasteboardAllowGuideView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardAllowGuideView.m; sourceTree = "<group>"; };
 		150AC7822625270A00307B1D /* YYIKeyboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YYIKeyboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		150AC7852625270A00307B1D /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		150AC7862625270A00307B1D /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
@@ -392,8 +393,6 @@
 		EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSObject+YYIJsonToModel.m"; sourceTree = "<group>"; };
 		EBC97DEA2F4F013F00548DA8 /* UIColor+YYIColor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIColor+YYIColor.h"; sourceTree = "<group>"; };
 		EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIColor+YYIColor.m"; sourceTree = "<group>"; };
-		EBC97DF02F4F013F00548DA8 /* UIPasteboard+Search.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIPasteboard+Search.h"; sourceTree = "<group>"; };
-		EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIPasteboard+Search.m"; sourceTree = "<group>"; };
 		EBC97DF62F4F013F00548DA8 /* YYIPasteboardStorageModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPasteboardStorageModel.h; sourceTree = "<group>"; };
 		EBC97DF72F4F013F00548DA8 /* YYIPasteboardStorageModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPasteboardStorageModel.m; sourceTree = "<group>"; };
 		EBC97E002F4F013F00548DA8 /* YYIDataBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIDataBase.h; sourceTree = "<group>"; };
@@ -468,6 +467,8 @@
 				150966272645051A00888907 /* YYIPasteboardViewController.h */,
 				150966282645051A00888907 /* YYIPasteboardViewController.m */,
 				150966292645051A00888907 /* YYIPasteboardViewController.xib */,
+				EBCB20022F5F000000000001 /* YYIPasteboardAllowGuideView.h */,
+				EBCB20032F5F000000000001 /* YYIPasteboardAllowGuideView.m */,
 				154278BC26452B9D00675860 /* YYIPasteboardCell.h */,
 				154278BD26452B9D00675860 /* YYIPasteboardCell.m */,
 				154278BE26452B9D00675860 /* YYIPasteboardCell.xib */,
@@ -895,8 +896,6 @@
 				EBC97DE52F4F013F00548DA8 /* NSObject+YYIJsonToModel.m */,
 				EBC97DEA2F4F013F00548DA8 /* UIColor+YYIColor.h */,
 				EBC97DEB2F4F013F00548DA8 /* UIColor+YYIColor.m */,
-				EBC97DF02F4F013F00548DA8 /* UIPasteboard+Search.h */,
-				EBC97DF12F4F013F00548DA8 /* UIPasteboard+Search.m */,
 			);
 			path = Categories;
 			sourceTree = "<group>";
@@ -1241,7 +1240,6 @@
 				EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */,
 				EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */,
 				EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
-				EBC97F062F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
 				EBC97F072F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */,
 				EBC97F092F4F013F00548DA8 /* YYIDataBase.m in Sources */,
 				EBC97F0D2F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
@@ -1265,7 +1263,6 @@
 				EBC97E8A2F4F013F00548DA8 /* YYITimerManager.m in Sources */,
 				EBC97E8B2F4F013F00548DA8 /* YYIGradientView.m in Sources */,
 				EBC97E8D2F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
-				EBC97E902F4F013F00548DA8 /* UIPasteboard+Search.m in Sources */,
 				EBC97E912F4F013F00548DA8 /* YYIPasteboardStorageModel.m in Sources */,
 				EBC97E932F4F013F00548DA8 /* YYIDataBase.m in Sources */,
 				EBC97E972F4F013F00548DA8 /* NSObject+YYIJsonToModel.m in Sources */,
@@ -1279,6 +1276,7 @@
 				15393B1A263BA42100BC0BFA /* UIResponder+OpenURL.m in Sources */,
 				EBCB00222F4F013F00548DA8 /* UIScrollView+YYIScrollEdgeEffect.m in Sources */,
 				1509662A2645051A00888907 /* YYIPasteboardViewController.m in Sources */,
+				EBCB20012F5F000000000001 /* YYIPasteboardAllowGuideView.m in Sources */,
 				154151B32626878B00B88221 /* YYIInputView.m in Sources */,
 				1544F2DD269984BD00403BDD /* UIColor+YYIColorStandard.m in Sources */,
 				15DC0B2C264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.m in Sources */,

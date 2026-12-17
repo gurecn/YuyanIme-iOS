@@ -12,6 +12,13 @@
 @implementation AppDelegate (SchemeHandler)
 
 - (BOOL)handleSchemeWithURL:(NSURL *)url {
+    if ([url.host isEqualToString:@"pasteboardSetting"]) {
+        // 跳到系统设置里的「语燕输入法」页面，用户在其中把「从其他 App 粘贴」改为「允许」
+        NSURL *settingsURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];
+        [[UIApplication sharedApplication] openURL:settingsURL options:@{} completionHandler:nil];
+        return YES;
+    }
+
     if ([url.host isEqualToString:@"moreSetting"]) {
         self.presentedViewController = [YYISettingVC foceShow:^{
             if ([url.scheme isEqualToString:@"YYIInAPP"]) {
