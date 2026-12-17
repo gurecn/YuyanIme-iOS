@@ -98,6 +98,7 @@ static const CGFloat kSpaceCursorTouchSlop = 10.0;
     YYIEdgeCursorMover *_spaceCursorMover;
 
     UIView *_bubbleView;
+    UILongPressGestureRecognizer *_longPressGesture;
 }
 @property (nonatomic, strong) CAGradientLayer *gradientLayer;
 @property (nonatomic, weak) id target;
@@ -239,6 +240,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     }
     if ([longPress.view isKindOfClass:[YYIKeyButton class]]) {
         YYISymbolsModel *model = ((YYIKeyButton *)(longPress.view)).model;
+        if (!model || (model.keyAction != YYIKeyActionDelete && model.chars.length == 0)) {
+            return;
+        }
         if (model.keyAction == YYIKeyActionDelete) {
             [self handleLongDelete:longPress];
         } else {
@@ -450,7 +454,11 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     _spaceCursorActive = YES;
     _isLongPress = NO;
     for (UIGestureRecognizer *recognizer in self.gestureRecognizers) {
-        if ([recognizer isKindOfClass:[UILongPressGestureRecognizer class]]) {
+        if (recognizer == _longPressGesture) {
+            BOOL shouldEnable = _longPressGesture.enabled;
+            _longPressGesture.enabled = NO;
+            _longPressGesture.enabled = shouldEnable;
+        } else if ([recognizer isKindOfClass:[UILongPressGestureRecognizer class]]) {
             recognizer.enabled = NO;
             recognizer.enabled = YES;
         }
@@ -522,6 +530,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     self.titleLabel.font = [UIFont systemFontOfSize:18];
 
     [self addSubview:self.subTitleLabel];
+    _longPressGesture = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
+    _longPressGesture.enabled = NO;
+    [self addGestureRecognizer:_longPressGesture];
     // 加上之后会有丢键的问题
     //self.exclusiveTouch = YES;
 }
@@ -575,10 +586,7 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
 
 
-    if (model.chars.length > 0 || model.keyAction == YYIKeyActionDelete) {
-        UILongPressGestureRecognizer *longpress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
-        [self addGestureRecognizer:longpress];
-    }
+    _longPressGesture.enabled = model.chars.length > 0 || model.keyAction == YYIKeyActionDelete;
 
     self.subTitleLabel.text = _model.subSymbol;
     self.mnemonicLabel.text = _model.mnemonic;

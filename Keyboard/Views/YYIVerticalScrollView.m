@@ -34,7 +34,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.tableView.frame = self.bounds;
-    [self.tableView yyi_disableTopScrollEdgeEffect];
+    [self.tableView yyi_disableScrollEdgeEffect];
 }
 
 #pragma mark - UIs

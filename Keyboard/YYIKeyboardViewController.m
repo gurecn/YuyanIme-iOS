@@ -170,7 +170,8 @@ static NSString *documentIdentifier = nil;
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    [self.view yyi_disableTopScrollEdgeEffectsRecursively];
+    [self.view yyi_disableScrollEdgeEffectsRecursively];
+    [self closeGestureDelay];
 }
 
 - (void)viewWillLayoutSubviews {
@@ -188,6 +189,7 @@ static NSString *documentIdentifier = nil;
 - (void)closeGestureDelay {
     for (UIGestureRecognizer *gesture in self.view.window.gestureRecognizers) {
         gesture.delaysTouchesBegan = NO;
+        gesture.delaysTouchesEnded = NO;
     }
 }
 

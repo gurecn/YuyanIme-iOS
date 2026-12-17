@@ -20,6 +20,7 @@
     BOOL _isLoading;
     NSMutableArray *_allWords;
     float _fontSize;
+    BOOL _suppressNextSelection;
 }
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *leftConstraint;
 @property (nonatomic, strong) NSMutableArray <NSNumber *> *itemWidths;
@@ -65,6 +66,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
     _punctuations = model.punctuations;
 
     _expandCollectionViewLayout = (YYICandidateCollectionViewLayout *)_expandCollectionView.collectionViewLayout;
+    _expandCollectionView.delaysContentTouches = NO;
     [_expandCollectionView registerNib:[UINib nibWithNibName:@"YYICandidateWordCell" bundle:[NSBundle mainBundle]] forCellWithReuseIdentifier:KCandidateWordCellIdentifier];
 
     _leftView.delegate = self;
@@ -73,9 +75,10 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
     UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongDelete:)];
     [_deleteButton addGestureRecognizer:longPressGestureRecognizer];
 
-    // 长按候选词删除用户词（系统词库词不生效）
+    // 长按候选词删除用户词（系统词库词不生效），不吞掉正常点击
     UILongPressGestureRecognizer *candidateLongPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleCandidateLongPress:)];
     candidateLongPress.minimumPressDuration = 0.4;
+    candidateLongPress.cancelsTouchesInView = NO;
     [_expandCollectionView addGestureRecognizer:candidateLongPress];
 }
 
@@ -103,9 +106,22 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 }
 
 - (void)handleCandidateLongPress:(UILongPressGestureRecognizer *)gesture {
+    if (gesture.state == UIGestureRecognizerStateEnded ||
+        gesture.state == UIGestureRecognizerStateCancelled ||
+        gesture.state == UIGestureRecognizerStateFailed) {
+        __weak typeof(self) wSelf = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            __strong typeof(wSelf) strongSelf = wSelf;
+            if (strongSelf) {
+                strongSelf->_suppressNextSelection = NO;
+            }
+        });
+        return;
+    }
     if (gesture.state != UIGestureRecognizerStateBegan) {
         return;
     }
+    _suppressNextSelection = YES;
     CGPoint point = [gesture locationInView:_expandCollectionView];
     NSIndexPath *indexPath = [_expandCollectionView indexPathForItemAtPoint:point];
     if (!indexPath || indexPath.row >= _allWords.count) {
@@ -119,7 +135,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 - (void)layoutSubviews {
     [super layoutSubviews];
     _leftView.rowHeight = CGRectGetHeight(self.bounds) / kRowCount + 0.5;
-    [_expandCollectionView yyi_disableTopScrollEdgeEffect];
+    [_expandCollectionView yyi_disableScrollEdgeEffect];
 }
 
 #pragma mark - Actions
@@ -247,6 +263,10 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
+    if (_suppressNextSelection) {
+        _suppressNextSelection = NO;
+        return;
+    }
     [self remove];
     if ([self.delegate respondsToSelector:@selector(candidateWordsView:didSelectedAtIndex:)]) {
         [self.delegate candidateWordsView:self didSelectedAtIndex:indexPath.row];

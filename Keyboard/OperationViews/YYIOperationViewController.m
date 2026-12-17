@@ -46,7 +46,7 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    [self.view yyi_disableTopScrollEdgeEffectsRecursively];
+    [self.view yyi_disableScrollEdgeEffectsRecursively];
 }
 
 - (BOOL)isLocalTextEditing {

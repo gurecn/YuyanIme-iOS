@@ -37,7 +37,7 @@
 - (void)layoutSubviews {
     [super layoutSubviews];
     self.scrollView.frame = CGRectMake(12, 0, CGRectGetWidth(self.bounds) - 24, CGRectGetHeight(self.bounds));
-    [self.scrollView yyi_disableTopScrollEdgeEffect];
+    [self.scrollView yyi_disableScrollEdgeEffect];
 }
 #pragma mark - Actions
 

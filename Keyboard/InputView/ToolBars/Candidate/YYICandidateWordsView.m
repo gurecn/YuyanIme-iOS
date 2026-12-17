@@ -14,6 +14,8 @@
 #import "UIScrollView+YYIScrollEdgeEffect.h"
 @interface YYICandidateWordsView ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
     float _fontSize;
+    BOOL _suppressNextSelection;
+    NSInteger _selectedIndex;
 }
 @property (nonatomic, strong) NSMutableArray <NSNumber *> *itemWidths;
 
@@ -31,7 +33,7 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 @implementation YYICandidateWordsView
 - (void)layoutSubviews {
     [super layoutSubviews];
-    [_collectionView yyi_disableTopScrollEdgeEffect];
+    [_collectionView yyi_disableScrollEdgeEffect];
 }
 
 #pragma mark - UIs
@@ -43,6 +45,7 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     layout.minimumLineSpacing = 0;
     layout.minimumInteritemSpacing = 0;
     _collectionView.showsHorizontalScrollIndicator = NO;
+    _collectionView.delaysContentTouches = NO;
     [_collectionView registerNib:[UINib nibWithNibName:@"YYICandidateWordCell" bundle:[NSBundle mainBundle]] forCellWithReuseIdentifier:KCandidateWordCellIdentifier];
 
     _buttonContainerView.layer.shadowOffset = CGSizeMake(0, 1);
@@ -55,9 +58,10 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     _actionButton.hidden = _isThink;
     [self updateColors];
 
-    // 长按候选词删除用户词（系统词库词不生效）
+    // 长按候选词删除用户词（系统词库词不生效），不吞掉正常点击
     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleCandidateLongPress:)];
     longPress.minimumPressDuration = 0.4;
+    longPress.cancelsTouchesInView = NO;
     [_collectionView addGestureRecognizer:longPress];
 }
 
@@ -83,9 +87,22 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 }
 
 - (void)handleCandidateLongPress:(UILongPressGestureRecognizer *)gesture {
+    if (gesture.state == UIGestureRecognizerStateEnded ||
+        gesture.state == UIGestureRecognizerStateCancelled ||
+        gesture.state == UIGestureRecognizerStateFailed) {
+        __weak typeof(self) wSelf = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            __strong typeof(wSelf) strongSelf = wSelf;
+            if (strongSelf) {
+                strongSelf->_suppressNextSelection = NO;
+            }
+        });
+        return;
+    }
     if (gesture.state != UIGestureRecognizerStateBegan) {
         return;
     }
+    _suppressNextSelection = YES;
     // 联想词不参与删除
     if (_isThink) {
         return;
@@ -130,15 +147,10 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     YYICandidateWordCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:KCandidateWordCellIdentifier forIndexPath:indexPath];
     cell.titleLabel.text = _words[indexPath.row];
     cell.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
-    cell.titleLabel.textAlignment = NSTextAlignmentLeft;
+    cell.titleLabel.textAlignment = NSTextAlignmentCenter;
     cell.backgroundColor = [UIColor clearColor];
-
-
-    if (!_isThink && indexPath.row == 0) {
-        cell.titleLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#0251FF" darkHexString:@"#4C8DFF"];
-    } else {
-        cell.titleLabel.textColor = [UIColor yyi_textColor];
-    }
+    [cell setCandidateSelected:indexPath.row == _selectedIndex];
+    cell.titleLabel.textColor = [UIColor yyi_textColor];
     return cell;
 }
 
@@ -149,17 +161,36 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 
 }
 
+- (void)collectionView:(UICollectionView *)collectionView didHighlightItemAtIndexPath:(NSIndexPath *)indexPath {
+    _selectedIndex = indexPath.row;
+    [self reloadVisibleSelection];
+}
+
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
-
-
+    if (_suppressNextSelection) {
+        _suppressNextSelection = NO;
+        return;
+    }
+    _selectedIndex = indexPath.row;
+    [self reloadVisibleSelection];
     [self.delegate candidateWordsView:self didSelectedAtIndex:indexPath.row];
 
+}
+
+- (void)reloadVisibleSelection {
+    for (NSIndexPath *indexPath in self.collectionView.indexPathsForVisibleItems) {
+        UICollectionViewCell *cell = [self.collectionView cellForItemAtIndexPath:indexPath];
+        if ([cell isKindOfClass:[YYICandidateWordCell class]]) {
+            [(YYICandidateWordCell *)cell setCandidateSelected:indexPath.row == _selectedIndex];
+        }
+    }
 }
 
 #pragma mark - setter && getter
 
 - (void)setWords:(NSArray<NSString *> *)words {
     _words = [words copy];
+    _selectedIndex = 0;
     self.hidden = words.count == 0;
     if ([self.delegate respondsToSelector:@selector(candidateWordsView:didChangeVisible:)]) {
         [self.delegate candidateWordsView:self didChangeVisible:words.count > 0];
@@ -191,7 +222,7 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     NSMutableDictionary *attrs = [NSMutableDictionary dictionary];
     [attrs setValue:font forKey:NSFontAttributeName];
     CGSize size = [text boundingRectWithSize:maxSize options:NSStringDrawingUsesLineFragmentOrigin attributes:attrs context:nil].size;
-    return size.width + 28;
+    return MAX(size.width + 28, 44);
 }
 
 @end
