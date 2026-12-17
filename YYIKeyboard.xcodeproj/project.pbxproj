@@ -26,7 +26,15 @@
 		151832552630111000209E97 /* YYISymbolKeyboardCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 151832532630111000209E97 /* YYISymbolKeyboardCell.xib */; };
 		151D930D27DAFA4D00C0A3B1 /* YYISlider.m in Sources */ = {isa = PBXBuildFile; fileRef = 151D930C27DAFA4D00C0A3B1 /* YYISlider.m */; };
 		151F8B7027D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */; };
-		151F8B7227D9CA99004FA0BB /* 1317.caf in Resources */ = {isa = PBXBuildFile; fileRef = 151F8B7127D9CA99004FA0BB /* 1317.caf */; };
+		E1F000022F60000000000001 /* keypress_standard.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000001 /* keypress_standard.wav */; };
+		E1F000022F60000000000002 /* keypress_space.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000002 /* keypress_space.wav */; };
+		E1F000022F60000000000003 /* keypress_delete.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000003 /* keypress_delete.wav */; };
+		E1F000022F60000000000004 /* keypress_return.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000004 /* keypress_return.wav */; };
+		E1F000032F60000000000001 /* keypress_standard.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000001 /* keypress_standard.wav */; };
+		E1F000032F60000000000002 /* keypress_space.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000002 /* keypress_space.wav */; };
+		E1F000032F60000000000003 /* keypress_delete.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000003 /* keypress_delete.wav */; };
+		E1F000032F60000000000004 /* keypress_return.wav in Resources */ = {isa = PBXBuildFile; fileRef = E1F000012F60000000000004 /* keypress_return.wav */; };
+		E1F000042F60000000000001 /* YYIKeyboardFeedbackManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */; };
 		151F8B7627D9D1D4004FA0BB /* YYIKeyboardSetting.m in Sources */ = {isa = PBXBuildFile; fileRef = 151F8B7427D9D1D4004FA0BB /* YYIKeyboardSetting.m */; };
 		151F8B7727D9D1D4004FA0BB /* YYIKeyboardSetting.xib in Resources */ = {isa = PBXBuildFile; fileRef = 151F8B7527D9D1D4004FA0BB /* YYIKeyboardSetting.xib */; };
 		15219BD2265C9DC500F81932 /* YYIVerticalScrollViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15219BD0265C9DC500F81932 /* YYIVerticalScrollViewCell.m */; };
@@ -223,7 +231,10 @@
 		151D930C27DAFA4D00C0A3B1 /* YYISlider.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYISlider.m; sourceTree = "<group>"; };
 		151F8B6E27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardFeedbackManager.m; sourceTree = "<group>"; };
 		151F8B6F27D9CA8E004FA0BB /* YYIKeyboardFeedbackManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardFeedbackManager.h; sourceTree = "<group>"; };
-		151F8B7127D9CA99004FA0BB /* 1317.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = 1317.caf; sourceTree = "<group>"; };
+		E1F000012F60000000000001 /* keypress_standard.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = keypress_standard.wav; sourceTree = "<group>"; };
+		E1F000012F60000000000002 /* keypress_space.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = keypress_space.wav; sourceTree = "<group>"; };
+		E1F000012F60000000000003 /* keypress_delete.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = keypress_delete.wav; sourceTree = "<group>"; };
+		E1F000012F60000000000004 /* keypress_return.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = keypress_return.wav; sourceTree = "<group>"; };
 		151F8B7327D9D1D3004FA0BB /* YYIKeyboardSetting.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIKeyboardSetting.h; sourceTree = "<group>"; };
 		151F8B7427D9D1D4004FA0BB /* YYIKeyboardSetting.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardSetting.m; sourceTree = "<group>"; };
 		151F8B7527D9D1D4004FA0BB /* YYIKeyboardSetting.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YYIKeyboardSetting.xib; sourceTree = "<group>"; };
@@ -665,7 +676,10 @@
 		155A6030262D1D6800951DC3 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				151F8B7127D9CA99004FA0BB /* 1317.caf */,
+				E1F000012F60000000000001 /* keypress_standard.wav */,
+				E1F000012F60000000000002 /* keypress_space.wav */,
+				E1F000012F60000000000003 /* keypress_delete.wav */,
+				E1F000012F60000000000004 /* keypress_return.wav */,
 				155A6041262D51CF00951DC3 /* EmojiList.plist */,
 				15D1DF1226280A5600F97192 /* FullChinese.plist */,
 				15E0975526DF6FFA00B19DB5 /* FullChineseWithSwitchKey.plist */,
@@ -1063,6 +1077,10 @@
 				150AC7922625270B00307B1D /* Assets.xcassets in Resources */,
 				155A606E262D5BB700951DC3 /* Settings.bundle in Resources */,
 				151F8B7727D9D1D4004FA0BB /* YYIKeyboardSetting.xib in Resources */,
+				E1F000032F60000000000001 /* keypress_standard.wav in Resources */,
+				E1F000032F60000000000002 /* keypress_space.wav in Resources */,
+				E1F000032F60000000000003 /* keypress_delete.wav in Resources */,
+				E1F000032F60000000000004 /* keypress_return.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1073,7 +1091,10 @@
 				15C4A13A2654BE5700C49305 /* YYIHorizontalScrollViewCell.xib in Resources */,
 				15DC0B2D264A6BC8005500D3 /* YYIKeyboardLayoutSettingVC.xib in Resources */,
 				151832552630111000209E97 /* YYISymbolKeyboardCell.xib in Resources */,
-				151F8B7227D9CA99004FA0BB /* 1317.caf in Resources */,
+				E1F000022F60000000000001 /* keypress_standard.wav in Resources */,
+				E1F000022F60000000000002 /* keypress_space.wav in Resources */,
+				E1F000022F60000000000003 /* keypress_delete.wav in Resources */,
+				E1F000022F60000000000004 /* keypress_return.wav in Resources */,
 				15343B33262ACD2400E40AE3 /* FullEnglish.plist in Resources */,
 				1593743626E1FF61000215F1 /* YYIBubbleView.xib in Resources */,
 				152D69F226291BD100AF5428 /* NineChinese.plist in Resources */,
@@ -1192,6 +1213,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				151F8B7627D9D1D4004FA0BB /* YYIKeyboardSetting.m in Sources */,
+				E1F000042F60000000000001 /* YYIKeyboardFeedbackManager.m in Sources */,
 				151D930D27DAFA4D00C0A3B1 /* YYISlider.m in Sources */,
 				15378B3526491A35009CD969 /* YYISettingCell.m in Sources */,
 				15CA0B78262EBB4900420149 /* AppDelegate+SchemeHandler.m in Sources */,

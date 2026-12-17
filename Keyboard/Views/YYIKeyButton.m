@@ -313,7 +313,15 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesBegan:touches withEvent:event];
-    [[YYIKeyboardFeedbackManager share] play];
+    YYIKeySoundEffect effect = YYIKeySoundEffectStandard;
+    if (_model.keyAction == YYIKeyActionSpace) {
+        effect = YYIKeySoundEffectSpace;
+    } else if (_model.keyAction == YYIKeyActionDelete) {
+        effect = YYIKeySoundEffectDelete;
+    } else if (_model.keyAction == YYIKeyActionSend) {
+        effect = YYIKeySoundEffectReturn;
+    }
+    [[YYIKeyboardFeedbackManager share] playEffect:effect];
     _isUpSwipe = NO;
     UITouch *touch = [touches anyObject];
     if (_model.keyAction == YYIKeyActionSpace) {

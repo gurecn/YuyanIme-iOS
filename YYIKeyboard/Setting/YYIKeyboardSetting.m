@@ -10,14 +10,19 @@
 #import "YYIKBSettingModel.h"
 #import "YYISlider.h"
 #import "UIColor+YYIColor.h"
+#import "../../Keyboard/KeyboardViews/YYIKeyboardFeedbackManager.h"
 
 @interface YYIKeyboardSetting (){
     NSArray *_fontSizeArray;
     NSArray *_fontSizeTitleArray;
-    
+    NSArray *_vibrationTitleArray;
+    NSInteger _lastPreviewVibrationLevel;
 }
 @property (weak, nonatomic) IBOutlet UISwitch *volumeSwitchButton;
 @property (weak, nonatomic) IBOutlet UISlider *volumeSlider;
+@property (weak, nonatomic) IBOutlet UISwitch *vibrationSwitchButton;
+@property (weak, nonatomic) IBOutlet UISlider *vibrationSlider;
+@property (nonatomic, strong) NSArray<UILabel *> *vibrationTickLabels;
 @property (weak, nonatomic) IBOutlet YYISlider *fontSizeSlider;
 @property (weak, nonatomic) IBOutlet UILabel *exampleLabel;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *cursorCenterX;
@@ -33,15 +38,32 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"键盘设置";
-    _volumeSwitchButton.on = [YYILocalStorageManager share].isKeySoundOn;
+    [YYIKeyboardFeedbackManager share].enable = YES;
+    _volumeSwitchButton.on = [YYILocalStorageManager share].keyPressSoundEnable;
     _volumeSwitchButton.onTintColor = [UIColor yyi_accentColor];
     [_volumeSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
     [_volumeSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
     [_volumeSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
     _volumeSlider.minimumValue = 0;
-    _volumeSlider.maximumValue = 40;
-    _volumeSlider.value = [YYILocalStorageManager share].keyPressSoundVolume;
+    _volumeSlider.maximumValue = 100;
+    _volumeSlider.value = [YYILocalStorageManager share].keyPressSoundLevel;
     _volumeSlider.enabled = _volumeSwitchButton.isOn;
+    [_volumeSlider addTarget:self action:@selector(volumeSliderTouchUp:) forControlEvents:UIControlEventTouchUpInside];
+
+    _vibrationTitleArray = @[@"跟随系统", @"弱", @"较弱", @"适中", @"较强", @"强"];
+    _vibrationSwitchButton.on = [YYILocalStorageManager share].keyPressVibrationEnable;
+    _vibrationSwitchButton.onTintColor = [UIColor yyi_accentColor];
+    _vibrationSlider.minimumValue = 1;
+    _vibrationSlider.maximumValue = 6;
+    [_vibrationSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
+    [_vibrationSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
+    [_vibrationSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
+    NSInteger vibrationLevel = [YYILocalStorageManager share].keyPressVibrationLevel;
+    _vibrationSlider.value = vibrationLevel;
+    _vibrationSlider.enabled = _vibrationSwitchButton.isOn;
+    _lastPreviewVibrationLevel = vibrationLevel;
+    [_vibrationSlider addTarget:self action:@selector(vibrationSliderTouchUp:) forControlEvents:UIControlEventTouchUpInside | UIControlEventTouchUpOutside];
+    [self setupVibrationTickLabels];
 
     _fontSizeArray = @[@18, @21, @24, @30, @40];
     _fontSizeTitleArray = @[@"小", @"偏小", @"标准", @"偏大", @"大"];
@@ -70,6 +92,51 @@
     [self setupCursorSettings];
 }
 
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    [self layoutVibrationTickLabels];
+}
+
+- (void)setupVibrationTickLabels {
+    UIView *container = _vibrationSlider.superview;
+    if (!container) return;
+    NSMutableArray<UILabel *> *tickLabels = [NSMutableArray arrayWithCapacity:_vibrationTitleArray.count];
+    for (NSString *title in _vibrationTitleArray) {
+        UILabel *label = [[UILabel alloc] initWithFrame:CGRectZero];
+        label.text = title;
+        label.font = [UIFont systemFontOfSize:13];
+        label.textColor = [UIColor yyi_detailColor];
+        label.textAlignment = NSTextAlignmentCenter;
+        label.userInteractionEnabled = NO;
+        [container addSubview:label];
+        [tickLabels addObject:label];
+    }
+    _vibrationTickLabels = tickLabels;
+    [self layoutVibrationTickLabels];
+}
+
+- (void)layoutVibrationTickLabels {
+    if (_vibrationTickLabels.count == 0) return;
+    UIView *container = _vibrationSlider.superview;
+    if (!container) return;
+    CGRect trackRect = [_vibrationSlider trackRectForBounds:_vibrationSlider.bounds];
+    CGFloat minX = 16.0;
+    CGFloat maxX = CGRectGetWidth(container.bounds) - 16.0;
+    CGFloat labelTop = CGRectGetMaxY(_vibrationSlider.frame) + 2.0;
+    for (NSInteger i = 0; i < (NSInteger)_vibrationTickLabels.count; i++) {
+        UILabel *label = _vibrationTickLabels[i];
+        CGRect thumbRect = [_vibrationSlider thumbRectForBounds:_vibrationSlider.bounds trackRect:trackRect value:(float)(i + 1)];
+        CGPoint center = [_vibrationSlider convertPoint:CGPointMake(CGRectGetMidX(thumbRect), 0) toView:container];
+        [label sizeToFit];
+        CGFloat width = CGRectGetWidth(label.bounds);
+        CGFloat centerX = center.x;
+        if (width <= maxX - minX) {
+            centerX = MIN(MAX(centerX, minX + width / 2.0), maxX - width / 2.0);
+        }
+        label.frame = CGRectMake(centerX - width / 2.0, labelTop, width, CGRectGetHeight(label.bounds));
+    }
+}
+
 - (void)setupCursorSettings {
     YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
     _cursorSwitchButton.on = setting.spaceSwipeMoveCursor;
@@ -91,17 +158,48 @@
     _cursorCenterX.constant = CGRectGetWidth(_fontSizeSlider.bounds) / _fontSizeSlider.count * _fontSizeSlider.value;
 }
 - (IBAction)volumeSwitchValueChanged:(id)sender {
-    NSInteger volume = _volumeSwitchButton.isOn ? 0 : 10;
-    [YYILocalStorageManager share].keyPressSoundVolume = volume;
-    _volumeSlider.value = volume;
+    [YYILocalStorageManager share].keyPressSoundEnable = _volumeSwitchButton.isOn;
     _volumeSlider.enabled = _volumeSwitchButton.isOn;
+    if (_volumeSwitchButton.isOn) {
+        [[YYIKeyboardFeedbackManager share] playEffect:YYIKeySoundEffectStandard];
+    }
 }
 
 - (IBAction)volumeSliderValueChanged:(id)sender {
     NSInteger volume = (NSInteger)lroundf(_volumeSlider.value);
+    volume = MIN(MAX(volume, 0), 100);
+    [YYILocalStorageManager share].keyPressSoundLevel = volume;
     if (!_volumeSlider.isTracking) {
         _volumeSlider.value = volume;
-        [YYILocalStorageManager share].keyPressSoundVolume = volume;
+    }
+}
+
+- (void)volumeSliderTouchUp:(id)sender {
+    if (_volumeSwitchButton.isOn) {
+        [[YYIKeyboardFeedbackManager share] playEffect:YYIKeySoundEffectStandard];
+    }
+}
+
+- (IBAction)vibrationSwitchValueChanged:(id)sender {
+    [YYILocalStorageManager share].keyPressVibrationEnable = _vibrationSwitchButton.isOn;
+    _vibrationSlider.enabled = _vibrationSwitchButton.isOn;
+    if (_vibrationSwitchButton.isOn) {
+        [[YYIKeyboardFeedbackManager share] vibrate];
+    }
+}
+
+- (IBAction)vibrationSliderValueChanged:(id)sender {
+    NSInteger level = (NSInteger)lroundf(_vibrationSlider.value);
+    level = MIN(MAX(level, 1), 6);
+    _vibrationSlider.value = level;
+    [YYILocalStorageManager share].keyPressVibrationLevel = level;
+}
+
+- (void)vibrationSliderTouchUp:(id)sender {
+    NSInteger level = [YYILocalStorageManager share].keyPressVibrationLevel;
+    if (level != _lastPreviewVibrationLevel) {
+        _lastPreviewVibrationLevel = level;
+        [[YYIKeyboardFeedbackManager share] vibrate];
     }
 }
 

@@ -346,7 +346,10 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
         YYISettingKeySpaceSwipeMoveCursor: @{@"type": @"boolean", @"value": @(setting.spaceSwipeMoveCursor)},
         YYISettingKeySwipeMoveCursorSpeed: @{@"type": @"int", @"value": @(setting.spaceSwipeMoveCursorSpeed)},
         YYISettingKeyCandidateSize: @{@"type": @"string", @"value": candidateSize},
-        YYISettingKeyKeyPressSoundVolume: @{@"type": @"int", @"value": @(storage.keyPressSoundVolume)},
+        YYISettingKeyKeyPressSoundEnable: @{@"type": @"boolean", @"value": @(storage.keyPressSoundEnable)},
+        YYISettingKeyKeyPressSoundLevel: @{@"type": @"int", @"value": @(storage.keyPressSoundLevel)},
+        YYISettingKeyKeyPressVibrationEnable: @{@"type": @"boolean", @"value": @(storage.keyPressVibrationEnable)},
+        YYISettingKeyKeyPressVibrationLevel: @{@"type": @"int", @"value": @(storage.keyPressVibrationLevel)},
     };
 }
 
@@ -880,6 +883,8 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
         YYISettingKeyEmojiInputEnable,
         YYISettingKeyKeyboardMnemonicShowEnable,
         YYISettingKeySpaceSwipeMoveCursor,
+        YYISettingKeyKeyPressSoundEnable,
+        YYISettingKeyKeyPressVibrationEnable,
     ];
     for (NSString *key in boolKeys) {
         NSNumber *value = YYISettingBoolValue(dict, key);
@@ -916,11 +921,18 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
             }
         }
     }
-    double volumeValue = 0;
-    if (YYISettingDoubleValue(dict, YYISettingKeyKeyPressSoundVolume, &volumeValue)) {
-        NSInteger volume = (NSInteger)lround(volumeValue);
-        if (volume >= 0 && volume <= 40 && fabs(volumeValue - (double)volume) < 0.001) {
-            result[YYISettingKeyKeyPressSoundVolume] = @(volume);
+    double soundLevelValue = 0;
+    if (YYISettingDoubleValue(dict, YYISettingKeyKeyPressSoundLevel, &soundLevelValue)) {
+        NSInteger soundLevel = (NSInteger)lround(soundLevelValue);
+        if (soundLevel >= 0 && soundLevel <= 100 && fabs(soundLevelValue - (double)soundLevel) < 0.001) {
+            result[YYISettingKeyKeyPressSoundLevel] = @(soundLevel);
+        }
+    }
+    double vibrationLevelValue = 0;
+    if (YYISettingDoubleValue(dict, YYISettingKeyKeyPressVibrationLevel, &vibrationLevelValue)) {
+        NSInteger vibrationLevel = (NSInteger)lround(vibrationLevelValue);
+        if (vibrationLevel >= 1 && vibrationLevel <= 6 && fabs(vibrationLevelValue - (double)vibrationLevel) < 0.001) {
+            result[YYISettingKeyKeyPressVibrationLevel] = @(vibrationLevel);
         }
     }
     return result;
@@ -1213,9 +1225,21 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
     if ([size isKindOfClass:[NSString class]]) {
         storage.candidateFontSize = [(NSString *)size floatValue];
     }
-    id volume = values[YYISettingKeyKeyPressSoundVolume];
-    if ([volume isKindOfClass:[NSNumber class]]) {
-        storage.keyPressSoundVolume = [(NSNumber *)volume integerValue];
+    id soundEnable = values[YYISettingKeyKeyPressSoundEnable];
+    if ([soundEnable isKindOfClass:[NSNumber class]]) {
+        storage.keyPressSoundEnable = [(NSNumber *)soundEnable boolValue];
+    }
+    id soundLevel = values[YYISettingKeyKeyPressSoundLevel];
+    if ([soundLevel isKindOfClass:[NSNumber class]]) {
+        storage.keyPressSoundLevel = [(NSNumber *)soundLevel integerValue];
+    }
+    id vibrationEnable = values[YYISettingKeyKeyPressVibrationEnable];
+    if ([vibrationEnable isKindOfClass:[NSNumber class]]) {
+        storage.keyPressVibrationEnable = [(NSNumber *)vibrationEnable boolValue];
+    }
+    id vibrationLevel = values[YYISettingKeyKeyPressVibrationLevel];
+    if ([vibrationLevel isKindOfClass:[NSNumber class]]) {
+        storage.keyPressVibrationLevel = [(NSNumber *)vibrationLevel integerValue];
     }
 }
 

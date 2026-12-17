@@ -18,13 +18,15 @@
 
 @interface YYISymbolKeyboardButton : UIButton
 
+@property (nonatomic, assign) YYIKeySoundEffect soundEffect;
+
 @end
 
 @implementation YYISymbolKeyboardButton
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesBegan:touches withEvent:event];
-    [[YYIKeyboardFeedbackManager share] play];
+    [[YYIKeyboardFeedbackManager share] playEffect:self.soundEffect];
 }
 
 @end
@@ -278,11 +280,12 @@ static CGFloat kCellTitleFont = 20;
 }
 
 - (UIView *)dividedLayoutView:(YYIDividedLayoutView *)dividedLayoutView itemViewAtIndex:(NSInteger)index {
-    UIButton *button = [YYISymbolKeyboardButton buttonWithType:UIButtonTypeCustom];
+    YYISymbolKeyboardButton *button = [YYISymbolKeyboardButton buttonWithType:UIButtonTypeCustom];
     button.backgroundColor = [UIColor yyi_grayColor];
     button.tintColor = [UIColor yyi_textColor];
     switch (index) {
         case 0:
+            button.soundEffect = YYIKeySoundEffectDelete;
             [button setImage:[[UIImage imageNamed:@"sdk_skb_key_delete_icon"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
             [button addTarget:self action:@selector(deleteBack) forControlEvents:UIControlEventTouchUpInside];
             [button addGestureRecognizer:[[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongDelete:)]];

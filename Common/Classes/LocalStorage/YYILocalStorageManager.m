@@ -27,7 +27,10 @@ NSString * const YYISettingKeyKeyboardMnemonicShowEnable = @"keyboard_mnemonic_s
 NSString * const YYISettingKeySpaceSwipeMoveCursor = @"space_swipe_move_cursor";
 NSString * const YYISettingKeySwipeMoveCursorSpeed = @"swipe_move_cursor_speed";
 NSString * const YYISettingKeyCandidateSize = @"candidate_size";
-NSString * const YYISettingKeyKeyPressSoundVolume = @"key_press_sound_volume";
+NSString * const YYISettingKeyKeyPressSoundEnable = @"key_press_sound_enable";
+NSString * const YYISettingKeyKeyPressSoundLevel = @"key_press_sound_level";
+NSString * const YYISettingKeyKeyPressVibrationEnable = @"key_press_vibration_enable";
+NSString * const YYISettingKeyKeyPressVibrationLevel = @"key_press_vibration_level";
 
 static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     return @[@"18", @"21", @"24", @"30", @"40"];
@@ -261,36 +264,55 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     [_groupUserDefaults setObject:matched forKey:YYISettingKeyCandidateSize];
 }
 
-- (NSInteger)keyPressSoundVolume {
-    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressSoundVolume];
-    NSInteger value = 0;
+- (BOOL)keyPressSoundEnable {
+    return [self yyi_boolForKey:YYISettingKeyKeyPressSoundEnable defaultValue:YES];
+}
+
+- (void)setKeyPressSoundEnable:(BOOL)keyPressSoundEnable {
+    [_groupUserDefaults setBool:keyPressSoundEnable forKey:YYISettingKeyKeyPressSoundEnable];
+}
+
+- (NSInteger)keyPressSoundLevel {
+    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressSoundLevel];
+    NSInteger value = 50;
     if ([raw isKindOfClass:[NSNumber class]]) {
         value = [(NSNumber *)raw integerValue];
     } else if ([raw isKindOfClass:[NSString class]]) {
+        NSInteger parsed = [(NSString *)raw integerValue];
+        if ([(NSString *)raw length] > 0) {
+            value = parsed;
+        }
+    }
+    return MIN(MAX(value, 0), 100);
+}
+
+- (void)setKeyPressSoundLevel:(NSInteger)keyPressSoundLevel {
+    NSInteger value = MIN(MAX(keyPressSoundLevel, 0), 100);
+    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressSoundLevel];
+}
+
+- (BOOL)keyPressVibrationEnable {
+    return [self yyi_boolForKey:YYISettingKeyKeyPressVibrationEnable defaultValue:YES];
+}
+
+- (void)setKeyPressVibrationEnable:(BOOL)keyPressVibrationEnable {
+    [_groupUserDefaults setBool:keyPressVibrationEnable forKey:YYISettingKeyKeyPressVibrationEnable];
+}
+
+- (NSInteger)keyPressVibrationLevel {
+    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressVibrationLevel];
+    NSInteger value = 1;
+    if ([raw isKindOfClass:[NSNumber class]]) {
+        value = [(NSNumber *)raw integerValue];
+    } else if ([raw isKindOfClass:[NSString class]] && [(NSString *)raw length] > 0) {
         value = [(NSString *)raw integerValue];
     }
-    return MIN(MAX(value, 0), 40);
+    return MIN(MAX(value, 1), 6);
 }
 
-- (void)setKeyPressSoundVolume:(NSInteger)keyPressSoundVolume {
-    NSInteger value = MIN(MAX(keyPressSoundVolume, 0), 40);
-    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressSoundVolume];
-}
-
-- (BOOL)isKeySoundOn {
-    NSInteger value = self.keyPressSoundVolume;
-    return value < 5 || value > 10;
-}
-
-- (float)keyPressSoundVolumeLevel {
-    NSInteger value = self.keyPressSoundVolume;
-    if (value < 5) {
-        return 1.0f;
-    }
-    if (value <= 10) {
-        return 0.0f;
-    }
-    return (value - 10) / 30.0f;
+- (void)setKeyPressVibrationLevel:(NSInteger)keyPressVibrationLevel {
+    NSInteger value = MIN(MAX(keyPressVibrationLevel, 1), 6);
+    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressVibrationLevel];
 }
 
 - (BOOL)hasFullAccess {

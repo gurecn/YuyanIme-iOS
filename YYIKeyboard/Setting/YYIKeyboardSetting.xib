@@ -20,6 +20,8 @@
                 <outlet property="fontSizeLabel" destination="9Jq-0X-Eu1" id="BPG-Fz-p5U"/>
                 <outlet property="fontSizeSlider" destination="EnZ-Tb-A8T" id="ToX-Mq-c8n"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="vibrationSlider" destination="vS1-01-001" id="vO1-01-001"/>
+                <outlet property="vibrationSwitchButton" destination="vW2-01-001" id="vO2-01-001"/>
                 <outlet property="volumeSlider" destination="Xs0-sf-RpI" id="l97-K2-p0D"/>
                 <outlet property="volumeSwitchButton" destination="diW-i9-EbH" id="St5-4J-DTh"/>
             </connections>
@@ -113,6 +115,67 @@
                                 <constraint firstAttribute="trailing" secondItem="QJ5-Zn-nYG" secondAttribute="trailing" constant="16" id="viC-3E-zeS"/>
                                 <constraint firstItem="diW-i9-EbH" firstAttribute="centerY" secondItem="WS3-fF-bcm" secondAttribute="centerY" id="wRz-0Z-DWn"/>
                                 <constraint firstItem="QJ5-Zn-nYG" firstAttribute="top" secondItem="diW-i9-EbH" secondAttribute="bottom" constant="20" id="xso-tl-Mhc"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vSp-01-001">
+                            <rect key="frame" x="12" y="153" width="390" height="0.5"/>
+                            <color key="backgroundColor" systemColor="separatorColor"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="0.5" id="vC1-01-019"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vSec-01-001">
+                            <rect key="frame" x="0.0" y="153.5" width="414" height="153"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="按键振动" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vT1-01-001">
+                                    <rect key="frame" x="16" y="21" width="66" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" name="black_1"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="vW2-01-001">
+                                    <rect key="frame" x="347" y="15.5" width="51" height="31"/>
+                                    <color key="onTintColor" red="0.15686274509803921" green="0.56862745098039214" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <connections>
+                                        <action selector="vibrationSwitchValueChanged:" destination="-1" eventType="valueChanged" id="vA2-01-001"/>
+                                    </connections>
+                                </switch>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vF1-01-001">
+                                    <rect key="frame" x="16" y="66.5" width="382" height="70"/>
+                                    <subviews>
+                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" minValue="1" maxValue="6" translatesAutoresizingMaskIntoConstraints="NO" id="vS1-01-001">
+                                            <rect key="frame" x="18" y="10" width="346" height="31"/>
+                                            <color key="minimumTrackTintColor" red="0.15686274509803921" green="0.56862745098039214" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="maximumTrackTintColor" red="0.90980392156862744" green="0.90980392156862744" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
+                                            <connections>
+                                                <action selector="vibrationSliderValueChanged:" destination="-1" eventType="valueChanged" id="vA1-01-001"/>
+                                            </connections>
+                                        </slider>
+                                    </subviews>
+                                    <color key="backgroundColor" name="field_1"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="70" id="vF1-01-010"/>
+                                        <constraint firstItem="vS1-01-001" firstAttribute="leading" secondItem="vF1-01-001" secondAttribute="leading" constant="18" id="vF1-01-011"/>
+                                        <constraint firstAttribute="trailing" secondItem="vS1-01-001" secondAttribute="trailing" constant="18" id="vF1-01-012"/>
+                                        <constraint firstItem="vS1-01-001" firstAttribute="top" secondItem="vF1-01-001" secondAttribute="top" constant="10" id="vF1-01-013"/>
+                                    </constraints>
+                                    <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                            <integer key="value" value="5"/>
+                                        </userDefinedRuntimeAttribute>
+                                    </userDefinedRuntimeAttributes>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="vT1-01-001" firstAttribute="top" secondItem="vSec-01-001" secondAttribute="top" constant="21" id="vC1-01-001"/>
+                                <constraint firstItem="vT1-01-001" firstAttribute="leading" secondItem="vSec-01-001" secondAttribute="leading" constant="16" id="vC1-01-002"/>
+                                <constraint firstAttribute="trailing" secondItem="vW2-01-001" secondAttribute="trailing" constant="16" id="vC1-01-003"/>
+                                <constraint firstItem="vW2-01-001" firstAttribute="centerY" secondItem="vT1-01-001" secondAttribute="centerY" id="vC1-01-004"/>
+                                <constraint firstAttribute="height" constant="153" id="vC1-01-005"/>
+                                <constraint firstItem="vF1-01-001" firstAttribute="leading" secondItem="vSec-01-001" secondAttribute="leading" constant="16" id="vC1-01-010"/>
+                                <constraint firstAttribute="trailing" secondItem="vF1-01-001" secondAttribute="trailing" constant="16" id="vC1-01-011"/>
+                                <constraint firstItem="vF1-01-001" firstAttribute="top" secondItem="vW2-01-001" secondAttribute="bottom" constant="20" id="vC1-01-012"/>
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="99t-9X-jCN">
@@ -331,7 +394,13 @@
                         <constraint firstItem="UqG-V5-f2Z" firstAttribute="top" secondItem="99t-9X-jCN" secondAttribute="bottom" id="8Tv-27-4YD"/>
                         <constraint firstAttribute="trailing" secondItem="e9C-MI-eZx" secondAttribute="trailing" id="B46-0h-wGi"/>
                         <constraint firstItem="e9C-MI-eZx" firstAttribute="width" secondItem="2Mi-ev-DM4" secondAttribute="width" id="EFv-3H-gUh"/>
-                        <constraint firstItem="99t-9X-jCN" firstAttribute="top" secondItem="e9C-MI-eZx" secondAttribute="bottom" id="Rx5-Jg-Kcj"/>
+                        <constraint firstItem="vSp-01-001" firstAttribute="top" secondItem="e9C-MI-eZx" secondAttribute="bottom" id="vC1-01-017"/>
+                        <constraint firstItem="vSec-01-001" firstAttribute="top" secondItem="vSp-01-001" secondAttribute="bottom" id="vC1-01-018"/>
+                        <constraint firstItem="vSec-01-001" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" id="vC1-01-013"/>
+                        <constraint firstAttribute="trailing" secondItem="vSec-01-001" secondAttribute="trailing" id="vC1-01-014"/>
+                        <constraint firstItem="vSp-01-001" firstAttribute="leading" secondItem="2Mi-ev-DM4" secondAttribute="leading" constant="12" id="vC1-01-015"/>
+                        <constraint firstAttribute="trailing" secondItem="vSp-01-001" secondAttribute="trailing" constant="12" id="vC1-01-016"/>
+                        <constraint firstItem="99t-9X-jCN" firstAttribute="top" secondItem="vSec-01-001" secondAttribute="bottom" id="Rx5-Jg-Kcj"/>
                         <constraint firstAttribute="trailing" secondItem="UqG-V5-f2Z" secondAttribute="trailing" id="aNc-HA-F2s"/>
                         <constraint firstItem="e9C-MI-eZx" firstAttribute="top" secondItem="lW4-K5-oAI" secondAttribute="bottom" id="bsp-wy-iKu"/>
                         <constraint firstItem="lW4-K5-oAI" firstAttribute="top" secondItem="2Mi-ev-DM4" secondAttribute="top" id="iyK-lu-cHb"/>

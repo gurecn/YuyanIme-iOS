@@ -23,7 +23,10 @@ extern NSString * const YYISettingKeyKeyboardMnemonicShowEnable;
 extern NSString * const YYISettingKeySpaceSwipeMoveCursor;
 extern NSString * const YYISettingKeySwipeMoveCursorSpeed;
 extern NSString * const YYISettingKeyCandidateSize;
-extern NSString * const YYISettingKeyKeyPressSoundVolume;
+extern NSString * const YYISettingKeyKeyPressSoundEnable;
+extern NSString * const YYISettingKeyKeyPressSoundLevel;
+extern NSString * const YYISettingKeyKeyPressVibrationEnable;
+extern NSString * const YYISettingKeyKeyPressVibrationLevel;
 
 @interface YYILocalStorageManager : NSObject
 
@@ -50,12 +53,14 @@ extern NSString * const YYISettingKeyKeyPressSoundVolume;
 /// 候选词字号（18/21/24/30/40，默认 24，持久化键 candidate_size）
 @property (nonatomic, assign) float candidateFontSize;
 
-/// 按键音量（0–40，默认 0：0–4 系统默认音效，5–10 静音，11–40 音量 (value-10)/30）
-@property (nonatomic, assign) NSInteger keyPressSoundVolume;
-/// 按键音量开关状态（5–10 视为关闭，其余视为开启）
-@property (nonatomic, readonly) BOOL isKeySoundOn;
-/// 按键音效播放音量 0–1
-@property (nonatomic, readonly) float keyPressSoundVolumeLevel;
+/// 按键音效开关（默认 YES）
+@property (nonatomic, assign) BOOL keyPressSoundEnable;
+/// 按键音量 0–100（默认 50）
+@property (nonatomic, assign) NSInteger keyPressSoundLevel;
+/// 按键振动开关（默认 YES）
+@property (nonatomic, assign) BOOL keyPressVibrationEnable;
+/// 按键振动 1 跟随系统 / 2 弱 / 3 较弱 / 4 适中 / 5 较强 / 6 强（默认 1）
+@property (nonatomic, assign) NSInteger keyPressVibrationLevel;
 
 @property (nonatomic, assign) BOOL hasFullAccess;
 
