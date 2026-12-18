@@ -414,14 +414,6 @@ static NSString *documentIdentifier = nil;
 }
 
 - (void)deleteBackward {
-    NSString *beforeInputStr = self.textDocumentProxy.documentContextBeforeInput;
-    [beforeInputStr enumerateSubstringsInRange:NSMakeRange(0, [beforeInputStr length]) options:NSStringEnumerationByComposedCharacterSequences | NSStringEnumerationReverse usingBlock:^(NSString *substring, NSRange subrange, NSRange enclosingRange, BOOL *stop) {
-        if ([substring isEqualToString:@"\u200E"] || [substring isEqualToString:@"\u200B"] || [substring isEqualToString:@"\u200C"]) {
-            [self.textDocumentProxy deleteBackward];
-        } else {
-            *stop = YES;
-        }
-    }];
     [self.textDocumentProxy deleteBackward];
 }
 
