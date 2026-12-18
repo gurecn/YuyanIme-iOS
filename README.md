@@ -1,6 +1,8 @@
 # 语燕输入法 · iOS
 
-基于 [librime](https://github.com/rime/librime) 的离线中文输入法 iOS 客户端：一个主 App + 一个自定义键盘扩展，词库与用户词频全落本机，输入过程不发起网络请求。
+语燕输入法，取“雨燕”灵巧、敏捷之意，坚持“纯净、安全、轻快”，只为输入而存在。产品无广告、无冗余功能，基于 [Rime 引擎](https://github.com/rime/librime) 构建，完全离线运行，安装后按引导启用即可使用。支持九宫格、全键、双拼等输入方式，内置共享词库，提供候选联想、常用语、剪贴板历史与三档无痕模式；各端具体支持的输入方式与功能以本文功能说明及官网为准。
+
+语燕输入法坚持最小必要权限原则：不申请网络、存储、位置、辅助功能等权限，仅使用输入法工作所需的系统能力，具体以各端隐私政策为准。输入过程不发起网络请求，不采集、不上传任何输入内容；用户词频等数据仅保存在本机，敏感场景可开启无痕模式。只为输入而存在，更纯净、更安全、更高效。
 
 - 官网与完整介绍：<https://www.emzz.cn/>
 - 隐私政策：<https://www.emzz.cn/privacypolicy.html>（仓库内镜像：[privacypolicy.md](./privacypolicy.md)）
@@ -22,18 +24,21 @@ App Store：<https://apps.apple.com/cn/app/%E8%AF%AD%E7%87%95%E8%BE%93%E5%85%A5%
 
 自行构建装到真机/模拟器后：设置 → 通用 → 键盘 → 添加新键盘 → 选择「语燕输入法」，再到该键盘条目里打开**允许完全访问**——剪贴板历史等功能依赖这一开关。
 
-## iOS 端实现范围
+## 功能概览
 
 已落地：
-全键盘拼音、九宫格拼音、英文与符号键盘；
+全拼（九宫格 / 全键）、双拼（小鹤、智能 ABC、自然码、紫光、微软、搜狗、乱序 17）、五笔画、智能英文；
+深色主题自动切换；
 候选联想与用户词频调频；
 常用语；
-剪贴板历史（需「允许完全访问」）；
+剪贴板历史（需开启「允许完全访问」）；
 无痕模式三档（正常 / 隐私 / 无痕）；
-多套键盘布局、按键音效、候选字号设置。
+键盘尺寸与位置调节、空格滑动移动光标；
+按键音效、振动与候选字号五档；
+用户数据导出 / 导入。
 
 相比另外两端**尚未提供**：
-双拼 / 笔画 / 乱序 17、手写识别。
+手写识别；主题与皮肤（仅随系统自动切换深浅色，Android 提供主题选择与自定义主题）。
 
 三端功能差异的逐项对照见官网。
 
@@ -121,5 +126,10 @@ xcodebuild -workspace YYIKeyboard.xcworkspace -scheme YYIKeyboard \
 
 ## 反馈与联系
 
-遇到问题欢迎提 [issue](https://github.com/gurecn/YuyanIme-iOS/issues)、应用内反馈或邮件：<gurecn@163.com>。  
+邮件联系我：<gurecn@163.com>  
+遇到问题欢迎提 [issue](https://github.com/gurecn/YuyanIme-iOS/issues)  
 更多资源：<https://github.com/gurecn>
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=gurecn/YuyanIme-ios&type=Date)](https://star-history.com/#gurecn/YuyanIme-ios&Date)
