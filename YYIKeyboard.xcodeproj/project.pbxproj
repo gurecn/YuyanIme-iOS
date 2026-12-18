@@ -1470,7 +1470,7 @@
 				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1484,7 +1484,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1500,7 +1500,7 @@
 				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1514,7 +1514,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1529,7 +1529,7 @@
 				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -1538,7 +1538,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1554,7 +1554,7 @@
 				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -1563,7 +1563,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1635,7 +1635,7 @@
 				CODE_SIGN_ENTITLEMENTS = YYIKeyboard/YYIKeyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1649,7 +1649,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1664,7 +1664,7 @@
 				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20261201;
+				CURRENT_PROJECT_VERSION = 20261203;
 				DEVELOPMENT_TEAM = 42RW46C4LZ;
 				INFOPLIST_FILE = Keyboard/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -1673,7 +1673,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2026.12.1;
+				MARKETING_VERSION = 2026.12.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yuyan.pinyin.keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
