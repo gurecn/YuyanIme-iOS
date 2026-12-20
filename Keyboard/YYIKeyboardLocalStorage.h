@@ -26,6 +26,12 @@ typedef NS_ENUM (NSInteger, YYIDefaultKeyboardType) {
 @property (nonatomic, assign) CGFloat keyboardHeight;
 @property (nonatomic, assign) CGFloat keyboardWidthRatio;
 @property (nonatomic, assign) CGFloat keyboardOffsetXRatio;
+
+/// 单手模式开关与独立固定态几何：默认右手（偏移 1）、宽度 0.8、高度沿用主键盘默认
+@property (nonatomic, assign, getter=isOneHandedEnabled) BOOL oneHandedEnabled;
+@property (nonatomic, assign) CGFloat oneHandedKeyboardHeight;
+@property (nonatomic, assign) CGFloat oneHandedWidthRatio;
+@property (nonatomic, assign) CGFloat oneHandedOffsetXRatio;
 /// 把当前几何写入本地存储
 - (void)saveGeometry;
 

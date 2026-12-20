@@ -13,7 +13,13 @@ static NSString *kChineseKeyboardType = @"kChineseKeyboardType";
 static NSString *kKeyboardHeightKey = @"kKeyboardHeightKey";
 static NSString *kKeyboardWidthRatioKey = @"kKeyboardWidthRatioKey";
 static NSString *kKeyboardOffsetXRatioKey = @"kKeyboardOffsetXRatioKey";
+static NSString *kOneHandedEnabledKey = @"kOneHandedEnabledKey";
+static NSString *kOneHandedKeyboardHeightKey = @"kOneHandedKeyboardHeightKey";
+static NSString *kOneHandedWidthRatioKey = @"kOneHandedWidthRatioKey";
+static NSString *kOneHandedOffsetXRatioKey = @"kOneHandedOffsetXRatioKey";
 static const CGFloat kDefaultKeyboardAreaHeight = 215;
+static const CGFloat kDefaultOneHandedWidthRatio = 0.8;
+static const CGFloat kDefaultOneHandedOffsetXRatio = 1;
 static NSString *kHasFinishedContactsGuide = @"kHasFinishedContactsGuide";
 static NSString *kHasFinishedTextEncryptGuide = @"kHasFinishedTextEncryptGuide";
 
@@ -44,6 +50,16 @@ static YYIKeyboardLocalStorage *keyboardLocalStorage;
             _keyboardWidthRatio = 1;
         }
         _keyboardOffsetXRatio = [userDefaults doubleForKey:kKeyboardOffsetXRatioKey];
+        _oneHandedEnabled = [userDefaults boolForKey:kOneHandedEnabledKey];
+        _oneHandedKeyboardHeight = [userDefaults doubleForKey:kOneHandedKeyboardHeightKey];
+        if (_oneHandedKeyboardHeight <= 0) {
+            _oneHandedKeyboardHeight = kDefaultKeyboardAreaHeight;
+        }
+        _oneHandedWidthRatio = [userDefaults doubleForKey:kOneHandedWidthRatioKey];
+        if (_oneHandedWidthRatio <= 0) {
+            _oneHandedWidthRatio = kDefaultOneHandedWidthRatio;
+        }
+        _oneHandedOffsetXRatio = [userDefaults objectForKey:kOneHandedOffsetXRatioKey] ? [userDefaults doubleForKey:kOneHandedOffsetXRatioKey] : kDefaultOneHandedOffsetXRatio;
     }
     return self;
 }
@@ -53,6 +69,10 @@ static YYIKeyboardLocalStorage *keyboardLocalStorage;
     [userDefaults setDouble:_keyboardHeight forKey:kKeyboardHeightKey];
     [userDefaults setDouble:_keyboardWidthRatio forKey:kKeyboardWidthRatioKey];
     [userDefaults setDouble:_keyboardOffsetXRatio forKey:kKeyboardOffsetXRatioKey];
+    [userDefaults setBool:_oneHandedEnabled forKey:kOneHandedEnabledKey];
+    [userDefaults setDouble:_oneHandedKeyboardHeight forKey:kOneHandedKeyboardHeightKey];
+    [userDefaults setDouble:_oneHandedWidthRatio forKey:kOneHandedWidthRatioKey];
+    [userDefaults setDouble:_oneHandedOffsetXRatio forKey:kOneHandedOffsetXRatioKey];
 }
 
 #pragma mark - setter && getter
@@ -65,6 +85,11 @@ static YYIKeyboardLocalStorage *keyboardLocalStorage;
 - (void)setChineseKeyboardType:(NSInteger)chineseKeyboardType {
     _chineseKeyboardType = chineseKeyboardType;
     [[NSUserDefaults standardUserDefaults] setInteger:_chineseKeyboardType forKey:kChineseKeyboardType];
+}
+
+- (void)setOneHandedEnabled:(BOOL)oneHandedEnabled {
+    _oneHandedEnabled = oneHandedEnabled;
+    [[NSUserDefaults standardUserDefaults] setBool:_oneHandedEnabled forKey:kOneHandedEnabledKey];
 }
 
 

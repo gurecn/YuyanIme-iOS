@@ -9,6 +9,7 @@
 #import "UIColor+YYIColor.h"
 #import "YYITimerManager.h"
 #import "YYIKeyboardFeedbackManager.h"
+#import "YYIInputView.h"
 
 @interface YYIEdgeCursorMover : NSObject
 @property (nonatomic, assign, readonly) NSInteger dir;
@@ -317,6 +318,7 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesBegan:touches withEvent:event];
+    [[NSNotificationCenter defaultCenter] postNotificationName:YYIKeyboardKeyTouchBeganNotification object:nil];
     YYIKeySoundEffect effect = YYIKeySoundEffectStandard;
     if (_model.keyAction == YYIKeyActionSpace) {
         effect = YYIKeySoundEffectSpace;

@@ -9,6 +9,7 @@
 #import "YYIKeyboardSettingModel.h"
 #import "UIColor+YYIColorStandard.h"
 #import "UIColor+YYIColor.h"
+#import "YYIKeyboardLocalStorage.h"
 @interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
     NSArray <YYIKeyboardSettingModel *> *_dataArray;
     NSInteger _pageCount;
@@ -30,6 +31,7 @@ static NSInteger kNumberForPage = 8;
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_phrases" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_height" title:@"键盘调节" operation:YYIKeyboardOperationAdjustKeyboard],
+        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_one_hand" title:@"单手模式" operation:YYIKeyboardOperationOneHanded],
         [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_setting" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
     ];
     [self configCollectionView];
@@ -76,10 +78,12 @@ static NSInteger kNumberForPage = 8;
         return cell;
     }
     YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
+    BOOL oneHandedActive = model.operation == YYIKeyboardOperationOneHanded && [YYIKeyboardLocalStorage share].isOneHandedEnabled;
     cell.titleLabel.text = model.title;
     UIImage *image = [UIImage imageNamed:model.imageName];
     cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-    cell.imageView.tintColor = [UIColor yyi_textColor];
+    cell.imageView.tintColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_textColor];
+    cell.titleLabel.textColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#878787" darkHexString:@"#A7A7AD"];
 
     return cell;
 }

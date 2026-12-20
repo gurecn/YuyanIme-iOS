@@ -24,6 +24,7 @@ static char kYYIUserDictConfirmHandlerKey;
     if (keyboardView == self.keyboardViewContainer.keyboardView) {
         return;
     }
+    [self collapseOneHandedControls];
     YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
 
     keyboardView.showEmoji = setting.showEmoji;
@@ -52,6 +53,7 @@ static char kYYIUserDictConfirmHandlerKey;
 #pragma mark ---YYIKeyboardViewDelegate
 
 - (void)keyboardView:(YYIKeyboardView *)keyboardView confirmText:(NSString *)text {
+    [self collapseOneHandedControls];
     // 数据上屏之后清理拼音区和候选区
     [YYILocalStorageManager share].entryCount ++;
     if (self.keyButtonClick) {
@@ -60,6 +62,7 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 - (void)keyboardView:(YYIKeyboardView *)keyboardView confirmEnglishWord:(NSString *)word {
+    [self collapseOneHandedControls];
     [YYILocalStorageManager share].entryCount ++;
     if (self.keyButtonClick) {
         NSString *documentContextBeforeInput = self.inputVC.textDocumentProxy.documentContextBeforeInput;
@@ -78,6 +81,7 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 - (void)keyboardView:(YYIKeyboardView *)keyboardView shouldDoAction:(YYIKeyAction)action {
+    [self collapseOneHandedControls];
     if (self.keyButtonClick) {
         self.keyButtonClick(nil, action);
     }
@@ -115,6 +119,7 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 - (void)candidateWordsView:(YYICandidateWordsView *)candidateWordsView didSelectedAtIndex:(NSInteger)index {
+    [self collapseOneHandedControls];
     [self.keyboardViewContainer.keyboardView selectCandidateAt:index];
 }
 
@@ -141,6 +146,7 @@ static char kYYIUserDictConfirmHandlerKey;
 }
 
 - (void)candidateWordsView:(YYICandidateWordsView *)candidateWordsView didSelectedPinyinAtIndex:(NSInteger)index {
+    [self collapseOneHandedControls];
     [self.keyboardViewContainer.keyboardView selectedPinyinAtIndex:index];
 }
 

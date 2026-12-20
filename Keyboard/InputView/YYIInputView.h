@@ -22,6 +22,9 @@ extern CGFloat const kTopTipbarHeight;
 extern CGFloat const kToolBarHeight;
 extern CGFloat const kKeyboardHeight;
 
+/// 任意按键按下时发出，用于收起单手悬浮按钮
+extern NSString *const YYIKeyboardKeyTouchBeganNotification;
+
 
 /// 输入法界面
 /// 包括输入预览区域、候选词区、键盘区
@@ -61,6 +64,11 @@ extern CGFloat const kKeyboardHeight;
 /// 进入/退出键盘调整模式
 - (void)enterKeyboardAdjustMode;
 - (void)exitKeyboardAdjustMode;
+
+/// 单手模式开关（固定态使用独立几何配置）
+- (void)setOneHandedEnabled:(BOOL)enabled;
+/// 收起单手悬浮按钮
+- (void)collapseOneHandedControls;
 
 - (void)reloadAssociateWord:(NSString *)keyword;
 @end

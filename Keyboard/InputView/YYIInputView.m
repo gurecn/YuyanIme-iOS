@@ -214,6 +214,148 @@ static const CGFloat kAdjustHandleHitInset = 14;
 
 @end
 
+@interface YYIOneHandedButton : UIButton
++ (instancetype)buttonWithImageName:(NSString *)imageName;
+- (void)setImageName:(NSString *)imageName;
+@end
+
+@implementation YYIOneHandedButton
+
++ (instancetype)buttonWithImageName:(NSString *)imageName {
+    YYIOneHandedButton *button = [[self alloc] initWithFrame:CGRectZero];
+    button.imageView.contentMode = UIViewContentModeScaleAspectFit;
+    button.tintColor = [UIColor yyi_textColor];
+    [button setImageName:imageName];
+    return button;
+}
+
+- (void)setImageName:(NSString *)imageName {
+    UIImage *image = [[UIImage imageNamed:imageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    [self setImage:image forState:UIControlStateNormal];
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    if (!self.imageView) {
+        return;
+    }
+    CGFloat width = CGRectGetWidth(self.bounds);
+    CGFloat height = CGRectGetHeight(self.bounds);
+    CGFloat side = MAX(0, MIN(width, height) - 5);
+    self.imageView.frame = CGRectMake((width - side) / 2.0, (height - side) / 2.0, side, side);
+}
+
+@end
+
+@interface YYIOneHandedControlsView : UIView
+@property (nonatomic, assign, getter=isExpanded) BOOL expanded;
+@property (nonatomic, copy) void (^expandHandler)(void);
+@property (nonatomic, copy) void (^switchSideHandler)(void);
+@property (nonatomic, copy) void (^adjustHandler)(void);
+@property (nonatomic, copy) void (^exitHandler)(void);
+- (void)setRightHanded:(BOOL)rightHanded;
+@end
+
+@implementation YYIOneHandedControlsView {
+    YYIOneHandedButton *_dotsButton;
+    YYIOneHandedButton *_switchButton;
+    YYIOneHandedButton *_adjustButton;
+    YYIOneHandedButton *_exitButton;
+    BOOL _rightHanded;
+}
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+        _dotsButton = [YYIOneHandedButton buttonWithImageName:@"ic_one_handed_dots"];
+        _switchButton = [YYIOneHandedButton buttonWithImageName:@"ic_menu_one_hand_right"];
+        _adjustButton = [YYIOneHandedButton buttonWithImageName:@"ic_menu_height"];
+        _exitButton = [YYIOneHandedButton buttonWithImageName:@"ic_menu_keyboard"];
+        [_dotsButton addTarget:self action:@selector(handleExpand) forControlEvents:UIControlEventTouchUpInside];
+        [_switchButton addTarget:self action:@selector(handleSwitchSide) forControlEvents:UIControlEventTouchUpInside];
+        [_adjustButton addTarget:self action:@selector(handleAdjust) forControlEvents:UIControlEventTouchUpInside];
+        [_exitButton addTarget:self action:@selector(handleExit) forControlEvents:UIControlEventTouchUpInside];
+        for (UIButton *button in @[_dotsButton, _switchButton, _adjustButton, _exitButton]) {
+            [self addSubview:button];
+        }
+        [self updateVisibility];
+    }
+    return self;
+}
+
+- (void)setExpanded:(BOOL)expanded {
+    _expanded = expanded;
+    [self updateVisibility];
+    [self setNeedsLayout];
+}
+
+- (void)updateVisibility {
+    _dotsButton.hidden = _expanded;
+    _switchButton.hidden = !_expanded;
+    _adjustButton.hidden = !_expanded;
+    _exitButton.hidden = !_expanded;
+}
+
+- (void)setRightHanded:(BOOL)rightHanded {
+    if (_rightHanded == rightHanded) {
+        return;
+    }
+    _rightHanded = rightHanded;
+    [_switchButton setImageName:rightHanded ? @"ic_menu_one_hand" : @"ic_menu_one_hand_right"];
+}
+
+- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection {
+    [super traitCollectionDidChange:previousTraitCollection];
+    if (@available(iOS 13.0, *)) {
+        if ([self.traitCollection hasDifferentColorAppearanceComparedToTraitCollection:previousTraitCollection]) {
+            UIColor *tintColor = [UIColor yyi_textColor];
+            for (UIButton *button in @[_dotsButton, _switchButton, _adjustButton, _exitButton]) {
+                button.tintColor = tintColor;
+            }
+        }
+    }
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    CGFloat width = CGRectGetWidth(self.bounds);
+    CGFloat height = CGRectGetHeight(self.bounds);
+    if (!_expanded) {
+        _dotsButton.frame = CGRectMake(0, 0, width, height);
+        return;
+    }
+    CGFloat itemHeight = height / 3.0;
+    _switchButton.frame = CGRectMake(0, 0, width, itemHeight);
+    _adjustButton.frame = CGRectMake(0, itemHeight, width, itemHeight);
+    _exitButton.frame = CGRectMake(0, itemHeight * 2, width, height - itemHeight * 2);
+}
+
+- (void)handleExpand {
+    if (self.expandHandler) {
+        self.expandHandler();
+    }
+}
+
+- (void)handleSwitchSide {
+    if (self.switchSideHandler) {
+        self.switchSideHandler();
+    }
+}
+
+- (void)handleAdjust {
+    if (self.adjustHandler) {
+        self.adjustHandler();
+    }
+}
+
+- (void)handleExit {
+    if (self.exitHandler) {
+        self.exitHandler();
+    }
+}
+
+@end
+
 @interface YYIInputView ()<YYIOperationDelegate> {
 
     NSArray <YYISymbolsModel *> *_dataArray;
@@ -225,6 +367,7 @@ static const CGFloat kAdjustHandleHitInset = 14;
     CGFloat _dragStartOffsetRatio;
     CGFloat _dragAvailableWidth;
     BOOL _collapsingAfterAdjust;
+    BOOL _oneHandedExpanded;
 }
 /// 加载xib使用
 @property (nonatomic, strong) UIView *mainContentView;
@@ -233,6 +376,8 @@ static const CGFloat kAdjustHandleHitInset = 14;
 @property (nonatomic, strong) YYIKeyboardAdjustOverlayView *adjustOverlay;
 /// 键盘调整模式顶部标题栏
 @property (nonatomic, strong) UIView *adjustHeaderView;
+/// 单手模式空白侧悬浮控件
+@property (nonatomic, strong) YYIOneHandedControlsView *oneHandedControlsView;
 
 /// 状态栏
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *topConstraint;
@@ -250,11 +395,18 @@ static const CGFloat kAdjustHandleHitInset = 14;
 CGFloat const kTopTipbarHeight = 26;
 CGFloat const kToolBarHeight = 42;
 CGFloat const kKeyboardHeight = 215;
+NSString *const YYIKeyboardKeyTouchBeganNotification = @"YYIKeyboardKeyTouchBeganNotification";
 
 static const CGFloat kKeyboardMinHeight = 150;
 static const CGFloat kKeyboardMaxHeight = 320;
 static const CGFloat kKeyboardMinWidth = 300;
 static const CGFloat kKeyboardMinWidthRatio = 0.65;
+static const CGFloat kOneHandedMinWidth = 200;
+static const CGFloat kOneHandedMinWidthRatio = 0.5;
+static const CGFloat kOneHandedButtonSize = 40;
+static const CGFloat kOneHandedButtonEdge = 4;
+static const CGFloat kOneHandedDefaultWidthRatio = 0.8;
+static const CGFloat kOneHandedDefaultOffsetXRatio = 1;
 
 @implementation YYIInputView
 
@@ -279,11 +431,14 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
     CGFloat availableWidth = CGRectGetWidth(self.bounds);
     if (availableWidth <= 0) {
         _mainContentView.frame = self.bounds;
+        _oneHandedExpanded = NO;
+        self.oneHandedControlsView.hidden = YES;
         return;
     }
     YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
-    CGFloat widthRatio = [self clampedWidthRatio:storage.keyboardWidthRatio];
-    CGFloat offsetRatio = [self clampedOffsetXRatio:storage.keyboardOffsetXRatio];
+    BOOL oneHanded = storage.isOneHandedEnabled;
+    CGFloat widthRatio = [self clampedWidthRatio:oneHanded ? storage.oneHandedWidthRatio : storage.keyboardWidthRatio];
+    CGFloat offsetRatio = [self clampedOffsetXRatio:oneHanded ? storage.oneHandedOffsetXRatio : storage.keyboardOffsetXRatio];
     CGFloat contentWidth = availableWidth * widthRatio;
     CGFloat spareWidth = MAX(0, availableWidth - contentWidth);
     CGFloat originX = (availableWidth - contentWidth) / 2.0 + offsetRatio * spareWidth / 2.0;
@@ -310,6 +465,8 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
         CGFloat top = kTopTipbarHeight + kToolBarHeight;
         self.adjustOverlay.frame = CGRectMake(0, top, contentWidth, MAX(0, contentViewHeight - top));
     }
+    [self.candidateWordsView setButtonContainerAtStart:(oneHanded && offsetRatio < 0)];
+    [self layoutOneHandedControlsWithAvailableWidth:availableWidth originX:originX contentWidth:contentWidth originY:originY];
 }
 
 - (void)updateConstraints {
@@ -328,9 +485,119 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
     self.backgroundColor = [UIColor clearColor];
     [self addSubview:_mainContentView];
+
+    [self setupOneHandedControls];
     
     _operationContainer.hidden = YES;
 
+}
+
+- (void)setupOneHandedControls {
+    YYIOneHandedControlsView *controls = [[YYIOneHandedControlsView alloc] initWithFrame:CGRectZero];
+    controls.hidden = YES;
+    __weak typeof(self) weakSelf = self;
+    controls.expandHandler = ^{
+        __strong typeof(weakSelf) self = weakSelf;
+        if (!self) {
+            return;
+        }
+        self->_oneHandedExpanded = YES;
+        [self refreshOneHandedControls];
+    };
+    controls.switchSideHandler = ^{
+        __strong typeof(weakSelf) self = weakSelf;
+        if (!self) {
+            return;
+        }
+        [self switchOneHandedSide];
+    };
+    controls.adjustHandler = ^{
+        __strong typeof(weakSelf) self = weakSelf;
+        if (!self) {
+            return;
+        }
+        self->_oneHandedExpanded = NO;
+        [self refreshOneHandedControls];
+        if (self.operationViewController) {
+            [self setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
+        }
+        [self enterKeyboardAdjustMode];
+    };
+    controls.exitHandler = ^{
+        __strong typeof(weakSelf) self = weakSelf;
+        if (!self) {
+            return;
+        }
+        [self setOneHandedEnabled:NO];
+    };
+    self.oneHandedControlsView = controls;
+    [self addSubview:controls];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleKeyboardKeyTouchBegan:) name:YYIKeyboardKeyTouchBeganNotification object:nil];
+}
+
+- (void)handleKeyboardKeyTouchBegan:(NSNotification *)notification {
+    [self collapseOneHandedControls];
+}
+
+- (void)refreshOneHandedControls {
+    [self setNeedsLayout];
+    [self layoutIfNeeded];
+}
+
+- (void)layoutOneHandedControlsWithAvailableWidth:(CGFloat)availableWidth originX:(CGFloat)originX contentWidth:(CGFloat)contentWidth originY:(CGFloat)originY {
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    if (!storage.isOneHandedEnabled || self.adjustOverlay) {
+        _oneHandedExpanded = NO;
+        self.oneHandedControlsView.hidden = YES;
+        return;
+    }
+    BOOL rightHanded = [self clampedOffsetXRatio:storage.oneHandedOffsetXRatio] > 0;
+    CGFloat blankLeft = rightHanded ? 0 : originX + contentWidth;
+    CGFloat blankWidth = rightHanded ? originX : availableWidth - blankLeft;
+    if (blankWidth < kOneHandedButtonSize + kOneHandedButtonEdge * 2) {
+        _oneHandedExpanded = NO;
+        self.oneHandedControlsView.hidden = YES;
+        return;
+    }
+    CGFloat keyTop = originY + kTopTipbarHeight + kToolBarHeight;
+    CGFloat keyHeight = MAX(0, [self currentKeyboardHeight]);
+    CGFloat x = blankLeft + (blankWidth - kOneHandedButtonSize) / 2.0;
+    CGFloat y = _oneHandedExpanded ? keyTop : keyTop + (keyHeight - kOneHandedButtonSize) / 2.0;
+    CGFloat height = _oneHandedExpanded ? keyHeight : kOneHandedButtonSize;
+    self.oneHandedControlsView.expanded = _oneHandedExpanded;
+    [self.oneHandedControlsView setRightHanded:rightHanded];
+    self.oneHandedControlsView.frame = CGRectMake(x, y, kOneHandedButtonSize, height);
+    self.oneHandedControlsView.hidden = NO;
+    [self.oneHandedControlsView setNeedsLayout];
+}
+
+- (void)setOneHandedEnabled:(BOOL)enabled {
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    storage.oneHandedEnabled = enabled;
+    _oneHandedExpanded = enabled;
+    if (self.adjustOverlay) {
+        [self exitKeyboardAdjustMode];
+    }
+    [self syncKeyboardGeometryLayout];
+    [self refreshOneHandedControls];
+}
+
+- (void)collapseOneHandedControls {
+    if (!_oneHandedExpanded) {
+        return;
+    }
+    _oneHandedExpanded = NO;
+    [self refreshOneHandedControls];
+}
+
+- (void)switchOneHandedSide {
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    _oneHandedExpanded = NO;
+    CGFloat currentOffset = [self clampedOffsetXRatio:storage.oneHandedOffsetXRatio];
+    CGFloat targetOffset = currentOffset > 0 ? -1.0 : 1.0;
+    [self applyKeyboardGeometryWithHeight:[self currentKeyboardHeight] widthRatio:storage.oneHandedWidthRatio offsetRatio:targetOffset];
+    [storage saveGeometry];
+    [self refreshOneHandedControls];
 }
 
 - (__kindof YYIOperationViewController *)setupOperationViewControllerWithOperation:(YYIKeyboardOperation)operation {
@@ -389,7 +656,9 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 #pragma mark - geometry
 
 - (CGFloat)currentKeyboardHeight {
-    return [self clampedKeyboardHeight:[YYIKeyboardLocalStorage share].keyboardHeight];
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    CGFloat height = storage.isOneHandedEnabled ? storage.oneHandedKeyboardHeight : storage.keyboardHeight;
+    return [self clampedKeyboardHeight:height];
 }
 
 - (CGFloat)clampedKeyboardHeight:(CGFloat)height {
@@ -398,9 +667,12 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
 - (CGFloat)clampedWidthRatio:(CGFloat)ratio {
     CGFloat availableWidth = CGRectGetWidth(self.bounds);
-    CGFloat minRatio = kKeyboardMinWidthRatio;
+    BOOL oneHanded = [YYIKeyboardLocalStorage share].isOneHandedEnabled;
+    CGFloat minWidth = oneHanded ? kOneHandedMinWidth : kKeyboardMinWidth;
+    CGFloat minWidthRatio = oneHanded ? kOneHandedMinWidthRatio : kKeyboardMinWidthRatio;
+    CGFloat minRatio = minWidthRatio;
     if (availableWidth > 0) {
-        minRatio = MIN(1.0, MAX(kKeyboardMinWidth, availableWidth * kKeyboardMinWidthRatio) / availableWidth);
+        minRatio = MIN(1.0, MAX(minWidth, availableWidth * minWidthRatio) / availableWidth);
     }
     return MIN(MAX(ratio, minRatio), 1.0);
 }
@@ -411,9 +683,18 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
 - (void)applyKeyboardGeometryWithHeight:(CGFloat)height widthRatio:(CGFloat)widthRatio offsetRatio:(CGFloat)offsetRatio {
     YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
-    storage.keyboardHeight = [self clampedKeyboardHeight:height];
-    storage.keyboardWidthRatio = [self clampedWidthRatio:widthRatio];
-    storage.keyboardOffsetXRatio = [self clampedOffsetXRatio:offsetRatio];
+    CGFloat clampedHeight = [self clampedKeyboardHeight:height];
+    CGFloat clampedWidthRatio = [self clampedWidthRatio:widthRatio];
+    CGFloat clampedOffsetRatio = [self clampedOffsetXRatio:offsetRatio];
+    if (storage.isOneHandedEnabled) {
+        storage.oneHandedKeyboardHeight = clampedHeight;
+        storage.oneHandedWidthRatio = clampedWidthRatio;
+        storage.oneHandedOffsetXRatio = clampedOffsetRatio;
+    } else {
+        storage.keyboardHeight = clampedHeight;
+        storage.keyboardWidthRatio = clampedWidthRatio;
+        storage.keyboardOffsetXRatio = clampedOffsetRatio;
+    }
     [self syncKeyboardGeometryLayout];
 }
 
@@ -476,6 +757,7 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
         return;
     }
     _collapsingAfterAdjust = NO;
+    _oneHandedExpanded = NO;
     UIView *header = [self adjustHeaderViewWithBackAction];
     [self.mainContentView addSubview:header];
     self.adjustHeaderView = header;
@@ -524,9 +806,10 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
 - (void)beginKeyboardAdjustDrag {
     YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    BOOL oneHanded = storage.isOneHandedEnabled;
     _dragStartHeight = [self currentKeyboardHeight];
-    _dragStartWidthRatio = [self clampedWidthRatio:storage.keyboardWidthRatio];
-    _dragStartOffsetRatio = [self clampedOffsetXRatio:storage.keyboardOffsetXRatio];
+    _dragStartWidthRatio = [self clampedWidthRatio:oneHanded ? storage.oneHandedWidthRatio : storage.keyboardWidthRatio];
+    _dragStartOffsetRatio = [self clampedOffsetXRatio:oneHanded ? storage.oneHandedOffsetXRatio : storage.keyboardOffsetXRatio];
     _dragAvailableWidth = MAX(CGRectGetWidth(self.bounds), 1);
 }
 
@@ -574,9 +857,15 @@ static const CGFloat kKeyboardMinWidthRatio = 0.65;
 
 - (void)resetKeyboardGeometry {
     YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
-    storage.keyboardHeight = kKeyboardHeight;
-    storage.keyboardWidthRatio = 1;
-    storage.keyboardOffsetXRatio = 0;
+    if (storage.isOneHandedEnabled) {
+        storage.oneHandedKeyboardHeight = kKeyboardHeight;
+        storage.oneHandedWidthRatio = kOneHandedDefaultWidthRatio;
+        storage.oneHandedOffsetXRatio = kOneHandedDefaultOffsetXRatio;
+    } else {
+        storage.keyboardHeight = kKeyboardHeight;
+        storage.keyboardWidthRatio = 1;
+        storage.keyboardOffsetXRatio = 0;
+    }
     [storage saveGeometry];
     [self syncKeyboardGeometryLayout];
 }

@@ -14,6 +14,7 @@
 #import "YYISymbolKeyboardCell.h"
 #import "YYITimerManager.h"
 #import "YYIKeyboardFeedbackManager.h"
+#import "YYIInputView.h"
 
 
 @interface YYISymbolKeyboardButton : UIButton
@@ -26,6 +27,7 @@
 
 - (void)touchesBegan:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event {
     [super touchesBegan:touches withEvent:event];
+    [[NSNotificationCenter defaultCenter] postNotificationName:YYIKeyboardKeyTouchBeganNotification object:nil];
     [[YYIKeyboardFeedbackManager share] playEffect:self.soundEffect];
 }
 

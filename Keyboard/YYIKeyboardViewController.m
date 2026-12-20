@@ -90,6 +90,7 @@ static BOOL kNeedsInputModeSwitchKey;
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
+    [_inputContentView collapseOneHandedControls];
     [[YYILocalStorageManager share] reloadUserDefaults];
     if ([YYIPrivacyManager hasPendingCleanup]) {
         [self setupRimeWithPrivacy];
@@ -464,6 +465,11 @@ static NSString *documentIdentifier = nil;
         case YYIKeyboardOperationAdjustKeyboard: {
             [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
             [_inputContentView enterKeyboardAdjustMode];
+            break;
+        }
+        case YYIKeyboardOperationOneHanded: {
+            [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
+            [_inputContentView setOneHandedEnabled:![YYIKeyboardLocalStorage share].isOneHandedEnabled];
             break;
         }
         default: {

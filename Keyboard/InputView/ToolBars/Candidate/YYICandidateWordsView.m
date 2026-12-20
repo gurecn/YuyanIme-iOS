@@ -16,6 +16,11 @@
     float _fontSize;
     BOOL _suppressNextSelection;
     NSInteger _selectedIndex;
+    BOOL _buttonContainerAtStart;
+    NSArray<NSLayoutConstraint *> *_originalButtonConstraints;
+    NSLayoutConstraint *_buttonLeadingConstraint;
+    NSLayoutConstraint *_collectionAfterButtonConstraint;
+    NSLayoutConstraint *_collectionTrailingConstraint;
 }
 @property (nonatomic, strong) NSMutableArray <NSNumber *> *itemWidths;
 
@@ -215,6 +220,39 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 - (void)setPinyin:(NSArray<NSString *> *)pinyin {
     _pinyin = [pinyin copy];
     _expandView.pinyins = _pinyin;
+}
+
+- (void)setButtonContainerAtStart:(BOOL)atStart {
+    if (_buttonContainerAtStart == atStart) {
+        return;
+    }
+    UIView *container = _buttonContainerView.superview;
+    if (!container) {
+        return;
+    }
+    _buttonContainerAtStart = atStart;
+    if (!_originalButtonConstraints) {
+        NSMutableArray<NSLayoutConstraint *> *constraints = [NSMutableArray array];
+        for (NSLayoutConstraint *constraint in container.constraints) {
+            BOOL collectionLeading = constraint.firstItem == _collectionView && constraint.secondItem == container && constraint.firstAttribute == NSLayoutAttributeLeading;
+            BOOL collectionToButton = constraint.firstItem == _buttonContainerView && constraint.secondItem == _collectionView && constraint.firstAttribute == NSLayoutAttributeLeading && constraint.secondAttribute == NSLayoutAttributeTrailing;
+            BOOL buttonTrailing = constraint.firstItem == container && constraint.secondItem == _buttonContainerView && constraint.firstAttribute == NSLayoutAttributeTrailing && constraint.secondAttribute == NSLayoutAttributeTrailing;
+            if (collectionLeading || collectionToButton || buttonTrailing) {
+                [constraints addObject:constraint];
+            }
+        }
+        _originalButtonConstraints = [constraints copy];
+        _buttonLeadingConstraint = [NSLayoutConstraint constraintWithItem:_buttonContainerView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:container attribute:NSLayoutAttributeLeading multiplier:1 constant:0];
+        _collectionAfterButtonConstraint = [NSLayoutConstraint constraintWithItem:_collectionView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:_buttonContainerView attribute:NSLayoutAttributeTrailing multiplier:1 constant:12];
+        _collectionTrailingConstraint = [NSLayoutConstraint constraintWithItem:container attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:_collectionView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0];
+    }
+    for (NSLayoutConstraint *constraint in _originalButtonConstraints) {
+        constraint.active = !atStart;
+    }
+    _buttonLeadingConstraint.active = atStart;
+    _collectionAfterButtonConstraint.active = atStart;
+    _collectionTrailingConstraint.active = atStart;
+    [container setNeedsLayout];
 }
 
 #pragma mark - Helper

@@ -39,6 +39,8 @@ typedef NS_ENUM (NSUInteger, YYIKeyboardOperation) {
     YYIKeyboardOperationToDoublePinyin,
     YYIKeyboardOperationToLx17,
     YYIKeyboardOperationToStroke,
+    /// 单手模式开关
+    YYIKeyboardOperationOneHanded,
 };
 
 #endif /* YYIKeyboardActionEnum_h */
