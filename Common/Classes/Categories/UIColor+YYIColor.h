@@ -32,7 +32,7 @@
 /// 不可用文字 #B8B8B8 / #5D5D5D
 + (UIColor *)yyi_disabledTextColor;
 
-/// 行尾箭头 / 弱图标 #C7C7CC / #5D5D5D
+/// 行尾箭头 / 弱图标 #888888 / #8E8E93
 + (UIColor *)yyi_arrowColor;
 
 /// 列表分隔线 #E9EBF0 / #3A3A3C
@@ -44,6 +44,9 @@
 /// 滑杆轨道 #E8E8E8 / #48484A
 + (UIColor *)yyi_trackColor;
 
+/// 开关关闭轨道 / 未选中底 #E9E9EA / #39393D
++ (UIColor *)yyi_trackOffColor;
+
 /// 协议与隐私正文 #333333 / #D1D1D6
 + (UIColor *)yyi_bodyColor;
 
@@ -53,7 +56,7 @@
 /// 引导卡片底色 #F6F7F9 / #2C2C2E
 + (UIColor *)yyi_guideCardColor;
 
-/// 引导输入框底色 #F9F9F9 / #2C2C2E
+/// 输入框 / 未选芯片底色 #F2F3F5 / #2C2C2E
 + (UIColor *)yyi_fieldBackgroundColor;
 
 /// 引导输入框描边 #D1D1D5 / #48484A

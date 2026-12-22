@@ -532,7 +532,9 @@ NSString *kDeleteTimer = @"kDeleteTimer";
     self.titleLabel.font = [UIFont systemFontOfSize:18];
 
     [self addSubview:self.subTitleLabel];
+    _longPressTimeout = 400;
     _longPressGesture = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleLongPress:)];
+    _longPressGesture.minimumPressDuration = 0.4;
     _longPressGesture.enabled = NO;
     [self addGestureRecognizer:_longPressGesture];
     // 加上之后会有丢键的问题
@@ -540,6 +542,12 @@ NSString *kDeleteTimer = @"kDeleteTimer";
 }
 
 #pragma mark - setter && getter
+- (void)setLongPressTimeout:(NSInteger)longPressTimeout {
+    NSInteger clamped = MIN(MAX(longPressTimeout, 100), 700);
+    _longPressTimeout = clamped;
+    _longPressGesture.minimumPressDuration = clamped / 1000.0;
+}
+
 - (void)setModel:(YYISymbolsModel *)model {
     _model = model;
     [_spaceCursorMover cancel];

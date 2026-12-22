@@ -5,10 +5,11 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "YYISettingsUI.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface YYIKeyboardSetting : UIViewController
+@interface YYIKeyboardSetting : YYISettingsPageVC
 
 @end
 

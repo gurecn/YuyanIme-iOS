@@ -345,6 +345,9 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
         YYISettingKeyKeyboardMnemonicShowEnable: @{@"type": @"boolean", @"value": @(setting.doublePinyinMnemonic)},
         YYISettingKeySpaceSwipeMoveCursor: @{@"type": @"boolean", @"value": @(setting.spaceSwipeMoveCursor)},
         YYISettingKeySwipeMoveCursorSpeed: @{@"type": @"int", @"value": @(setting.spaceSwipeMoveCursorSpeed)},
+        YYISettingKeyKeyboardBalloonShowEnable: @{@"type": @"boolean", @"value": @(setting.keyboardBalloonShow)},
+        YYISettingKeyLongPressTimeout: @{@"type": @"int", @"value": @(setting.longPressTimeout)},
+        YYISettingKeyLx17WithLeftPrefixEnable: @{@"type": @"boolean", @"value": @(setting.lx17WithLeftPrefix)},
         YYISettingKeyCandidateSize: @{@"type": @"string", @"value": candidateSize},
         YYISettingKeyKeyPressSoundEnable: @{@"type": @"boolean", @"value": @(storage.keyPressSoundEnable)},
         YYISettingKeyKeyPressSoundLevel: @{@"type": @"int", @"value": @(storage.keyPressSoundLevel)},
@@ -883,6 +886,8 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
         YYISettingKeyEmojiInputEnable,
         YYISettingKeyKeyboardMnemonicShowEnable,
         YYISettingKeySpaceSwipeMoveCursor,
+        YYISettingKeyKeyboardBalloonShowEnable,
+        YYISettingKeyLx17WithLeftPrefixEnable,
         YYISettingKeyKeyPressSoundEnable,
         YYISettingKeyKeyPressVibrationEnable,
     ];
@@ -908,6 +913,14 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
         NSInteger speed = (NSInteger)lround(speedValue);
         if (speed >= 1 && speed <= 50) {
             result[YYISettingKeySwipeMoveCursorSpeed] = @(speed);
+        }
+    }
+    double longPressTimeoutValue = 0;
+    if (YYISettingDoubleValue(dict, YYISettingKeyLongPressTimeout, &longPressTimeoutValue)) {
+        NSInteger longPressTimeout = (NSInteger)lround(longPressTimeoutValue);
+        if (longPressTimeout >= 100 && longPressTimeout <= 700 &&
+            fabs(longPressTimeoutValue - (double)longPressTimeout) < 0.001) {
+            result[YYISettingKeyLongPressTimeout] = @(longPressTimeout);
         }
     }
     double sizeValue = 0;
@@ -1218,6 +1231,18 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
         value = values[YYISettingKeySwipeMoveCursorSpeed];
         if ([value isKindOfClass:[NSNumber class]]) {
             model.spaceSwipeMoveCursorSpeed = [(NSNumber *)value integerValue];
+        }
+        value = values[YYISettingKeyKeyboardBalloonShowEnable];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            model.keyboardBalloonShow = [(NSNumber *)value boolValue];
+        }
+        value = values[YYISettingKeyLongPressTimeout];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            model.longPressTimeout = [(NSNumber *)value integerValue];
+        }
+        value = values[YYISettingKeyLx17WithLeftPrefixEnable];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            model.lx17WithLeftPrefix = [(NSNumber *)value boolValue];
         }
         [storage saveInputSetting:model];
     }

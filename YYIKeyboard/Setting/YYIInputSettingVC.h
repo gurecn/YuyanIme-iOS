@@ -5,8 +5,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "YYISettingsUI.h"
 
-@interface YYIInputSettingVC : UIViewController
+@interface YYIInputSettingVC : YYISettingsPageVC
 @end
 
 

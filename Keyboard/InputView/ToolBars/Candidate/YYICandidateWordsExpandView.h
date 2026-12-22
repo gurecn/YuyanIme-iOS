@@ -12,6 +12,8 @@
 @property (nonatomic, weak) id<YYICandidateWordsDelegate>delegate;
 @property (nonatomic, copy) NSArray<NSString *> *words;
 @property (nonatomic, copy) NSArray<NSString *> *pinyins;
+/// 是否显示左侧拼音列
+@property (nonatomic, assign) BOOL showPinyin;
 
 @end
 

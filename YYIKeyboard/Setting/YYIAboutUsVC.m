@@ -5,19 +5,7 @@
 //
 
 #import "YYIAboutUsVC.h"
-#import "YYISettingCell.h"
 #import "UIColor+YYIColor.h"
-
-typedef NS_ENUM (NSUInteger, YYIAboutSettingType) {
-    /// 隐私政策
-    YYIAboutSettingTypePrivacy,
-    /// App Store评分
-    YYIAboutSettingTypeEvaluate,
-    /// 开源协议
-    YYIAboutSettingTypeLicense,
-    /// 源代码
-    YYIAboutSettingTypeSourceCode
-};
 
 static NSString *YYISourceCodeURL(void) {
     return @"https://github.com/gurecn/YuyanIme-iOS";
@@ -79,121 +67,58 @@ static NSString *YYILicenseText(void) {
            "OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.";
 }
 
-@interface YYIAboutSettingModel : NSObject
-@property (nonatomic, copy) NSString *name;
-@property (nonatomic, copy) NSString *detail;
-@property (nonatomic, assign) YYIAboutSettingType type;
-+ (instancetype)modelWithName:(NSString *)name detail:(NSString *)detail type:(YYIAboutSettingType)type;
-@end
-
 @interface YYILicenseVC : UIViewController
-@end
-
-@interface YYIAboutUsVC ()<UITableViewDelegate, UITableViewDataSource>
-@property (weak, nonatomic) IBOutlet UITableView *tableView;
-@property (weak, nonatomic) IBOutlet UILabel *displayNameLabel;
-@property (weak, nonatomic) IBOutlet UILabel *versionLabel;
-@property (strong, nonatomic) NSArray <NSArray <YYIAboutSettingModel *> *> *dataArray;
-@property (strong, nonatomic) NSArray <NSString *> *sectionTitles;
 @end
 
 @implementation YYIAboutUsVC
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-
-    self.navigationController.navigationBar.barTintColor = [UIColor yyi_pageBackgroundColor];
     self.title = @"关于";
-    self.view.backgroundColor = [UIColor yyi_pageBackgroundColor];
-    self.tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
-
-    [self.tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"defaultCell"];
-    self.tableView.tableFooterView = [self footerNoteView];
 
     NSDictionary *infoDictionary = [[NSBundle mainBundle] infoDictionary];
-    self.displayNameLabel.text = [infoDictionary objectForKey:@"CFBundleDisplayName"];
-    self.displayNameLabel.textColor = [UIColor yyi_textColor];
-    self.versionLabel.text = [@"版本 " stringByAppendingString:[infoDictionary objectForKey:@"CFBundleShortVersionString"]];
-    self.versionLabel.textColor = [UIColor yyi_detailColor];
+    NSString *displayName = [infoDictionary objectForKey:@"CFBundleDisplayName"];
+    NSString *version = [@"版本 " stringByAppendingString:[infoDictionary objectForKey:@"CFBundleShortVersionString"]];
+    YYIAppHeaderView *header = [[YYIAppHeaderView alloc] initWithName:displayName version:version];
+    [self addCustomView:header];
 
-    self.sectionTitles = @[@"应用信息", @"开源协议"];
-    self.dataArray = @[
-        @[
-            [YYIAboutSettingModel modelWithName:@"隐私政策" detail:@"" type:YYIAboutSettingTypePrivacy],
-            [YYIAboutSettingModel modelWithName:@"去 App Store 评分" detail:@"" type:YYIAboutSettingTypeEvaluate],
-        ],
-        @[
-            [YYIAboutSettingModel modelWithName:@"开源协议" detail:@"BSD-3-Clause" type:YYIAboutSettingTypeLicense],
-            [YYIAboutSettingModel modelWithName:@"源代码" detail:@"GitHub" type:YYIAboutSettingTypeSourceCode],
-        ],
-    ];
-}
+    __weak typeof(self) weakSelf = self;
 
-- (UIView *)footerNoteView {
-    UIView *footer = [[UIView alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.view.bounds), 60)];
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(16, 10, CGRectGetWidth(footer.bounds) - 32, 40)];
-    label.numberOfLines = 0;
-    label.font = [UIFont systemFontOfSize:12];
-    label.textColor = [UIColor yyi_detailColor];
-    label.text = @"应用基于 BSD-3 协议开源，可自由分发与修改，但需保留版权声明。";
-    [footer addSubview:label];
-    return footer;
-}
+    [self addSectionTitle:@"应用信息"];
+    UIStackView *infoCard = [self addCard];
+    [self addRow:[[YYINavRowView alloc] initWithTitle:@"隐私政策"
+                                             subtitle:nil
+                                                value:nil
+                                         showsChevron:YES
+                                                onTap:^{
+        [weakSelf.navigationController pushViewController:[YYIPrivacyPolicyVC new] animated:YES];
+    }] toCard:infoCard];
+    [self addRow:[[YYINavRowView alloc] initWithTitle:@"去 App Store 评分"
+                                             subtitle:nil
+                                                value:nil
+                                         showsChevron:YES
+                                                onTap:^{
+        [weakSelf gotoReview];
+    }] toCard:infoCard];
 
-#pragma mark- UITableViewDelegate, UITableViewDataSource
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return self.dataArray.count;
-}
+    [self addSectionTitle:@"开源协议"];
+    UIStackView *licenseCard = [self addCard];
+    [self addRow:[[YYINavRowView alloc] initWithTitle:@"开源协议"
+                                             subtitle:nil
+                                                value:@"BSD-3-Clause"
+                                         showsChevron:YES
+                                                onTap:^{
+        [weakSelf.navigationController pushViewController:[YYILicenseVC new] animated:YES];
+    }] toCard:licenseCard];
+    [self addRow:[[YYINavRowView alloc] initWithTitle:@"源代码"
+                                             subtitle:nil
+                                                value:@"GitHub"
+                                         showsChevron:YES
+                                                onTap:^{
+        [weakSelf gotoSourceCode];
+    }] toCard:licenseCard];
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.dataArray[section].count;
-}
-
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 40;
-}
-
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    UIView *view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(tableView.bounds), 40)];
-    view.backgroundColor = [UIColor yyi_pageBackgroundColor];
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(16, 16, CGRectGetWidth(view.bounds) - 32, 16)];
-    label.textColor = [UIColor yyi_detailColor];
-    label.font = [UIFont systemFontOfSize:12];
-    label.text = self.sectionTitles[section];
-    [view addSubview:label];
-    return view;
-}
-
-- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return 54;
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    YYIAboutSettingModel *model = self.dataArray[indexPath.section][indexPath.row];
-    YYISettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"defaultCell"];
-    cell.titleLabel.text = model.name;
-    cell.valueLabel.text = model.detail;
-    return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
-
-    YYIAboutSettingModel *model = self.dataArray[indexPath.section][indexPath.row];
-    switch (model.type) {
-        case YYIAboutSettingTypePrivacy:
-            [self.navigationController pushViewController:[YYIPrivacyPolicyVC new] animated:YES];
-            break;
-        case YYIAboutSettingTypeEvaluate:
-            [self gotoReview];
-            break;
-        case YYIAboutSettingTypeLicense:
-            [self.navigationController pushViewController:[YYILicenseVC new] animated:YES];
-            break;
-        case YYIAboutSettingTypeSourceCode:
-            [self gotoSourceCode];
-            break;
-    }
+    [self addFootnote:@"应用基于 BSD-3 协议开源，可自由分发与修改，但需保留版权声明。"];
 }
 
 #pragma mark- actions
@@ -211,16 +136,6 @@ static NSString *YYILicenseText(void) {
     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:YYISourceCodeURL()] options:@{} completionHandler:nil];
 }
 
-@end
-
-@implementation YYIAboutSettingModel
-+ (instancetype)modelWithName:(NSString *)name detail:(NSString *)detail type:(YYIAboutSettingType)type {
-    YYIAboutSettingModel *model = [YYIAboutSettingModel new];
-    model.name = name;
-    model.detail = detail ?: @"";
-    model.type = type;
-    return model;
-}
 @end
 
 @implementation YYIPrivacyPolicyVC

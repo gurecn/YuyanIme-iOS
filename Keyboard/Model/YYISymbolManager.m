@@ -89,10 +89,19 @@ static NSMutableArray<YYISymbolsModel *> *YYINineBottomKeys(BOOL switchKey) {
     NSArray<NSString *> *mnemonics = @[@"a ia ua", @"en in", @"ang iao", @"ao iong", @"uai uan", @"ie uo",
                                        @"ai ue", @"u", @"eng ing", @"e", @"i", @"an",
                                        @"iang ui", @"ian uang", @"ei un", @"iu ou", @"er ong"];
+    // 长按候选，顺序与 titles 对齐，取 Android PopupPreset 对应键的条目；
+    // 键面不显示小符号副标（Android 的 labelSmall），所以不带 PopupSmallPreset 的标点
+    NSArray<NSString *> *choices = @[@"H,P,A,h,p,a", @"sh,Sh", @"zh,Zh", @"b,B", @"V,X,O,³,v,x,o", @"s,m,S,M",
+                                     @"l,L", @"d,D", @"y,Y", @"Z,W,E,⁵,z,w,e", @"I,K,J,⁶,i,k,j", @"r,n,R,N",
+                                     @"Ch,ch", @"q,Q", @"g,G", @"f,C,c,F", @"t,T"];
     NSMutableArray<YYISymbolsModel *> *inputs = [NSMutableArray array];
     for (NSInteger index = 0; index < titles.count; index++) {
-        [inputs addObject:YYIMakeSymbol(titles[index], nil, inputKeys[index], mnemonics[index],
-                                        YYIKeyActionCharacter, 0, nil, nil)];
+        YYISymbolsModel *input = YYIMakeSymbol(titles[index], nil, inputKeys[index], mnemonics[index],
+                                               YYIKeyActionCharacter, 0, nil, nil);
+        input.chars = choices[index];
+        // 不滑动松开时默认落在第一项（对应 Android 弹窗初始焦点在 keys[0]）
+        input.charsAligment = -1;
+        [inputs addObject:input];
     }
     [inputs addObject:YYIMakeSymbol(@"删除", nil, nil, nil, YYIKeyActionDelete, 1, @"sdk_skb_key_delete_icon", @"sdk_skb_key_delete_icon")];
     model.inputs = inputs;

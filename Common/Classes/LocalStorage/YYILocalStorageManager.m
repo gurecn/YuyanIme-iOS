@@ -26,6 +26,9 @@ NSString * const YYISettingKeyDoublePinyinSchemaMode = @"double_pinyin_schema_mo
 NSString * const YYISettingKeyKeyboardMnemonicShowEnable = @"keyboard_mnemonic_show_enable";
 NSString * const YYISettingKeySpaceSwipeMoveCursor = @"space_swipe_move_cursor";
 NSString * const YYISettingKeySwipeMoveCursorSpeed = @"swipe_move_cursor_speed";
+NSString * const YYISettingKeyKeyboardBalloonShowEnable = @"keyboard_balloon_show_enable";
+NSString * const YYISettingKeyLongPressTimeout = @"long_press_timeout";
+NSString * const YYISettingKeyLx17WithLeftPrefixEnable = @"lx17_with_left_prefix_enable";
 NSString * const YYISettingKeyCandidateSize = @"candidate_size";
 NSString * const YYISettingKeyKeyPressSoundEnable = @"key_press_sound_enable";
 NSString * const YYISettingKeyKeyPressSoundLevel = @"key_press_sound_level";
@@ -196,6 +199,22 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     }
     settingModel.spaceSwipeMoveCursorSpeed = speed;
 
+    settingModel.keyboardBalloonShow =
+        [self yyi_boolForKey:YYISettingKeyKeyboardBalloonShowEnable defaultValue:NO];
+    NSInteger longPressTimeout = 400;
+    id timeoutValue = [_groupUserDefaults objectForKey:YYISettingKeyLongPressTimeout];
+    if ([timeoutValue isKindOfClass:[NSNumber class]]) {
+        longPressTimeout = [(NSNumber *)timeoutValue integerValue];
+    } else if ([timeoutValue isKindOfClass:[NSString class]]) {
+        longPressTimeout = [(NSString *)timeoutValue integerValue];
+    }
+    if (longPressTimeout < 100 || longPressTimeout > 700) {
+        longPressTimeout = 400;
+    }
+    settingModel.longPressTimeout = longPressTimeout;
+    settingModel.lx17WithLeftPrefix =
+        [self yyi_boolForKey:YYISettingKeyLx17WithLeftPrefixEnable defaultValue:YES];
+
     if (!settingModel.chineseThink) {
         settingModel.spaceThink = NO;
     }
@@ -225,6 +244,13 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
         speed = 10;
     }
     [_groupUserDefaults setInteger:speed forKey:YYISettingKeySwipeMoveCursorSpeed];
+    [_groupUserDefaults setBool:setting.keyboardBalloonShow forKey:YYISettingKeyKeyboardBalloonShowEnable];
+    NSInteger longPressTimeout = setting.longPressTimeout;
+    if (longPressTimeout < 100 || longPressTimeout > 700) {
+        longPressTimeout = 400;
+    }
+    [_groupUserDefaults setInteger:longPressTimeout forKey:YYISettingKeyLongPressTimeout];
+    [_groupUserDefaults setBool:setting.lx17WithLeftPrefix forKey:YYISettingKeyLx17WithLeftPrefixEnable];
 }
 
 - (float)candidateFontSize {

@@ -26,6 +26,8 @@ typedef NS_ENUM (NSUInteger, YYIKeyButtonDisplayType) {
 @property (nonatomic, weak) id<YYIBubbleActionDelegate> delegate;
 @property (nonatomic, copy) void(^gestureComplete)(NSString *contet);
 @property (nonatomic, assign) BOOL showTapBubble;
+/// 按键长按灵敏度（毫秒，100–700，默认 400）
+@property (nonatomic, assign) NSInteger longPressTimeout;
 
 /// 滑动空格键移动光标
 @property (nonatomic, assign) BOOL spaceSwipeMoveCursor;

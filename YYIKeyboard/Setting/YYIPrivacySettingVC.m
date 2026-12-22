@@ -72,8 +72,8 @@
 
 @end
 
-@interface YYIPrivacySettingVC ()<UITableViewDataSource, UITableViewDelegate>
-@property (nonatomic, strong) UITableView *tableView;
+@interface YYIPrivacySettingVC ()
+@property (nonatomic, strong) NSMutableArray<YYINavRowView *> *modeRows;
 @end
 
 @implementation YYIPrivacySettingVC
@@ -81,84 +81,47 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"隐私模式";
-    self.view.backgroundColor = [UIColor yyi_pageBackgroundColor];
+    self.modeRows = [NSMutableArray array];
+    __weak typeof(self) weakSelf = self;
 
-    _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
-    _tableView.translatesAutoresizingMaskIntoConstraints = NO;
-    _tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
-    _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-    _tableView.contentInset = UIEdgeInsetsMake(10, 0, 0, 0);
-    _tableView.dataSource = self;
-    _tableView.delegate = self;
-    _tableView.rowHeight = UITableViewAutomaticDimension;
-    _tableView.estimatedRowHeight = 72;
-    [_tableView registerClass:[YYIPrivacySettingCell class] forCellReuseIdentifier:@"privacyCell"];
-    [self.view addSubview:_tableView];
-
-    [NSLayoutConstraint activateConstraints:@[
-        [_tableView.topAnchor constraintEqualToAnchor:self.view.topAnchor],
-        [_tableView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
-        [_tableView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
-        [_tableView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],
-    ]];
+    UIStackView *card = [self addCard];
+    for (NSInteger i = YYIPrivacyModeNormal; i <= YYIPrivacyModeIncognito; i++) {
+        YYIPrivacyMode mode = (YYIPrivacyMode)i;
+        YYINavRowView *row = [[YYINavRowView alloc] initWithTitle:[YYIPrivacyManager titleForMode:mode]
+                                                         subtitle:[YYIPrivacyManager detailForMode:mode]
+                                                            value:nil
+                                                     showsChevron:NO
+                                                            onTap:^{
+            [weakSelf chooseMode:mode];
+        }];
+        [self.modeRows addObject:row];
+        [self addRow:row toCard:card];
+    }
+    [self refreshSelection];
+    [self addFootnote:@"用户词库在键盘扩展的沙盒内，切换隐私/无痕后会在键盘下次启动时清除。"];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [_tableView reloadData];
+    [self refreshSelection];
 }
 
-#pragma mark - UITableView
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 3;
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    YYIPrivacySettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"privacyCell" forIndexPath:indexPath];
-    YYIPrivacyMode mode = (YYIPrivacyMode)indexPath.row;
-    [cell configureWithTitle:[YYIPrivacyManager titleForMode:mode]
-                      detail:[YYIPrivacyManager detailForMode:mode]
-              showsCheckmark:[YYIPrivacyManager mode] == mode];
-    return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    YYIPrivacyMode mode = (YYIPrivacyMode)indexPath.row;
+- (void)chooseMode:(YYIPrivacyMode)mode {
+    if ([YYIPrivacyManager mode] == mode) {
+        return;
+    }
     [YYIPrivacyManager applyMode:mode];
-    [tableView reloadData];
+    [self refreshSelection];
 }
 
-- (UIView *)tableView:(UITableView *)tableView viewForFooterInSection:(NSInteger)section {
-    UILabel *label = [[UILabel alloc] init];
-    label.numberOfLines = 0;
-    label.font = [UIFont systemFontOfSize:13];
-    label.textColor = [UIColor yyi_detailColor];
-    label.text = [self footerText];
-
-    UIView *view = [[UIView alloc] init];
-    label.translatesAutoresizingMaskIntoConstraints = NO;
-    [view addSubview:label];
-    [NSLayoutConstraint activateConstraints:@[
-        [label.topAnchor constraintEqualToAnchor:view.topAnchor constant:8],
-        [label.leadingAnchor constraintEqualToAnchor:view.leadingAnchor constant:16],
-        [label.trailingAnchor constraintEqualToAnchor:view.trailingAnchor constant:-16],
-        [label.bottomAnchor constraintEqualToAnchor:view.bottomAnchor constant:-8],
-    ]];
-    return view;
-}
-
-- (CGFloat)tableView:(UITableView *)tableView heightForFooterInSection:(NSInteger)section {
-    CGRect rect = [[self footerText] boundingRectWithSize:CGSizeMake(CGRectGetWidth(tableView.bounds) - 32, CGFLOAT_MAX)
-                                                  options:NSStringDrawingUsesLineFragmentOrigin
-                                               attributes:@{NSFontAttributeName: [UIFont systemFontOfSize:13]}
-                                                  context:nil];
-    return ceil(CGRectGetHeight(rect)) + 16;
-}
-
-- (NSString *)footerText {
-    return @"用户词库在键盘扩展的沙盒内，切换隐私/无痕后会在键盘下次启动时清除。";
+- (void)refreshSelection {
+    YYIPrivacyMode current = [YYIPrivacyManager mode];
+    for (NSInteger i = 0; i < (NSInteger)self.modeRows.count; i++) {
+        YYINavRowView *row = self.modeRows[i];
+        BOOL selected = (YYIPrivacyMode)i == current;
+        row.value = selected ? @"✓" : nil;
+        row.valueColor = selected ? [UIColor yyi_accentColor] : [UIColor yyi_detailColor];
+    }
 }
 
 @end

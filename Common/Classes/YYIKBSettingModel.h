@@ -46,6 +46,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// 触发移动光标所需距离（pt）
 @property (nonatomic, assign) NSInteger spaceSwipeMoveCursorSpeed;
 
+/// 按键气泡
+@property (nonatomic, assign) BOOL keyboardBalloonShow;
+
+/// 按键长按灵敏度（毫秒，100–700，默认 400）
+@property (nonatomic, assign) NSInteger longPressTimeout;
+
+/// 乱序17键盘显示左侧拼音选择
+@property (nonatomic, assign) BOOL lx17WithLeftPrefix;
+
 /// 双拼方案标识（flypy/natural/abc/mspy/sogou/ziguang）
 + (NSArray<NSString *> *)doublePinyinSchemaIdentifiers;
 /// 双拼方案显示名

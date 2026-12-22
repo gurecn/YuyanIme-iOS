@@ -29,7 +29,7 @@
     return [self yyi_colorWithLightHexString:@"#B8B8B8" darkHexString:@"#5D5D5D"];
 }
 + (UIColor *)yyi_arrowColor {
-    return [self yyi_colorWithLightHexString:@"#C7C7CC" darkHexString:@"#5D5D5D"];
+    return [self yyi_colorWithLightHexString:@"#888888" darkHexString:@"#8E8E93"];
 }
 + (UIColor *)yyi_separatorColor {
     return [self yyi_colorWithLightHexString:@"#E9EBF0" darkHexString:@"#3A3A3C"];
@@ -39,6 +39,9 @@
 }
 + (UIColor *)yyi_trackColor {
     return [self yyi_colorWithLightHexString:@"#E8E8E8" darkHexString:@"#48484A"];
+}
++ (UIColor *)yyi_trackOffColor {
+    return [self yyi_colorWithLightHexString:@"#E9E9EA" darkHexString:@"#39393D"];
 }
 + (UIColor *)yyi_bodyColor {
     return [self yyi_colorWithLightHexString:@"#333333" darkHexString:@"#D1D1D6"];
@@ -50,7 +53,7 @@
     return [self yyi_colorWithLightHexString:@"#F6F7F9" darkHexString:@"#2C2C2E"];
 }
 + (UIColor *)yyi_fieldBackgroundColor {
-    return [self yyi_colorWithLightHexString:@"#F9F9F9" darkHexString:@"#2C2C2E"];
+    return [self yyi_colorWithLightHexString:@"#F2F3F5" darkHexString:@"#2C2C2E"];
 }
 + (UIColor *)yyi_guideBorderColor {
     return [self yyi_colorWithLightHexString:@"#D1D1D5" darkHexString:@"#48484A"];

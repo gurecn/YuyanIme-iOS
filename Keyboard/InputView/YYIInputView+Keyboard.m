@@ -36,6 +36,9 @@ static char kYYIUserDictConfirmHandlerKey;
     keyboardView.autoCapsLock = setting.autoShift;
     keyboardView.spaceSwipeMoveCursor = setting.spaceSwipeMoveCursor;
     keyboardView.spaceSwipeCursorSpeed = setting.spaceSwipeMoveCursorSpeed > 0 ? setting.spaceSwipeMoveCursorSpeed : 10;
+    keyboardView.keyboardBalloonShow = setting.keyboardBalloonShow;
+    keyboardView.longPressTimeout = setting.longPressTimeout;
+    keyboardView.lx17WithLeftPrefix = setting.lx17WithLeftPrefix;
     keyboardView.inputVC = self.inputVC;
 
     keyboardView.hostView = self;
@@ -44,6 +47,7 @@ static char kYYIUserDictConfirmHandlerKey;
     self.keyboardViewContainer.keyboardView = keyboardView;
 
     self.candidateWordsView.delegate = self;
+    self.candidateWordsView.showPinyin = [keyboardView showsCandidatePinyin];
     self.candidateWordsView.words = nil;
     [self.statusBarView updatePreViewText:nil underLineRange:NSMakeRange(0, 0)];
 }

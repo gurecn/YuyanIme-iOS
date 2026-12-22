@@ -288,7 +288,8 @@
     if (indexPath.section < _dataArray.count) {
         YYISymbolsModel *model = _dataArray[indexPath.section][indexPath.row];
         button.model = model;
-        button.showTapBubble = YES;
+        button.showTapBubble = self.keyboardBalloonShow;
+        button.longPressTimeout = self.longPressTimeout;
         NSString *title = [button titleForState:UIControlStateNormal];
         [button setTitle:_isCapsLock ? [title uppercaseString] : [title lowercaseString] forState:UIControlStateNormal];
         [button.titleLabel setFont:[UIFont systemFontOfSize:model.displayType == 0 ? 20 : 18]];
@@ -370,6 +371,23 @@
     [super setAutoCapsLock:autoCapsLock];
     _autoShift = autoCapsLock;
     _isCapsLock = autoCapsLock;
+}
+
+- (void)setKeyboardBalloonShow:(BOOL)keyboardBalloonShow {
+    BOOL changed = self.keyboardBalloonShow != keyboardBalloonShow;
+    [super setKeyboardBalloonShow:keyboardBalloonShow];
+    if (changed) {
+        [self.keyboardView reloadData];
+    }
+}
+
+- (void)setLongPressTimeout:(NSInteger)longPressTimeout {
+    NSInteger clamped = MIN(MAX(longPressTimeout, 100), 700);
+    BOOL changed = self.longPressTimeout != clamped;
+    [super setLongPressTimeout:clamped];
+    if (changed) {
+        [self.keyboardView reloadData];
+    }
 }
 
 @end

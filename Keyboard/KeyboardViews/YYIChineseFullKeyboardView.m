@@ -339,7 +339,8 @@ static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeS
         YYISymbolsModel *model = _dataArray[indexPath.section][indexPath.row];
         [self applyMnemonicToModel:model];
         button.model = model;
-        button.showTapBubble = YES;
+        button.showTapBubble = self.keyboardBalloonShow;
+        button.longPressTimeout = self.longPressTimeout;
         button.delegate = self.bubbleView;
         [button.titleLabel setFont:[UIFont systemFontOfSize:model.displayType == 0 ? 20 : 18]];
         [button addTarget:self action:@selector(handleKeyButtonClick:) forControlEvents:UIControlEventTouchUpInside];
@@ -397,6 +398,23 @@ static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeS
 - (void)setDatePredict:(BOOL)datePredict {
     [super setDatePredict:datePredict];
     _engine.datePredict = datePredict;
+}
+
+- (void)setKeyboardBalloonShow:(BOOL)keyboardBalloonShow {
+    BOOL changed = self.keyboardBalloonShow != keyboardBalloonShow;
+    [super setKeyboardBalloonShow:keyboardBalloonShow];
+    if (changed) {
+        [self.keyboardView reloadData];
+    }
+}
+
+- (void)setLongPressTimeout:(NSInteger)longPressTimeout {
+    NSInteger clamped = MIN(MAX(longPressTimeout, 100), 700);
+    BOOL changed = self.longPressTimeout != clamped;
+    [super setLongPressTimeout:clamped];
+    if (changed) {
+        [self.keyboardView reloadData];
+    }
 }
 
 @end

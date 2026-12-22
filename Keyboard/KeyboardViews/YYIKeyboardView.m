@@ -12,6 +12,24 @@
 #import "YYISymbolKeyboardView.h"
 
 @implementation YYIKeyboardView
+- (instancetype)init {
+    self = [super initWithFrame:CGRectZero];
+    if (self) {
+        _keyboardBalloonShow = NO;
+        _longPressTimeout = 400;
+        _lx17WithLeftPrefix = YES;
+    }
+    return self;
+}
+
+- (void)setLongPressTimeout:(NSInteger)longPressTimeout {
+    _longPressTimeout = MIN(MAX(longPressTimeout, 100), 700);
+}
+
+- (BOOL)showsCandidatePinyin {
+    return YES;
+}
+
 + (__kindof YYIKeyboardView *)keyboardView:(YYIKeyboardType)type needsInputModeSwitchKey:(BOOL)needsInputModeSwitchKey {
     YYIKeyboardView *view;
     switch (type) {

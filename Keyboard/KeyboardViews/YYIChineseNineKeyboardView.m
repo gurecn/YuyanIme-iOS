@@ -212,11 +212,20 @@
     return _keyboardType != YYIKeyboardTypeLx17;
 }
 
+- (BOOL)hasLeftColumn {
+    return _keyboardType != YYIKeyboardTypeLx17 || self.lx17WithLeftPrefix;
+}
+
+- (BOOL)showsCandidatePinyin {
+    return [self hasLeftColumn];
+}
+
 #pragma mark - UIs
 
 - (void)setupUI {
     self.backgroundColor = [UIColor clearColor];
     [self addSubview:self.leftKeysView];
+    self.leftKeysView.hidden = ![self hasLeftColumn];
     if ([self hasRightColumn]) {
         [self addSubview:self.rightKeysView];
     }
@@ -236,17 +245,27 @@
 
     BOOL withSwitch = _needsInputModeSwitchKey;
     BOOL hasRight = [self hasRightColumn];
+    BOOL hasLeft = [self hasLeftColumn];
 
+    self.leftKeysView.hidden = !hasLeft;
     CGFloat leftHeight = withSwitch ? mainKeysHeight : CGRectGetHeight(self.bounds) - verticalPadding * 2;
     self.leftKeysView.frame = CGRectMake(horizontalPadding, verticalPadding, sideWidth, leftHeight);
     self.leftKeysView.rowHeight = leftHeight / (withSwitch ? 4 : 5);
 
-    CGFloat mainWidth = CGRectGetWidth(self.bounds) - (sideWidth + rowSpace + horizontalPadding) * 2;
-    if (!hasRight) {
-        // 乱序17 没有右侧功能列，把这部分宽度让给主键盘
-        mainWidth += sideWidth + rowSpace;
+    CGFloat mainX;
+    CGFloat mainWidth;
+    if (hasLeft) {
+        mainX = CGRectGetMaxX(self.leftKeysView.frame) + rowSpace;
+        mainWidth = CGRectGetWidth(self.bounds) - (sideWidth + rowSpace + horizontalPadding) * 2;
+        if (!hasRight) {
+            // 乱序17 没有右侧功能列，把这部分宽度让给主键盘
+            mainWidth += sideWidth + rowSpace;
+        }
+    } else {
+        mainX = horizontalPadding;
+        mainWidth = CGRectGetWidth(self.bounds) - horizontalPadding * 2;
     }
-    self.mainKeysView.frame = CGRectMake(CGRectGetMaxX(self.leftKeysView.frame) + rowSpace, verticalPadding, mainWidth, mainKeysHeight);
+    self.mainKeysView.frame = CGRectMake(mainX, verticalPadding, mainWidth, mainKeysHeight);
 
     self.rightKeysView.hidden = !hasRight;
     if (hasRight) {
@@ -377,6 +396,8 @@
     model.fontSize = 18;
     YYIKeyButton *button = [YYIKeyButton buttonWithType:UIButtonTypeCustom];
     button.model = model;
+    button.showTapBubble = self.keyboardBalloonShow;
+    button.longPressTimeout = self.longPressTimeout;
 
     [button.titleLabel setFont:[UIFont systemFontOfSize:20]];
     [button addTarget:self action:@selector(handleKeyButtonClick:) forControlEvents:UIControlEventTouchUpInside];
@@ -612,6 +633,38 @@
 - (void)setDatePredict:(BOOL)datePredict {
     [super setDatePredict:datePredict];
     _engine.datePredict = datePredict;
+}
+
+- (void)setKeyboardBalloonShow:(BOOL)keyboardBalloonShow {
+    BOOL changed = self.keyboardBalloonShow != keyboardBalloonShow;
+    [super setKeyboardBalloonShow:keyboardBalloonShow];
+    if (changed) {
+        [self reloadAllKeys];
+    }
+}
+
+- (void)setLongPressTimeout:(NSInteger)longPressTimeout {
+    NSInteger clamped = MIN(MAX(longPressTimeout, 100), 700);
+    BOOL changed = self.longPressTimeout != clamped;
+    [super setLongPressTimeout:clamped];
+    if (changed) {
+        [self reloadAllKeys];
+    }
+}
+
+- (void)setLx17WithLeftPrefix:(BOOL)lx17WithLeftPrefix {
+    BOOL changed = self.lx17WithLeftPrefix != lx17WithLeftPrefix;
+    [super setLx17WithLeftPrefix:lx17WithLeftPrefix];
+    if (!changed) {
+        return;
+    }
+    _leftKeysView.hidden = ![self hasLeftColumn];
+    if (!CGRectIsEmpty(self.bounds)) {
+        [self updateFrame];
+    } else {
+        [self setNeedsLayout];
+    }
+    [_leftKeysView reloadData];
 }
 
 @end

@@ -108,10 +108,13 @@ static BOOL kNeedsInputModeSwitchKey;
 
 - (NSString *)layoutSettingSignature {
     YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
-    return [NSString stringWithFormat:@"%@-%d-%ld",
+    return [NSString stringWithFormat:@"%@-%d-%ld-%d-%ld-%d",
             setting.doublePinyinSchema ?: @"",
             setting.doublePinyinMnemonic,
-            (long)[YYIKeyboardLocalStorage share].keyboardType];
+            (long)[YYIKeyboardLocalStorage share].keyboardType,
+            setting.keyboardBalloonShow,
+            (long)setting.longPressTimeout,
+            setting.lx17WithLeftPrefix];
 }
 
 static NSString *documentIdentifier = nil;

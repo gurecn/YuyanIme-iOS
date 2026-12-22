@@ -6,216 +6,256 @@
 
 
 #import "YYIInputSettingVC.h"
-
-
-#import "UIColor+YYIColor.h"
 #import "YYIKBSettingModel.h"
 #import "YYILocalStorageManager.h"
+#import "YYIPreviewViews.h"
 
-#import "YYISwitchSettingCell.h"
-#import "YYISettingCell.h"
-
-typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
-    /// 中文联想
-    YYIInputSettingTypeChineseThink,
-    /// 空格联想
-    YYIInputSettingTypeSpaceThink,
-    /// 自动首字母大写
-    YYIInputSettingTypeAutoShift,
-    /// 侯选词显示emoji
-    YYIInputSettingTypeShowEmoji,
-    /// 繁体输入
-    YYIInputSettingTypeTraditional,
-    /// 中英混输
-    YYIInputSettingTypeCnEn,
-    /// 中文联想显示时间
-    YYIInputSettingTypeDate,
-    /// 双拼方案
-    YYIInputSettingTypeDoublePinyinSchema,
-    /// 双拼按键提示
-    YYIInputSettingTypeDoublePinyinMnemonic,
-};
-
-@interface YYIInputSettingModel : NSObject
-@property (nonatomic, copy) NSString *name;
-@property (nonatomic, copy) NSString *detail;
-@property (nonatomic, assign) YYIInputSettingType type;
-@property (nonatomic, assign) BOOL isOn;
-+ (YYIInputSettingModel *)modelWithName:(NSString *)name type:(YYIInputSettingType)type isOn:(BOOL)isOn;
-@end
-
-@interface YYIInputSettingVC ()<UITableViewDataSource, UITableViewDelegate> {
-    NSArray <NSArray *> *_dataArray;
-    NSArray *_sectionTitles;
-    YYIKBSettingModel *_settingModel;
-}
-@property (weak, nonatomic) IBOutlet UITableView *tableView;
-
+@interface YYIInputSettingVC ()
+@property (nonatomic, strong) YYIKBSettingModel *settingModel;
+@property (nonatomic, strong) YYIChineseInputPreviewView *chinesePreview;
+@property (nonatomic, strong) YYIDoublePinyinPreviewView *doublePinyinPreview;
+@property (nonatomic, strong) YYIEmojiInputPreviewView *emojiPreview;
+@property (nonatomic, strong) YYISwitchRowView *traditionalRow;
+@property (nonatomic, strong) YYISwitchRowView *chineseThinkRow;
+@property (nonatomic, strong) YYISwitchRowView *dateRow;
+@property (nonatomic, strong) YYISwitchRowView *spaceThinkRow;
+@property (nonatomic, strong) YYISwitchRowView *cnEnRow;
+@property (nonatomic, strong) YYINavRowView *schemaRow;
+@property (nonatomic, strong) YYISwitchRowView *mnemonicRow;
+@property (nonatomic, strong) YYISwitchRowView *autoShiftRow;
+@property (nonatomic, strong) YYISwitchRowView *showEmojiRow;
 @end
 
 @implementation YYIInputSettingVC
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.navigationController.navigationBar.barTintColor = [UIColor yyi_pageBackgroundColor];
-    _tableView.backgroundColor = [UIColor yyi_pageBackgroundColor];
     self.title = @"输入设置";
-    [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"defaultCell"];
-    [_tableView registerNib:[UINib nibWithNibName:NSStringFromClass([YYISwitchSettingCell class]) bundle:[NSBundle mainBundle]] forCellReuseIdentifier:@"switchCell"];
-    _tableView.rowHeight = 54;
-
-    [self loadData];
-
-}
-
-#pragma mark - Actions
-- (void)loadData {
-    _settingModel = [[YYILocalStorageManager share] inputSetting];
-
-    _dataArray = @[
-        @[
-            [YYIInputSettingModel modelWithName:@"繁体输入" type:YYIInputSettingTypeTraditional isOn:_settingModel.jianFanChange],
-            [YYIInputSettingModel modelWithName:@"中文联想" type:YYIInputSettingTypeChineseThink isOn:_settingModel.chineseThink],
-            [YYIInputSettingModel modelWithName:@"中文联想显示时间" type:YYIInputSettingTypeDate isOn:_settingModel.datePredict],
-            [YYIInputSettingModel modelWithName:@"空格选择联想" type:YYIInputSettingTypeSpaceThink isOn:_settingModel.spaceThink],
-            [YYIInputSettingModel modelWithName:@"中英混输" type:YYIInputSettingTypeCnEn isOn:_settingModel.cnEnInput],
-        ],
-        @[
-            [self doublePinyinSchemaModel],
-            [YYIInputSettingModel modelWithName:@"双拼按键提示" type:YYIInputSettingTypeDoublePinyinMnemonic isOn:_settingModel.doublePinyinMnemonic],
-        ],
-        @[
-            [YYIInputSettingModel modelWithName:@"自动首字母大写" type:YYIInputSettingTypeAutoShift isOn:_settingModel.autoShift],
-        ],
-        @[
-            [YYIInputSettingModel modelWithName:@"候选词中显示Emoji表情" type:YYIInputSettingTypeShowEmoji isOn:_settingModel.showEmoji]
-        ],
-    ];
-
-    _sectionTitles = @[@"中文", @"双拼", @"英文", @"表情"];
-}
-
-- (YYIInputSettingModel *)doublePinyinSchemaModel {
-    YYIInputSettingModel *model = [YYIInputSettingModel modelWithName:@"双拼方案" type:YYIInputSettingTypeDoublePinyinSchema isOn:NO];
-    model.detail = [YYIKBSettingModel doublePinyinDisplayNameForSchema:_settingModel.doublePinyinSchema];
-    return model;
+    self.settingModel = [[YYILocalStorageManager share] inputSetting];
+    [self buildPage];
 }
 
 - (void)saveData {
-    [[YYILocalStorageManager share] saveInputSetting:_settingModel];
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
 }
 
-- (void)settingValueChanged:(YYIInputSettingType)type value:(BOOL)value indexPath:(NSIndexPath *)indexPath {
-    switch (type) {
-        case YYIInputSettingTypeChineseThink:
-            _settingModel.chineseThink = value;
-            _settingModel.spaceThink = _settingModel.chineseThink && _settingModel.spaceThink;
-            for (YYISwitchSettingCell *cell in _tableView.visibleCells) {
-                if ([cell isKindOfClass:[YYISwitchSettingCell class]] && cell.switchButton.tag == YYIInputSettingTypeSpaceThink) {
-                    cell.switchButton.on = _settingModel.spaceThink;
-                    cell.switchButton.enabled = _settingModel.chineseThink;
-                    break;
-                }
-            }
-            break;
-        case YYIInputSettingTypeSpaceThink:
-            _settingModel.spaceThink = value;
-            break;
-        case YYIInputSettingTypeAutoShift:
-            _settingModel.autoShift = value;
-            break;
-        case YYIInputSettingTypeShowEmoji:
-            _settingModel.showEmoji = value;
-            break;
-        case YYIInputSettingTypeTraditional:
-            _settingModel.jianFanChange = value;
-            break;
-        case YYIInputSettingTypeCnEn:
-            _settingModel.cnEnInput = value;
-            break;
-        case YYIInputSettingTypeDate:
-            _settingModel.datePredict = value;
-            break;
-        case YYIInputSettingTypeDoublePinyinMnemonic:
-            _settingModel.doublePinyinMnemonic = value;
-            break;
-        default:
-            break;
-    }
+#pragma mark - Build
 
-    YYIInputSettingModel *model = _dataArray[indexPath.section][indexPath.row];
-    model.isOn = value;
+- (void)buildPage {
+    YYIKBSettingModel *model = self.settingModel;
+    __weak typeof(self) weakSelf = self;
+
+    self.chinesePreview = [[YYIChineseInputPreviewView alloc] initWithFrame:CGRectZero];
+    self.chinesePreview.traditional = model.jianFanChange;
+    self.chinesePreview.association = model.chineseThink;
+    self.chinesePreview.associationDate = model.datePredict;
+    self.chinesePreview.cnEnInput = model.cnEnInput;
+
+    self.traditionalRow = [[YYISwitchRowView alloc] initWithTitle:@"繁体输入"
+                                                         subtitle:nil
+                                                             isOn:model.jianFanChange
+                                                        defaultOn:NO
+                                                         onToggle:^(BOOL isOn) {
+        [weakSelf applyTraditional:isOn];
+    } onReset:^{
+        [weakSelf applyTraditional:NO];
+    }];
+    self.chineseThinkRow = [[YYISwitchRowView alloc] initWithTitle:@"中文联想"
+                                                          subtitle:nil
+                                                              isOn:model.chineseThink
+                                                         defaultOn:YES
+                                                          onToggle:^(BOOL isOn) {
+        [weakSelf applyChineseThink:isOn];
+    } onReset:^{
+        [weakSelf applyChineseThink:YES];
+    }];
+    self.dateRow = [[YYISwitchRowView alloc] initWithTitle:@"中文联想显示时间"
+                                                   subtitle:nil
+                                                       isOn:model.datePredict
+                                                  defaultOn:YES
+                                                   onToggle:^(BOOL isOn) {
+        [weakSelf applyDatePredict:isOn];
+    } onReset:^{
+        [weakSelf applyDatePredict:YES];
+    }];
+    self.spaceThinkRow = [[YYISwitchRowView alloc] initWithTitle:@"空格选择联想"
+                                                         subtitle:nil
+                                                             isOn:model.spaceThink
+                                                        defaultOn:NO
+                                                         onToggle:^(BOOL isOn) {
+        [weakSelf applySpaceThink:isOn];
+    } onReset:^{
+        [weakSelf applySpaceThink:NO];
+    }];
+    self.spaceThinkRow.rowEnabled = model.chineseThink;
+    self.cnEnRow = [[YYISwitchRowView alloc] initWithTitle:@"中英混输"
+                                                   subtitle:nil
+                                                       isOn:model.cnEnInput
+                                                  defaultOn:YES
+                                                   onToggle:^(BOOL isOn) {
+        [weakSelf applyCnEnInput:isOn];
+    } onReset:^{
+        [weakSelf applyCnEnInput:YES];
+    }];
+
+    [self addSectionTitle:@"中文"];
+    [self addPreviewCardWithPreview:self.chinesePreview rows:@[
+        self.traditionalRow,
+        self.chineseThinkRow,
+        self.dateRow,
+        self.spaceThinkRow,
+        self.cnEnRow,
+    ]];
+
+    self.doublePinyinPreview = [[YYIDoublePinyinPreviewView alloc] initWithFrame:CGRectZero];
+    self.doublePinyinPreview.schemaIdentifier = model.doublePinyinSchema;
+    self.doublePinyinPreview.showMnemonic = model.doublePinyinMnemonic;
+
+    self.schemaRow = [[YYINavRowView alloc] initWithTitle:@"双拼方案"
+                                                 subtitle:nil
+                                                    value:[YYIKBSettingModel doublePinyinDisplayNameForSchema:model.doublePinyinSchema]
+                                             showsChevron:YES
+                                                    onTap:^{
+        [weakSelf showDoublePinyinSchemaPicker];
+    }];
+    self.mnemonicRow = [[YYISwitchRowView alloc] initWithTitle:@"双拼按键提示"
+                                                       subtitle:nil
+                                                           isOn:model.doublePinyinMnemonic
+                                                      defaultOn:NO
+                                                       onToggle:^(BOOL isOn) {
+        [weakSelf applyDoublePinyinMnemonic:isOn];
+    } onReset:^{
+        [weakSelf applyDoublePinyinMnemonic:NO];
+    }];
+
+    [self addSectionTitle:@"双拼"];
+    [self addPreviewCardWithPreview:self.doublePinyinPreview rows:@[
+        self.schemaRow,
+        self.mnemonicRow,
+    ]];
+
+    self.autoShiftRow = [[YYISwitchRowView alloc] initWithTitle:@"自动首字母大写"
+                                                        subtitle:nil
+                                                            isOn:model.autoShift
+                                                       defaultOn:NO
+                                                        onToggle:^(BOOL isOn) {
+        [weakSelf applyAutoShift:isOn];
+    } onReset:^{
+        [weakSelf applyAutoShift:NO];
+    }];
+
+    [self addSectionTitle:@"英文"];
+    UIStackView *englishCard = [self addCard];
+    [self addRow:self.autoShiftRow toCard:englishCard];
+
+    self.emojiPreview = [[YYIEmojiInputPreviewView alloc] initWithFrame:CGRectZero];
+    self.emojiPreview.showEmoji = model.showEmoji;
+    self.showEmojiRow = [[YYISwitchRowView alloc] initWithTitle:@"候选词中显示Emoji表情"
+                                                       subtitle:nil
+                                                           isOn:model.showEmoji
+                                                      defaultOn:YES
+                                                       onToggle:^(BOOL isOn) {
+        [weakSelf applyShowEmoji:isOn];
+    } onReset:^{
+        [weakSelf applyShowEmoji:YES];
+    }];
+
+    [self addSectionTitle:@"表情"];
+    [self addPreviewCardWithPreview:self.emojiPreview rows:@[
+        self.showEmojiRow,
+    ]];
+}
+
+#pragma mark - Apply
+
+- (void)applyTraditional:(BOOL)isOn {
+    self.settingModel.jianFanChange = isOn;
+    self.traditionalRow.on = isOn;
     [self saveData];
-
+    self.chinesePreview.traditional = isOn;
+    [self.chinesePreview showScenario:YYIChinesePreviewScenarioShijian];
+    [self activatePreview:self.chinesePreview];
 }
 
-#pragma mark - delegate
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    YYIInputSettingModel *model = _dataArray[indexPath.section][indexPath.row];
+- (void)applyChineseThink:(BOOL)isOn {
+    self.settingModel.chineseThink = isOn;
+    // 关闭中文联想后，空格选择联想无从生效，一并关闭
+    self.settingModel.spaceThink = isOn && self.settingModel.spaceThink;
+    self.chineseThinkRow.on = isOn;
+    self.spaceThinkRow.on = self.settingModel.spaceThink;
+    self.spaceThinkRow.rowEnabled = isOn;
+    [self saveData];
+    self.chinesePreview.association = isOn;
+    [self.chinesePreview showScenario:YYIChinesePreviewScenarioShijian];
+    [self activatePreview:self.chinesePreview];
+}
 
-    if (model.type == YYIInputSettingTypeDoublePinyinSchema) {
-        YYISettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"defaultCell" forIndexPath:indexPath];
-        cell.titleLabel.text = model.name;
-        cell.valueLabel.text = model.detail;
-        return cell;
+- (void)applyDatePredict:(BOOL)isOn {
+    self.settingModel.datePredict = isOn;
+    self.dateRow.on = isOn;
+    [self saveData];
+    self.chinesePreview.associationDate = isOn;
+    [self.chinesePreview showScenario:YYIChinesePreviewScenarioShijian];
+    [self activatePreview:self.chinesePreview];
+}
+
+- (void)applySpaceThink:(BOOL)isOn {
+    if (!self.settingModel.chineseThink) {
+        self.spaceThinkRow.on = self.settingModel.spaceThink;
+        return;
     }
-
-    YYISwitchSettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"switchCell" forIndexPath:indexPath];
-    cell.titleLabel.text = model.name;
-    cell.switchButton.on = model.isOn;
-    cell.switchButton.tag = model.type;
-    if (model.type == YYIInputSettingTypeSpaceThink) {
-        cell.switchButton.enabled = _settingModel.chineseThink;
-    }
-    __weak typeof(self)wSelf = self;
-    cell.switchButtonValueChanged = ^(BOOL isOn, UITableViewCell * _Nonnull cell) {
-        __strong typeof(wSelf)self = wSelf;
-        [self settingValueChanged:model.type value:isOn indexPath:indexPath];
-    };
-    return cell;
+    self.settingModel.spaceThink = isOn;
+    self.spaceThinkRow.on = isOn;
+    [self saveData];
+    [self.chinesePreview showScenario:YYIChinesePreviewScenarioShijian];
+    [self activatePreview:self.chinesePreview];
 }
 
-- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
-    UIView *view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(tableView.frame), 40)];
-    view.backgroundColor = [UIColor yyi_pageBackgroundColor];
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(16, 16, CGRectGetWidth(view.bounds), 16)];
-    label.textColor = [UIColor yyi_detailColor];
-    label.font = [UIFont systemFontOfSize:12];
-    label.text = _sectionTitles[section];
-    [view addSubview:label];
-    return view;
+- (void)applyCnEnInput:(BOOL)isOn {
+    self.settingModel.cnEnInput = isOn;
+    self.cnEnRow.on = isOn;
+    [self saveData];
+    self.chinesePreview.cnEnInput = isOn;
+    [self.chinesePreview showScenario:YYIChinesePreviewScenarioHell];
+    [self activatePreview:self.chinesePreview];
 }
 
-- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 40;
+- (void)applyDoublePinyinMnemonic:(BOOL)isOn {
+    self.settingModel.doublePinyinMnemonic = isOn;
+    self.mnemonicRow.on = isOn;
+    [self saveData];
+    self.doublePinyinPreview.showMnemonic = isOn;
+    [self activatePreview:self.doublePinyinPreview];
 }
 
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return _dataArray.count;
+- (void)applyAutoShift:(BOOL)isOn {
+    self.settingModel.autoShift = isOn;
+    self.autoShiftRow.on = isOn;
+    [self saveData];
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return _dataArray[section].count;
+- (void)applyShowEmoji:(BOOL)isOn {
+    self.settingModel.showEmoji = isOn;
+    self.showEmojiRow.on = isOn;
+    [self saveData];
+    self.emojiPreview.showEmoji = isOn;
+    [self activatePreview:self.emojiPreview];
 }
 
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    YYIInputSettingModel *model = _dataArray[indexPath.section][indexPath.row];
-    if (model.type == YYIInputSettingTypeDoublePinyinSchema) {
-        [self showDoublePinyinSchemaPicker];
-    }
-}
+#pragma mark - Double Pinyin Schema
 
 - (void)showDoublePinyinSchemaPicker {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"双拼方案" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
     for (NSString *schema in [YYIKBSettingModel doublePinyinSchemaIdentifiers]) {
         NSString *name = [YYIKBSettingModel doublePinyinDisplayNameForSchema:schema];
-        BOOL selected = [schema isEqualToString:_settingModel.doublePinyinSchema];
+        BOOL selected = [schema isEqualToString:self.settingModel.doublePinyinSchema];
         NSString *title = selected ? [NSString stringWithFormat:@"✓ %@", name] : name;
         [alert addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-            self->_settingModel.doublePinyinSchema = schema;
+            self.settingModel.doublePinyinSchema = schema;
             [self saveData];
-            [self loadData];
-            [self.tableView reloadData];
+            self.schemaRow.value = name;
+            self.doublePinyinPreview.schemaIdentifier = schema;
+            [self activatePreview:self.doublePinyinPreview];
         }]];
     }
     [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
@@ -225,17 +265,6 @@ typedef NS_ENUM (NSUInteger, YYIInputSettingType) {
         alert.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 1, 1);
     }
     [self presentViewController:alert animated:YES completion:nil];
-}
-
-@end
-
-@implementation YYIInputSettingModel
-+ (YYIInputSettingModel *)modelWithName:(NSString *)name type:(YYIInputSettingType)type isOn:(BOOL)isOn {
-    YYIInputSettingModel *model = [YYIInputSettingModel new];
-    model.name = name;
-    model.type = type;
-    model.isOn = isOn;
-    return model;
 }
 
 @end

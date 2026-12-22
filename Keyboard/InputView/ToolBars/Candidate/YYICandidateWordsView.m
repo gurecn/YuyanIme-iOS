@@ -44,6 +44,7 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 #pragma mark - UIs
 - (void)setupUI {
     [super setupUI];
+    _showPinyin = YES;
     _fontSize = [YYILocalStorageManager share].candidateFontSize;
     UICollectionViewFlowLayout *layout = (UICollectionViewFlowLayout *)_collectionView.collectionViewLayout;
     layout.scrollDirection = UICollectionViewScrollDirectionHorizontal;
@@ -136,6 +137,7 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
     } else {
         _expandView = [YYICandidateWordsExpandView showInView:self words:_words pinyins:_pinyin];
         _expandView.delegate = _delegate;
+        _expandView.showPinyin = self.showPinyin;
 
         [self.delegate candidateWordsView:self shouldExpand:YES];
 
@@ -220,6 +222,14 @@ static NSString *KCandidateWordCellIdentifier = @"KCandidateWordCellIdentifier";
 - (void)setPinyin:(NSArray<NSString *> *)pinyin {
     _pinyin = [pinyin copy];
     _expandView.pinyins = _pinyin;
+}
+
+- (void)setShowPinyin:(BOOL)showPinyin {
+    if (_showPinyin == showPinyin) {
+        return;
+    }
+    _showPinyin = showPinyin;
+    _expandView.showPinyin = showPinyin;
 }
 
 - (void)setButtonContainerAtStart:(BOOL)atStart {

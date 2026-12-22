@@ -54,6 +54,7 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 
 - (void)setupUI {
     [super setupUI];
+    _showPinyin = YES;
     _fontSize = [YYILocalStorageManager share].candidateFontSize;
     _resetButton.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
     _backButton.titleLabel.font = [UIFont systemFontOfSize:_fontSize];
@@ -329,8 +330,23 @@ static NSString *kCandidateWordDeleteTimer = @"kCandidateWordDeleteTimer";
 
 - (void)setPinyins:(NSArray<NSString *> *)pinyins {
     _pinyins = [pinyins copy];
-    _leftConstraint.constant = _pinyins.count == 0 ? 0 : 64;
+    [self updateLeftColumn];
+}
+
+- (void)setShowPinyin:(BOOL)showPinyin {
+    if (_showPinyin == showPinyin) {
+        return;
+    }
+    _showPinyin = showPinyin;
+    [self updateLeftColumn];
+}
+
+- (void)updateLeftColumn {
+    BOOL visible = _showPinyin && _pinyins.count > 0;
+    _leftConstraint.constant = visible ? 64 : 0;
+    _leftView.hidden = !visible;
     [_leftView reloadData];
+    [self setNeedsLayout];
 }
 
 #pragma mark - Helper

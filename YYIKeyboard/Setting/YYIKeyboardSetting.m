@@ -8,29 +8,20 @@
 #import <math.h>
 #import "YYILocalStorageManager.h"
 #import "YYIKBSettingModel.h"
-#import "YYISlider.h"
-#import "UIColor+YYIColor.h"
-#import "../../Keyboard/KeyboardViews/YYIKeyboardFeedbackManager.h"
+#import "YYIPreviewViews.h"
 
-@interface YYIKeyboardSetting (){
-    NSArray *_fontSizeArray;
-    NSArray *_fontSizeTitleArray;
-    NSArray *_vibrationTitleArray;
-    NSInteger _lastPreviewVibrationLevel;
-}
-@property (weak, nonatomic) IBOutlet UISwitch *volumeSwitchButton;
-@property (weak, nonatomic) IBOutlet UISlider *volumeSlider;
-@property (weak, nonatomic) IBOutlet UISwitch *vibrationSwitchButton;
-@property (weak, nonatomic) IBOutlet UISlider *vibrationSlider;
-@property (nonatomic, strong) NSArray<UILabel *> *vibrationTickLabels;
-@property (weak, nonatomic) IBOutlet YYISlider *fontSizeSlider;
-@property (weak, nonatomic) IBOutlet UILabel *exampleLabel;
-@property (weak, nonatomic) IBOutlet NSLayoutConstraint *cursorCenterX;
-@property (weak, nonatomic) IBOutlet UILabel *fontSizeLabel;
-@property (weak, nonatomic) IBOutlet UISwitch *cursorSwitchButton;
-@property (weak, nonatomic) IBOutlet UISlider *cursorSpeedSlider;
-@property (weak, nonatomic) IBOutlet UILabel *cursorSpeedLabel;
-
+@interface YYIKeyboardSetting ()
+@property (nonatomic, strong) NSArray<NSNumber *> *fontSizeArray;
+@property (nonatomic, strong) YYIKBSettingModel *settingModel;
+@property (nonatomic, strong) YYICandidatePreviewView *candidatePreview;
+@property (nonatomic, strong) YYIKeyPressPreviewView *keyPreview;
+@property (nonatomic, strong) YYISwitchRowView *balloonRow;
+@property (nonatomic, strong) YYISliderRowView *longPressRow;
+@property (nonatomic, strong) YYIInputAssistPreviewView *assistPreview;
+@property (nonatomic, strong) YYISwitchRowView *spaceSwipeRow;
+@property (nonatomic, strong) YYISliderRowView *swipeSpeedRow;
+@property (nonatomic, strong) YYILx17LayoutPreviewView *layoutPreview;
+@property (nonatomic, strong) YYISwitchRowView *lx17PrefixRow;
 @end
 
 @implementation YYIKeyboardSetting
@@ -38,207 +29,205 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"键盘设置";
-    [YYIKeyboardFeedbackManager share].enable = YES;
-    _volumeSwitchButton.on = [YYILocalStorageManager share].keyPressSoundEnable;
-    _volumeSwitchButton.onTintColor = [UIColor yyi_accentColor];
-    [_volumeSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
-    [_volumeSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
-    [_volumeSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
-    _volumeSlider.minimumValue = 0;
-    _volumeSlider.maximumValue = 100;
-    _volumeSlider.value = [YYILocalStorageManager share].keyPressSoundLevel;
-    _volumeSlider.enabled = _volumeSwitchButton.isOn;
-    [_volumeSlider addTarget:self action:@selector(volumeSliderTouchUp:) forControlEvents:UIControlEventTouchUpInside];
+    self.fontSizeArray = @[@18, @21, @24, @30, @40];
+    self.settingModel = [[YYILocalStorageManager share] inputSetting];
+    [self buildPage];
+}
 
-    _vibrationTitleArray = @[@"跟随系统", @"弱", @"较弱", @"适中", @"较强", @"强"];
-    _vibrationSwitchButton.on = [YYILocalStorageManager share].keyPressVibrationEnable;
-    _vibrationSwitchButton.onTintColor = [UIColor yyi_accentColor];
-    _vibrationSlider.minimumValue = 1;
-    _vibrationSlider.maximumValue = 6;
-    [_vibrationSlider setThumbImage:[UIImage imageNamed:@"yyi_slider_thumb_white"] forState:UIControlStateNormal];
-    [_vibrationSlider setMinimumTrackImage:[UIImage imageNamed:@"yyi_slider_blue"] forState:UIControlStateNormal];
-    [_vibrationSlider setMaximumTrackImage:[UIImage imageNamed:@"yyi_slider_gary"] forState:UIControlStateNormal];
-    NSInteger vibrationLevel = [YYILocalStorageManager share].keyPressVibrationLevel;
-    _vibrationSlider.value = vibrationLevel;
-    _vibrationSlider.enabled = _vibrationSwitchButton.isOn;
-    _lastPreviewVibrationLevel = vibrationLevel;
-    [_vibrationSlider addTarget:self action:@selector(vibrationSliderTouchUp:) forControlEvents:UIControlEventTouchUpInside | UIControlEventTouchUpOutside];
-    [self setupVibrationTickLabels];
+#pragma mark - Build
 
-    _fontSizeArray = @[@18, @21, @24, @30, @40];
-    _fontSizeTitleArray = @[@"小", @"偏小", @"标准", @"偏大", @"大"];
-    
-    NSInteger fontSize = [YYILocalStorageManager share].candidateFontSize;
-    _exampleLabel.font = [UIFont systemFontOfSize:fontSize];
+- (void)buildPage {
+    __weak typeof(self) weakSelf = self;
+    YYIKBSettingModel *model = self.settingModel;
+
+    NSArray<NSString *> *fontSizeTitles = @[@"小", @"偏小", @"标准", @"偏大", @"大"];
+    CGFloat fontSize = [YYILocalStorageManager share].candidateFontSize;
+    NSInteger fontSizeIndex = [self.fontSizeArray indexOfObject:@((NSInteger)fontSize)];
     // 旧版本存下的字号可能不在新档位里，控件就近显示，不改写存储值，重新选档后才保存
-    NSInteger fontSizeIndex = [_fontSizeArray indexOfObject:@(fontSize)];
     if (fontSizeIndex == NSNotFound) {
         fontSizeIndex = 0;
-        for (NSInteger i = 1; i < (NSInteger)_fontSizeArray.count; i++) {
-            if (fabs([_fontSizeArray[i] doubleValue] - fontSize) <
-                fabs([_fontSizeArray[fontSizeIndex] doubleValue] - fontSize)) {
+        for (NSInteger i = 1; i < (NSInteger)self.fontSizeArray.count; i++) {
+            if (fabs([self.fontSizeArray[i] doubleValue] - fontSize) <
+                fabs([self.fontSizeArray[fontSizeIndex] doubleValue] - fontSize)) {
                 fontSizeIndex = i;
             }
         }
     }
-    _fontSizeSlider.value = fontSizeIndex;
-    _fontSizeSlider.minimumTrackTintColor = [UIColor yyi_accentColor];
-    _fontSizeSlider.maximumTrackTintColor = [UIColor yyi_trackColor];
-    __weak typeof(self)wSelf = self;
-    _fontSizeSlider.valueDidChanged = ^(NSInteger value) {
-        [wSelf fontSizeSliderValueChanged:value];
-    };
-    _fontSizeLabel.text = _fontSizeTitleArray[_fontSizeSlider.value];
-    [self setupCursorSettings];
+
+    self.candidatePreview = [[YYICandidatePreviewView alloc] initWithFrame:CGRectZero];
+    self.candidatePreview.candidateSizeDp = fontSize;
+    YYIChipsRowView *chipsRow = [[YYIChipsRowView alloc] initWithTitle:@"候选词大小"
+                                                             subtitle:nil
+                                                              options:fontSizeTitles
+                                                        selectedIndex:fontSizeIndex
+                                                             onChange:^(NSInteger index) {
+        [weakSelf applyCandidateFontSizeIndex:index];
+    }];
+
+    [self addSectionTitle:@"候选词"];
+    [self addPreviewCardWithPreview:self.candidatePreview rows:@[
+        chipsRow,
+    ]];
+
+    self.keyPreview = [[YYIKeyPressPreviewView alloc] initWithFrame:CGRectZero];
+    self.keyPreview.balloonShow = model.keyboardBalloonShow;
+    self.keyPreview.longPressTimeout = model.longPressTimeout;
+
+    self.balloonRow = [[YYISwitchRowView alloc] initWithTitle:@"按键气泡"
+                                                     subtitle:nil
+                                                         isOn:model.keyboardBalloonShow
+                                                    defaultOn:NO
+                                                     onToggle:^(BOOL isOn) {
+        [weakSelf applyKeyboardBalloonShow:isOn];
+    } onReset:^{
+        [weakSelf applyKeyboardBalloonShow:NO];
+    }];
+    self.longPressRow = [[YYISliderRowView alloc] initWithTitle:@"按键长按灵敏度"
+                                                       minimum:100
+                                                       maximum:700
+                                                          step:50
+                                                          unit:@" 毫秒"
+                                                  defaultValue:@400
+                                                    tickLabels:nil
+                                                         value:model.longPressTimeout
+                                                onPreviewStart:^{
+        [weakSelf.keyPreview showScenario:YYIKeyPressPreviewScenarioLongPress];
+        [weakSelf activatePreview:weakSelf.keyPreview];
+    } onPreviewValue:^(NSInteger value) {
+        weakSelf.keyPreview.longPressTimeout = value;
+    } onCommit:^(NSInteger value) {
+        [weakSelf commitLongPressTimeout:value];
+    } onReset:^{
+        [weakSelf resetLongPressTimeout];
+    }];
+
+    [self addSectionTitle:@"按键"];
+    [self addPreviewCardWithPreview:self.keyPreview rows:@[
+        self.balloonRow,
+        self.longPressRow,
+    ]];
+
+    NSInteger speed = model.spaceSwipeMoveCursorSpeed > 0 ? model.spaceSwipeMoveCursorSpeed : 10;
+    speed = MIN(MAX(speed, 1), 50);
+
+    self.assistPreview = [[YYIInputAssistPreviewView alloc] initWithFrame:CGRectZero];
+    self.assistPreview.spaceSwipeEnabled = model.spaceSwipeMoveCursor;
+    self.assistPreview.swipeSpeed = speed;
+
+    self.spaceSwipeRow = [[YYISwitchRowView alloc] initWithTitle:@"滑动空格键移动光标"
+                                                        subtitle:nil
+                                                            isOn:model.spaceSwipeMoveCursor
+                                                       defaultOn:YES
+                                                        onToggle:^(BOOL isOn) {
+        [weakSelf applySpaceSwipeMoveCursor:isOn];
+    } onReset:^{
+        [weakSelf applySpaceSwipeMoveCursor:YES];
+    }];
+    self.swipeSpeedRow = [[YYISliderRowView alloc] initWithTitle:@"触发移动光标所需距离"
+                                                        minimum:1
+                                                        maximum:50
+                                                           step:1
+                                                           unit:@" pt"
+                                                   defaultValue:@10
+                                                     tickLabels:nil
+                                                          value:speed
+                                                 onPreviewStart:^{
+        [weakSelf activatePreview:weakSelf.assistPreview];
+    } onPreviewValue:^(NSInteger value) {
+        weakSelf.assistPreview.swipeSpeed = value;
+    } onCommit:^(NSInteger value) {
+        [weakSelf commitSwipeSpeed:value];
+    } onReset:^{
+        [weakSelf resetSwipeSpeed];
+    }];
+    self.swipeSpeedRow.rowEnabled = model.spaceSwipeMoveCursor;
+
+    [self addSectionTitle:@"输入辅助"];
+    [self addPreviewCardWithPreview:self.assistPreview rows:@[
+        self.spaceSwipeRow,
+        self.swipeSpeedRow,
+    ]];
+
+    self.layoutPreview = [[YYILx17LayoutPreviewView alloc] initWithFrame:CGRectZero];
+    self.layoutPreview.leftPrefix = model.lx17WithLeftPrefix;
+
+    self.lx17PrefixRow = [[YYISwitchRowView alloc] initWithTitle:@"乱序17键盘显示拼音选择"
+                                                        subtitle:nil
+                                                            isOn:model.lx17WithLeftPrefix
+                                                       defaultOn:YES
+                                                        onToggle:^(BOOL isOn) {
+        [weakSelf applyLx17WithLeftPrefix:isOn];
+    } onReset:^{
+        [weakSelf applyLx17WithLeftPrefix:YES];
+    }];
+
+    [self addSectionTitle:@"键盘布局"];
+    [self addPreviewCardWithPreview:self.layoutPreview rows:@[
+        self.lx17PrefixRow,
+    ]];
 }
 
-- (void)viewDidLayoutSubviews {
-    [super viewDidLayoutSubviews];
-    [self layoutVibrationTickLabels];
-}
+#pragma mark - Apply
 
-- (void)setupVibrationTickLabels {
-    UIView *container = _vibrationSlider.superview;
-    if (!container) return;
-    NSMutableArray<UILabel *> *tickLabels = [NSMutableArray arrayWithCapacity:_vibrationTitleArray.count];
-    for (NSString *title in _vibrationTitleArray) {
-        UILabel *label = [[UILabel alloc] initWithFrame:CGRectZero];
-        label.text = title;
-        label.font = [UIFont systemFontOfSize:13];
-        label.textColor = [UIColor yyi_detailColor];
-        label.textAlignment = NSTextAlignmentCenter;
-        label.userInteractionEnabled = NO;
-        [container addSubview:label];
-        [tickLabels addObject:label];
+- (void)applyCandidateFontSizeIndex:(NSInteger)index {
+    if (index < 0 || index >= (NSInteger)self.fontSizeArray.count) {
+        return;
     }
-    _vibrationTickLabels = tickLabels;
-    [self layoutVibrationTickLabels];
+    CGFloat size = [self.fontSizeArray[index] doubleValue];
+    [YYILocalStorageManager share].candidateFontSize = size;
+    self.candidatePreview.candidateSizeDp = size;
+    [self activatePreview:self.candidatePreview];
 }
 
-- (void)layoutVibrationTickLabels {
-    if (_vibrationTickLabels.count == 0) return;
-    UIView *container = _vibrationSlider.superview;
-    if (!container) return;
-    CGRect trackRect = [_vibrationSlider trackRectForBounds:_vibrationSlider.bounds];
-    CGFloat minX = 16.0;
-    CGFloat maxX = CGRectGetWidth(container.bounds) - 16.0;
-    CGFloat labelTop = CGRectGetMaxY(_vibrationSlider.frame) + 2.0;
-    for (NSInteger i = 0; i < (NSInteger)_vibrationTickLabels.count; i++) {
-        UILabel *label = _vibrationTickLabels[i];
-        CGRect thumbRect = [_vibrationSlider thumbRectForBounds:_vibrationSlider.bounds trackRect:trackRect value:(float)(i + 1)];
-        CGPoint center = [_vibrationSlider convertPoint:CGPointMake(CGRectGetMidX(thumbRect), 0) toView:container];
-        [label sizeToFit];
-        CGFloat width = CGRectGetWidth(label.bounds);
-        CGFloat centerX = center.x;
-        if (width <= maxX - minX) {
-            centerX = MIN(MAX(centerX, minX + width / 2.0), maxX - width / 2.0);
-        }
-        label.frame = CGRectMake(centerX - width / 2.0, labelTop, width, CGRectGetHeight(label.bounds));
-    }
+- (void)applySpaceSwipeMoveCursor:(BOOL)isOn {
+    self.settingModel.spaceSwipeMoveCursor = isOn;
+    self.spaceSwipeRow.on = isOn;
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    self.swipeSpeedRow.rowEnabled = isOn;
+    self.assistPreview.spaceSwipeEnabled = isOn;
+    [self activatePreview:self.assistPreview];
 }
 
-- (void)setupCursorSettings {
-    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
-    _cursorSwitchButton.on = setting.spaceSwipeMoveCursor;
-    _cursorSwitchButton.onTintColor = [UIColor yyi_accentColor];
-    _cursorSpeedSlider.minimumValue = 1;
-    _cursorSpeedSlider.maximumValue = 50;
-    NSInteger speed = setting.spaceSwipeMoveCursorSpeed > 0 ? setting.spaceSwipeMoveCursorSpeed : 10;
-    _cursorSpeedSlider.value = speed;
-    _cursorSpeedSlider.minimumTrackTintColor = [UIColor yyi_accentColor];
-    _cursorSpeedSlider.maximumTrackTintColor = [UIColor yyi_trackColor];
-    _cursorSpeedSlider.enabled = _cursorSwitchButton.isOn;
-    _cursorSpeedLabel.text = [NSString stringWithFormat:@"%ld", (long)speed];
+- (void)commitSwipeSpeed:(NSInteger)value {
+    NSInteger speed = MIN(MAX(value, 1), 50);
+    self.settingModel.spaceSwipeMoveCursorSpeed = speed;
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    self.assistPreview.swipeSpeed = speed;
 }
 
-
-- (void)updateViewConstraints {
-    [super updateViewConstraints];
-    [self.fontSizeSlider layoutIfNeeded];
-    _cursorCenterX.constant = CGRectGetWidth(_fontSizeSlider.bounds) / _fontSizeSlider.count * _fontSizeSlider.value;
-}
-- (IBAction)volumeSwitchValueChanged:(id)sender {
-    [YYILocalStorageManager share].keyPressSoundEnable = _volumeSwitchButton.isOn;
-    _volumeSlider.enabled = _volumeSwitchButton.isOn;
-    if (_volumeSwitchButton.isOn) {
-        [[YYIKeyboardFeedbackManager share] playEffect:YYIKeySoundEffectStandard];
-    }
+- (void)resetSwipeSpeed {
+    [self commitSwipeSpeed:10];
+    [self activatePreview:self.assistPreview];
 }
 
-- (IBAction)volumeSliderValueChanged:(id)sender {
-    NSInteger volume = (NSInteger)lroundf(_volumeSlider.value);
-    volume = MIN(MAX(volume, 0), 100);
-    [YYILocalStorageManager share].keyPressSoundLevel = volume;
-    if (!_volumeSlider.isTracking) {
-        _volumeSlider.value = volume;
-    }
+- (void)applyKeyboardBalloonShow:(BOOL)isOn {
+    self.settingModel.keyboardBalloonShow = isOn;
+    self.balloonRow.on = isOn;
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    self.keyPreview.balloonShow = isOn;
+    [self.keyPreview showScenario:YYIKeyPressPreviewScenarioTap];
+    [self activatePreview:self.keyPreview];
 }
 
-- (void)volumeSliderTouchUp:(id)sender {
-    if (_volumeSwitchButton.isOn) {
-        [[YYIKeyboardFeedbackManager share] playEffect:YYIKeySoundEffectStandard];
-    }
+- (void)commitLongPressTimeout:(NSInteger)value {
+    NSInteger timeout = MIN(MAX(value, 100), 700);
+    self.settingModel.longPressTimeout = timeout;
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    self.keyPreview.longPressTimeout = timeout;
 }
 
-- (IBAction)vibrationSwitchValueChanged:(id)sender {
-    [YYILocalStorageManager share].keyPressVibrationEnable = _vibrationSwitchButton.isOn;
-    _vibrationSlider.enabled = _vibrationSwitchButton.isOn;
-    if (_vibrationSwitchButton.isOn) {
-        [[YYIKeyboardFeedbackManager share] vibrate];
-    }
+- (void)resetLongPressTimeout {
+    [self commitLongPressTimeout:400];
+    [self.keyPreview showScenario:YYIKeyPressPreviewScenarioLongPress];
+    [self activatePreview:self.keyPreview];
 }
 
-- (IBAction)vibrationSliderValueChanged:(id)sender {
-    NSInteger level = (NSInteger)lroundf(_vibrationSlider.value);
-    level = MIN(MAX(level, 1), 6);
-    _vibrationSlider.value = level;
-    [YYILocalStorageManager share].keyPressVibrationLevel = level;
+- (void)applyLx17WithLeftPrefix:(BOOL)isOn {
+    self.settingModel.lx17WithLeftPrefix = isOn;
+    self.lx17PrefixRow.on = isOn;
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    self.layoutPreview.leftPrefix = isOn;
+    [self activatePreview:self.layoutPreview];
 }
-
-- (void)vibrationSliderTouchUp:(id)sender {
-    NSInteger level = [YYILocalStorageManager share].keyPressVibrationLevel;
-    if (level != _lastPreviewVibrationLevel) {
-        _lastPreviewVibrationLevel = level;
-        [[YYIKeyboardFeedbackManager share] vibrate];
-    }
-}
-
-- (IBAction)cursorSwitchValueChanged:(id)sender {
-    YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
-    setting.spaceSwipeMoveCursor = _cursorSwitchButton.isOn;
-    [[YYILocalStorageManager share] saveInputSetting:setting];
-    _cursorSpeedSlider.enabled = _cursorSwitchButton.isOn;
-}
-
-- (IBAction)cursorSpeedSliderValueChanged:(id)sender {
-    NSInteger speed = (NSInteger)lroundf(_cursorSpeedSlider.value);
-    _cursorSpeedLabel.text = [NSString stringWithFormat:@"%ld", (long)speed];
-    if (!_cursorSpeedSlider.isTracking) {
-        _cursorSpeedSlider.value = speed;
-        YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
-        setting.spaceSwipeMoveCursorSpeed = speed;
-        [[YYILocalStorageManager share] saveInputSetting:setting];
-    }
-}
-
-- (void)fontSizeSliderValueChanged:(NSInteger)value {
-    if (value < _fontSizeArray.count) {
-        [YYILocalStorageManager share].candidateFontSize = [_fontSizeArray[value] floatValue];
-        _exampleLabel.font = [UIFont systemFontOfSize:[YYILocalStorageManager share].candidateFontSize];
-        
-        _cursorCenterX.constant = CGRectGetWidth(_fontSizeSlider.bounds) / _fontSizeSlider.count * _fontSizeSlider.value;
-        _fontSizeLabel.text = _fontSizeTitleArray[_fontSizeSlider.value];
-    }
-}
-
-/*
- #pragma mark - Navigation
-
-   // In a storyboard-based application, you will often want to do a little preparation before navigation
-   - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-   }
- */
 
 @end
