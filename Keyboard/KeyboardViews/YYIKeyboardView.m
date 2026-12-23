@@ -12,14 +12,28 @@
 #import "YYISymbolKeyboardView.h"
 
 @implementation YYIKeyboardView
-- (instancetype)init {
-    self = [super initWithFrame:CGRectZero];
+// 不能在基类实现 -init 后直接调用 [super initWithFrame:]：数字 / 符号键盘的初始化在
+// initWithFrame: 里，两者用 [new] 创建时会被基类 -init 截断导致 initData 不执行。
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
     if (self) {
-        _keyboardBalloonShow = NO;
-        _longPressTimeout = 400;
-        _lx17WithLeftPrefix = YES;
+        [self applyDefaultSettings];
     }
     return self;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder {
+    self = [super initWithCoder:coder];
+    if (self) {
+        [self applyDefaultSettings];
+    }
+    return self;
+}
+
+- (void)applyDefaultSettings {
+    _keyboardBalloonShow = NO;
+    _longPressTimeout = 400;
+    _lx17WithLeftPrefix = YES;
 }
 
 - (void)setLongPressTimeout:(NSInteger)longPressTimeout {
