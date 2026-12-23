@@ -58,9 +58,9 @@
       allowLocationSimulation = "YES"
       launchAutomaticallySubstyle = "2">
       <RemoteRunnable
-         runnableDebuggingMode = "1"
-         BundleIdentifier = "com.apple.mobilenotes"
-         RemotePath = "/var/containers/Bundle/Application/00A592EE-A732-4039-93C6-E69E0DF4B214/MobileNotes.app">
+         runnableDebuggingMode = "0"
+         BundleIdentifier = "com.yuyan.pinyin"
+         RemotePath = "/var/containers/Bundle/Application/56E10CAD-8FC2-449E-87B5-474C8EB91DBA/YYIKeyboard.app">
       </RemoteRunnable>
       <MacroExpansion>
          <BuildableReference
@@ -78,6 +78,7 @@
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
       debugDocumentVersioning = "YES"
+      askForAppToLaunch = "Yes"
       launchAutomaticallySubstyle = "2">
       <BuildableProductRunnable
          runnableDebuggingMode = "0">

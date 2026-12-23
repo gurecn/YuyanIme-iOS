@@ -26,5 +26,8 @@
 - (void)reset;
 /// 同步系统剪贴板（后台轮询与打开剪贴板面板时调用）；返回本次是否尝试读取系统剪贴板
 - (BOOL)syncPasteboardIfNeeded;
+/// 是否还有键盘真的在屏（视图已加载、挂在 window 上且所在场景处于前台活跃）；
+/// controller 传自己要排除它，键盘收起时才能判断「本进程没别人在屏了」
+- (BOOL)hasVisibleKeyboardExcluding:(id)controller;
 @end
 

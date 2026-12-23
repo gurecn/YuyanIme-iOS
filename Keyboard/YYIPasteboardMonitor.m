@@ -5,6 +5,7 @@
 //
 
 #import "YYIPasteboardMonitor.h"
+#import <UIKit/UIKit.h>
 #import "YYITimerManager.h"
 #import "YYIKeyboardViewController.h"
 #import "YYIPrivacyManager.h"
@@ -38,7 +39,13 @@ static YYIPasteboardMonitor *pasteboardMonitor;
     [[YYITimerManager sharedInstance] scheduledTimerWithName:kYYIPasteboardMonitorTimer timeInterval:0.5 queue:nil repeats:YES action:^{
         dispatch_async(dispatch_get_main_queue(), ^{
             __strong typeof(self) self = weakSelf;
+            if (!self) return;
             [self cleanupDetachedDelegates];
+            // 键盘不在屏或锁屏/退后台时不读：扩展不可见时剪贴板服务拒绝访问，
+            // 每 tick 只会刷一条 PBErrorDomain Code=10，读不到任何内容
+            if (![self hasVisibleKeyboardExcluding:nil]) {
+                return;
+            }
             [self syncPasteboardIfNeeded];
         });
     }];
@@ -61,21 +68,46 @@ static YYIPasteboardMonitor *pasteboardMonitor;
         return;
     }
     //释放不再前台的界面
-    NSHashTable * table = [NSHashTable weakObjectsHashTable];
+    NSMutableArray *detached = [NSMutableArray array];
     for (YYIKeyboardViewController *delegate in self.delegates.objectEnumerator) {
         if (delegate.nextResponder == nil) {
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [delegate freeSubviews];
-                [table addObject:delegate];
-            });
+            [detached addObject:delegate];
         }
     }
-    for (YYIKeyboardViewController *delegate in table.objectEnumerator) {
-        if ([self.delegates containsObject:delegate]) {
-            [self.delegates removeObject:delegate];
-        }
+    if (detached.count == 0) {
+        return;
     }
-    [table removeAllObjects];
+    // 摘除必须同步做完：原本塞进 dispatch_async 再遍历新表，表永远为空，delegate 从未被移除，
+    // 「有没有键盘在屏」的判据会一直看到已离开的旧 controller；freeSubviews 留在异步块里
+    for (YYIKeyboardViewController *delegate in detached) {
+        [self.delegates removeObject:delegate];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [delegate freeSubviews];
+        });
+    }
+}
+
+- (BOOL)hasVisibleKeyboardExcluding:(id)controller {
+    for (id<YYIPasteboardMonitorDelegate> delegate in self.delegates.objectEnumerator) {
+        if (delegate == controller || ![delegate isKindOfClass:[UIViewController class]]) {
+            continue;
+        }
+        UIViewController *viewController = (UIViewController *)delegate;
+        if (!viewController.isViewLoaded) {
+            continue;
+        }
+        UIWindow *window = viewController.view.window;
+        if (!window) {
+            continue;
+        }
+        UIWindowScene *scene = window.windowScene;
+        if (scene && scene.activationState != UISceneActivationStateForegroundActive) {
+            // 锁屏 / 退后台 / 场景失活期间剪贴板服务不可用
+            continue;
+        }
+        return YES;
+    }
+    return NO;
 }
 
 - (BOOL)syncPasteboardIfNeeded {

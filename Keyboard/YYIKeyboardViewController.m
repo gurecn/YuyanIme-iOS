@@ -89,9 +89,22 @@ static BOOL kNeedsInputModeSwitchKey;
     [_inputContentView exitKeyboardAdjustMode];
 }
 
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    // 键盘不在屏时停表；本进程还有别的键盘在屏时不能替它关
+    if (![[YYIPasteboardMonitor share] hasVisibleKeyboardExcluding:self]) {
+        [[YYIPasteboardMonitor share] stop];
+    }
+}
+
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     [_inputContentView collapseOneHandedControls];
+    // 与 viewDidDisappear: 的停表配对；无「允许完全访问」时本来就不轮询
+    if (self.hasFullAccess) {
+        [[YYIPasteboardMonitor share] start];
+        [[YYIPasteboardMonitor share] addDelegate:self];
+    }
     [[YYILocalStorageManager share] reloadUserDefaults];
     if ([YYIPrivacyManager hasPendingCleanup]) {
         [self setupRimeWithPrivacy];
