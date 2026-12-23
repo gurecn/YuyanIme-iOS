@@ -65,6 +65,11 @@ extern NSString *const YYIKeyboardKeyTouchBeganNotification;
 - (void)enterKeyboardAdjustMode;
 - (void)exitKeyboardAdjustMode;
 
+/// 工具栏菜单定制编辑态开关
+- (void)setToolBarMenuEditMode:(BOOL)editMode;
+/// 工具栏项目增删或排序后，同步刷新工具栏与设置面板
+- (void)reloadMenuCustomState;
+
 /// 单手模式开关（固定态使用独立几何配置）
 - (void)setOneHandedEnabled:(BOOL)enabled;
 /// 收起单手悬浮按钮

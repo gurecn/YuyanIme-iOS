@@ -17,6 +17,7 @@
 #import "YYIGroupFileManager.h"
 #import "YYIPhraseStore.h"
 #import "YYIInputView+Keyboard.h"
+#import "YYIKeyboardSettingViewController.h"
 #import "YYIKeyboardFeedbackManager.h"
 #import "YYINumKeyboardView.h"
 #import "UIScrollView+YYIScrollEdgeEffect.h"
@@ -473,6 +474,24 @@ static NSString *documentIdentifier = nil;
         case YYIKeyboardOperationOneHanded: {
             [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
             [_inputContentView setOneHandedEnabled:![YYIKeyboardLocalStorage share].isOneHandedEnabled];
+            break;
+        }
+        case YYIKeyboardOperationCustom: {
+            YYIKeyboardSettingViewController *settingVC = nil;
+            if ([_inputContentView.operationViewController isKindOfClass:[YYIKeyboardSettingViewController class]]) {
+                settingVC = (YYIKeyboardSettingViewController *)_inputContentView.operationViewController;
+            } else {
+                YYIOperationViewController *vc = [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationSetting];
+                if ([vc isKindOfClass:[YYIKeyboardSettingViewController class]]) {
+                    settingVC = (YYIKeyboardSettingViewController *)vc;
+                }
+            }
+            [settingVC enterMenuEditMode];
+            break;
+        }
+        case YYIKeyboardOperationMenuEditDone: {
+            [_inputContentView setToolBarMenuEditMode:NO];
+            [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
             break;
         }
         default: {

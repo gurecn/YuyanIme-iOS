@@ -17,10 +17,29 @@ typedef NS_ENUM (NSInteger, YYIDefaultKeyboardType) {
 
 @interface YYIKeyboardLocalStorage : NSObject
 
+/// 菜单项 ID，取值与 Android SkbMenuMode 名称保持一致
+extern NSString *const YYIMenuItemEmojicon;
+extern NSString *const YYIMenuItemSwitchKeyboard;
+extern NSString *const YYIMenuItemClipBoard;
+extern NSString *const YYIMenuItemPhrases;
+extern NSString *const YYIMenuItemKeyboardHeight;
+extern NSString *const YYIMenuItemOneHanded;
+extern NSString *const YYIMenuItemSettings;
+extern NSString *const YYIMenuItemCustom;
+
 + (instancetype)share;
 /// 键盘类型
 @property (nonatomic, assign) NSInteger keyboardType;
 @property (nonatomic, assign) NSInteger chineseKeyboardType;
+
+/// 菜单定制：设置面板顺序（全部菜单项）与工具栏项目（可为空），存在键盘扩展本地，不进备份
+@property (nonatomic, copy, readonly) NSArray<NSString *> *menuOrderItems;
+@property (nonatomic, copy, readonly) NSArray<NSString *> *menuBarItems;
++ (NSArray<NSString *> *)allMenuItemIDs;
++ (NSArray<NSString *> *)defaultMenuOrder;
++ (NSArray<NSString *> *)defaultMenuBar;
+- (void)saveMenuOrder:(NSArray<NSString *> *)items;
+- (void)saveMenuBar:(NSArray<NSString *> *)items;
 
 /// 键盘几何：按键区高度（默认 215）、宽度比例（默认 1）、水平偏移比例（-1~1，默认 0）
 @property (nonatomic, assign) CGFloat keyboardHeight;

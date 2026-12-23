@@ -10,9 +10,12 @@
 #import "UIColor+YYIColorStandard.h"
 #import "UIColor+YYIColor.h"
 #import "YYIKeyboardLocalStorage.h"
-@interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout> {
+#import "YYIInputView.h"
+@interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UIGestureRecognizerDelegate> {
     NSArray <YYIKeyboardSettingModel *> *_dataArray;
     NSInteger _pageCount;
+    BOOL _menuEditMode;
+    BOOL _draggingMenuItem;
 }
 
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
@@ -25,24 +28,20 @@ static NSInteger kNumberForPage = 8;
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    _dataArray = @[
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_emoji" title:@"表情" operation:YYIKeyboardOperationEmoji],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_keyboard" title:@"键盘选择" operation:YYIKeyboardOperationSelectKeyboardLayout],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_clipboard" title:@"剪贴板" operation:YYIKeyboardOperationClipboard],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_phrases" title:@"常用语" operation:YYIKeyboardOperationShortcutPhrase],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_height" title:@"键盘调节" operation:YYIKeyboardOperationAdjustKeyboard],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_one_hand" title:@"单手模式" operation:YYIKeyboardOperationOneHanded],
-        [YYIKeyboardSettingModel modelWithImageName:@"ic_menu_setting" title:@"更多设置" operation:YYIKeyboardOperationShowMoreSetting],
-    ];
+    [self loadMenuData];
     [self configCollectionView];
+
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleMenuLongPress:)];
+    longPress.minimumPressDuration = 0.3;
+    longPress.delegate = self;
+    [_collectionView addGestureRecognizer:longPress];
 
     UIColor *backgroundColor = [UIColor yyi_colorWithLightHexString:@"#FFFFFF" darkHexString:@"#1C1C1E"];
     self.view.backgroundColor = backgroundColor;
     _collectionView.backgroundColor = backgroundColor;
     _pageControl.pageIndicatorTintColor = [UIColor yyi_colorWithLightHexString:@"#D8D8D8" darkHexString:@"#48484A"];
 
-    _pageCount = _dataArray.count / kNumberForPage + (_dataArray.count % kNumberForPage == 0 ? 0 : 1);
-    _pageControl.numberOfPages = 1;
+    _pageControl.numberOfPages = MAX(1, _pageCount);
     _pageControl.currentPageIndicatorTintColor = [UIColor gray_2];
 }
 - (void)viewDidAppear:(BOOL)animated {
@@ -52,6 +51,111 @@ static NSInteger kNumberForPage = 8;
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     [self.collectionView.collectionViewLayout invalidateLayout];
+}
+
+#pragma mark - 菜单数据
+
+- (void)loadMenuData {
+    NSMutableArray<YYIKeyboardSettingModel *> *models = [NSMutableArray array];
+    for (NSString *menuID in [[YYIKeyboardLocalStorage share] menuOrderItems]) {
+        [models addObject:[YYIKeyboardSettingModel modelWithMenuID:menuID]];
+    }
+    _dataArray = [models copy];
+    _pageCount = _dataArray.count / kNumberForPage + (_dataArray.count % kNumberForPage == 0 ? 0 : 1);
+    _pageControl.numberOfPages = MAX(1, _pageCount);
+}
+
+- (void)enterMenuEditMode {
+    if (_menuEditMode) {
+        return;
+    }
+    _menuEditMode = YES;
+    [self reloadMenuState];
+    if ([self.hostView isKindOfClass:[YYIInputView class]]) {
+        [(YYIInputView *)self.hostView setToolBarMenuEditMode:YES];
+    }
+}
+
+- (void)reloadMenuState {
+    [self loadMenuData];
+    _collectionView.allowsSelection = !_menuEditMode;
+    [_collectionView reloadData];
+    [self.collectionView.collectionViewLayout invalidateLayout];
+}
+
+- (void)toggleBarItem:(NSString *)menuID {
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    NSMutableArray<NSString *> *bar = [[storage menuBarItems] mutableCopy];
+    if ([bar containsObject:menuID]) {
+        [bar removeObject:menuID];
+    } else {
+        [bar addObject:menuID];
+    }
+    [storage saveMenuBar:bar];
+    if ([self.hostView isKindOfClass:[YYIInputView class]]) {
+        [(YYIInputView *)self.hostView reloadMenuCustomState];
+    } else {
+        [self reloadMenuState];
+    }
+}
+
+- (void)persistMenuOrder {
+    NSMutableArray<NSString *> *ids = [NSMutableArray array];
+    for (YYIKeyboardSettingModel *model in _dataArray) {
+        if (model.menuID.length > 0) {
+            [ids addObject:model.menuID];
+        }
+    }
+    [[YYIKeyboardLocalStorage share] saveMenuOrder:ids];
+}
+
+#pragma mark - 长按拖拽排序
+
+- (void)handleMenuLongPress:(UILongPressGestureRecognizer *)gesture {
+    if (!_menuEditMode) {
+        return;
+    }
+    UICollectionView *collectionView = self.collectionView;
+    CGPoint location = [gesture locationInView:collectionView];
+    switch (gesture.state) {
+        case UIGestureRecognizerStateBegan: {
+            NSIndexPath *indexPath = [collectionView indexPathForItemAtPoint:location];
+            if (indexPath == nil || indexPath.item >= _dataArray.count) {
+                return;
+            }
+            _draggingMenuItem = YES;
+            [collectionView beginInteractiveMovementForItemAtIndexPath:indexPath];
+            break;
+        }
+        case UIGestureRecognizerStateChanged:
+            if (_draggingMenuItem) {
+                [collectionView updateInteractiveMovementTargetPosition:location];
+            }
+            break;
+        case UIGestureRecognizerStateEnded:
+            if (_draggingMenuItem) {
+                _draggingMenuItem = NO;
+                [collectionView endInteractiveMovement];
+                [self persistMenuOrder];
+                [collectionView reloadData];
+            }
+            break;
+        default:
+            if (_draggingMenuItem) {
+                _draggingMenuItem = NO;
+                [collectionView cancelInteractiveMovement];
+                [collectionView reloadData];
+            }
+            break;
+    }
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldReceiveTouch:(UITouch *)touch {
+    // 角标按钮的点击不触发拖拽
+    if ([touch.view isKindOfClass:[UIControl class]]) {
+        return NO;
+    }
+    return YES;
 }
 
 #pragma mark - UIs
@@ -75,6 +179,8 @@ static NSInteger kNumberForPage = 8;
     if (indexPath.row >= _dataArray.count) {
         cell.titleLabel.text = nil;
         cell.imageView.image = nil;
+        cell.badgeButton.hidden = YES;
+        cell.badgeTapHandler = nil;
         return cell;
     }
     YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
@@ -85,11 +191,31 @@ static NSInteger kNumberForPage = 8;
     cell.imageView.tintColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_textColor];
     cell.titleLabel.textColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#878787" darkHexString:@"#A7A7AD"];
 
+    cell.badgeButton.hidden = !_menuEditMode;
+    if (_menuEditMode) {
+        BOOL inBar = [[[YYIKeyboardLocalStorage share] menuBarItems] containsObject:model.menuID];
+        UIImage *badgeImage = [[UIImage imageNamed:inBar ? @"ic_menu_minus" : @"ic_menu_plus"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        [cell.badgeButton setImage:badgeImage forState:UIControlStateNormal];
+        cell.badgeButton.tintColor = [UIColor blue_1];
+        __weak typeof(self) weakSelf = self;
+        NSString *menuID = model.menuID;
+        cell.badgeTapHandler = ^{
+            __strong typeof(weakSelf) self = weakSelf;
+            if (!self) {
+                return;
+            }
+            [self toggleBarItem:menuID];
+        };
+        [cell setNeedsLayout];
+    } else {
+        cell.badgeTapHandler = nil;
+    }
+
     return cell;
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    return _pageCount * kNumberForPage;
+    return _dataArray.count;
 }
 
 - (CGSize)collectionView:(UICollectionView *)collectionView layout:(UICollectionViewLayout *)collectionViewLayout sizeForItemAtIndexPath:(NSIndexPath *)indexPath {
@@ -97,12 +223,29 @@ static NSInteger kNumberForPage = 8;
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.row >= _dataArray.count) {
+    if (_menuEditMode || indexPath.row >= _dataArray.count) {
         return;
     }
     YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
     [self.delegate operationView:self shouldDoAction:model.operation];
 }
+
+- (BOOL)collectionView:(UICollectionView *)collectionView canMoveItemAtIndexPath:(NSIndexPath *)indexPath {
+    return _menuEditMode && indexPath.item < _dataArray.count;
+}
+
+- (void)collectionView:(UICollectionView *)collectionView moveItemAtIndexPath:(NSIndexPath *)sourceIndexPath toIndexPath:(NSIndexPath *)destinationIndexPath {
+    if (sourceIndexPath.item >= _dataArray.count) {
+        return;
+    }
+    NSMutableArray<YYIKeyboardSettingModel *> *array = [_dataArray mutableCopy];
+    YYIKeyboardSettingModel *model = array[sourceIndexPath.item];
+    [array removeObjectAtIndex:sourceIndexPath.item];
+    NSInteger index = MIN(destinationIndexPath.item, (NSInteger)array.count);
+    [array insertObject:model atIndex:index];
+    _dataArray = [array copy];
+}
+
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     NSInteger index = (NSInteger) scrollView.contentOffset.x / CGRectGetWidth(scrollView.bounds);
     _pageControl.currentPage = index;

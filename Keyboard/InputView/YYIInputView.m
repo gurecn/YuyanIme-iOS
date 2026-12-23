@@ -21,6 +21,7 @@
 #import "YYIKeyboardLocalStorage.h"
 #import "YYIInputView+Keyboard.h"
 #import "YYIKeyboardViewController.h"
+#import "YYIKeyboardSettingViewController.h"
 #import "UIColor+YYIColor.h"
 
 typedef NS_ENUM (NSInteger, YYIKeyboardAdjustDragType) {
@@ -490,6 +491,14 @@ static const CGFloat kOneHandedDefaultOffsetXRatio = 1;
     
     _operationContainer.hidden = YES;
 
+    __weak typeof(self) weakSelf = self;
+    _toolBar.menuBarDidChange = ^{
+        __strong typeof(weakSelf) self = weakSelf;
+        if (!self) {
+            return;
+        }
+        [self reloadMenuCustomState];
+    };
 }
 
 - (void)setupOneHandedControls {
@@ -580,6 +589,18 @@ static const CGFloat kOneHandedDefaultOffsetXRatio = 1;
     }
     [self syncKeyboardGeometryLayout];
     [self refreshOneHandedControls];
+    [_toolBar refreshMenuItemsState];
+}
+
+- (void)setToolBarMenuEditMode:(BOOL)editMode {
+    _toolBar.menuEditMode = editMode;
+}
+
+- (void)reloadMenuCustomState {
+    [_toolBar reloadMenuItems];
+    if ([self.operationViewController isKindOfClass:[YYIKeyboardSettingViewController class]]) {
+        [(YYIKeyboardSettingViewController *)self.operationViewController reloadMenuState];
+    }
 }
 
 - (void)collapseOneHandedControls {
@@ -604,6 +625,7 @@ static const CGFloat kOneHandedDefaultOffsetXRatio = 1;
 
     [self exitKeyboardAdjustMode];
 
+    _toolBar.menuEditMode = NO;
     _toolBar.currentOpertion = operation;
 
     YYIOperationViewController *operationViewController = [YYIOperationViewController viewControllerWithOperation:operation];
