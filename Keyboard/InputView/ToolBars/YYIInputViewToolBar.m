@@ -21,6 +21,14 @@ static UIColor *YYIMenuBarItemBackgroundColor(void) {
 }
 
 static UIImage *YYIMenuBarIconImage(NSString *name) {
+    static NSMutableDictionary<NSString *, UIImage *> *cache;
+    if (!cache) {
+        cache = [NSMutableDictionary dictionary];
+    }
+    UIImage *cached = cache[name];
+    if (cached) {
+        return cached;
+    }
     UIImage *image = [UIImage imageNamed:name];
     if (!image) {
         return nil;
@@ -30,7 +38,9 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
     UIImage *scaled = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
         [image drawInRect:CGRectMake(0, 0, size.width, size.height)];
     }];
-    return [scaled imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    scaled = [scaled imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    cache[name] = scaled;
+    return scaled;
 }
 
 @interface YYIMenuBarButton : UIButton
@@ -82,8 +92,6 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
     [super setupUI];
     [self.layer addSublayer:self.bottomLineLayer];
     _separatorView.backgroundColor = [UIColor yyi_dividingLineColor];
-    _hideButton.tintColor = [UIColor yyi_textColor];
-    [_hideButton setImage:YYIMenuBarIconImage(@"ic_menu_hide_keyboard") forState:UIControlStateNormal];
 
     // xib 里的表情按钮保留作右侧约束锚点，工具栏项全部改由 menuScrollView 动态渲染
     _emojiButton.hidden = YES;
@@ -104,7 +112,6 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
     [self.menuContentView addGestureRecognizer:longPress];
 
     self.editBackButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    [self.editBackButton setImage:[[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
     self.editBackButton.tintColor = [UIColor yyi_textColor];
     self.editBackButton.hidden = YES;
     [self.editBackButton addTarget:self action:@selector(handleMenuEditBack) forControlEvents:UIControlEventTouchUpInside];
@@ -244,9 +251,13 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
         button.layer.cornerRadius = kMenuBarItemSize / 2.0;
         UIImage *image = [[UIImage imageNamed:model.imageName] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
         [button setImage:image forState:UIControlStateNormal];
-        button.badgeView.image = [[UIImage imageNamed:@"ic_menu_minus"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-        button.badgeView.tintColor = [UIColor blue_1];
-        button.badgeView.hidden = !self.isMenuEditMode;
+        if (self.isMenuEditMode) {
+            button.badgeView.image = [[UIImage imageNamed:@"ic_menu_minus"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+            button.badgeView.tintColor = [UIColor blue_1];
+            button.badgeView.hidden = NO;
+        } else {
+            button.badgeView.hidden = YES;
+        }
         [button addTarget:self action:@selector(handleMenuButtonTap:) forControlEvents:UIControlEventTouchUpInside];
         [self.menuContentView addSubview:button];
         [buttons addObject:button];
@@ -418,6 +429,9 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
     }
     _menuEditMode = menuEditMode;
     _settingButton.hidden = menuEditMode;
+    if (menuEditMode && !self.editBackButton.currentImage) {
+        [self.editBackButton setImage:[[UIImage imageNamed:@"ic_menu_back"] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] forState:UIControlStateNormal];
+    }
     self.editBackButton.hidden = !menuEditMode;
     self.editTitleLabel.hidden = !menuEditMode;
     _emojiButton.hidden = YES;

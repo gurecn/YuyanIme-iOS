@@ -136,8 +136,7 @@
 
 - (void)setBubbleView:(YYIBubbleView *)bubbleView {
     [super setBubbleView:bubbleView];
-    [_mainKeysView reloadData];
-    [_bottomKeysView reloadData];
+    [self applyKeyConfiguration];
 }
 - (NSArray *)loadMoreCandidateWordsFromIndex:(NSInteger)index {
     return [_engine candidateListFromIndex:index];
@@ -152,15 +151,13 @@
 }
 #pragma mark - Data
 - (void)initData {
-
     _engine = [self engineForKeyboardType:_keyboardType];
     _engine.delegate = self;
 
     _showMnemonic = [[[YYILocalStorageManager share] inputSetting] doublePinyinMnemonic];
 
-    [self setupUI];
     [self loadDataModel];
-    [self reloadAllKeys];
+    [self setupUI];
 }
 
 - (void)reloadAllKeys {
@@ -231,6 +228,31 @@
     }
     [self addSubview:self.mainKeysView];
     [self addSubview:self.bottomKeysView];
+
+    self.leftKeysView.delegate = self;
+    self.mainKeysView.delegate = self;
+    if ([self hasRightColumn]) {
+        self.rightKeysView.delegate = self;
+    }
+    self.bottomKeysView.delegate = self;
+}
+
+- (void)applyKeyConfigurationToContainer:(UIView *)container {
+    for (UIView *view in container.subviews) {
+        if (![view isKindOfClass:[YYIKeyButton class]]) {
+            continue;
+        }
+        YYIKeyButton *button = (YYIKeyButton *)view;
+        button.delegate = self.bubbleView;
+        button.showTapBubble = self.keyboardBalloonShow;
+        button.longPressTimeout = self.longPressTimeout;
+    }
+}
+
+- (void)applyKeyConfiguration {
+    [self applyKeyConfigurationToContainer:_mainKeysView];
+    [self applyKeyConfigurationToContainer:_bottomKeysView];
+    [self applyKeyConfigurationToContainer:_rightKeysView];
 }
 
 - (void)updateFrame {
@@ -568,7 +590,6 @@
         _leftKeysView.layer.shadowRadius = 0;
         _leftKeysView.layer.shadowOpacity = 0.9;
         [self updateLeftKeysViewShadowColor];
-        _leftKeysView.delegate = self;
         _leftKeysView.backgroundColor = [UIColor yyi_colorWithLightHexString:@"#B4B6BA" darkHexString:@"#2E2E30"];
         _leftKeysView.separatorColor = [UIColor yyi_colorWithLightHexString:@"#999999" darkHexString:@"#48484A"];
         _leftKeysView.separatorInset = UIEdgeInsetsMake(0, 6, 0, 6);
@@ -587,8 +608,6 @@
 - (YYINineGridView *)mainKeysView {
     if (!_mainKeysView) {
         _mainKeysView = [[YYINineGridView alloc] init];
-        _mainKeysView.delegate = self;
-
     }
     return _mainKeysView;
 }
@@ -596,7 +615,6 @@
 - (YYIDividedLayoutView *)rightKeysView {
     if (!_rightKeysView) {
         _rightKeysView = [[YYIDividedLayoutView alloc] init];
-        _rightKeysView.delegate = self;
     }
     return _rightKeysView;
 }
@@ -604,7 +622,6 @@
 - (YYIDividedLayoutView *)bottomKeysView {
     if (!_bottomKeysView) {
         _bottomKeysView = [[YYIDividedLayoutView alloc] init];
-        _bottomKeysView.delegate = self;
         _bottomKeysView.rowSpace = 6;
         _bottomKeysView.direction = YYIDividedLayoutDirectionHorizontal;
     }
@@ -639,7 +656,7 @@
     BOOL changed = self.keyboardBalloonShow != keyboardBalloonShow;
     [super setKeyboardBalloonShow:keyboardBalloonShow];
     if (changed) {
-        [self reloadAllKeys];
+        [self applyKeyConfiguration];
     }
 }
 
@@ -648,7 +665,7 @@
     BOOL changed = self.longPressTimeout != clamped;
     [super setLongPressTimeout:clamped];
     if (changed) {
-        [self reloadAllKeys];
+        [self applyKeyConfiguration];
     }
 }
 

@@ -55,7 +55,19 @@
 
 - (void)setBubbleView:(YYIBubbleView *)bubbleView {
     [super setBubbleView:bubbleView];
-    [self.keyboardView reloadData];
+    [self applyKeyConfiguration];
+}
+
+- (void)applyKeyConfiguration {
+    for (UIView *view in _keyboardView.subviews) {
+        if (![view isKindOfClass:[YYIKeyButton class]]) {
+            continue;
+        }
+        YYIKeyButton *button = (YYIKeyButton *)view;
+        button.delegate = self.bubbleView;
+        button.showTapBubble = self.keyboardBalloonShow;
+        button.longPressTimeout = self.longPressTimeout;
+    }
 }
 
 - (void)selectCandidateAt:(NSInteger)index {
@@ -377,7 +389,7 @@
     BOOL changed = self.keyboardBalloonShow != keyboardBalloonShow;
     [super setKeyboardBalloonShow:keyboardBalloonShow];
     if (changed) {
-        [self.keyboardView reloadData];
+        [self applyKeyConfiguration];
     }
 }
 
@@ -386,7 +398,7 @@
     BOOL changed = self.longPressTimeout != clamped;
     [super setLongPressTimeout:clamped];
     if (changed) {
-        [self.keyboardView reloadData];
+        [self applyKeyConfiguration];
     }
 }
 

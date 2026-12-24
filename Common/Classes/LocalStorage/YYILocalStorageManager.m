@@ -44,7 +44,6 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 
 @interface YYILocalStorageManager () {
     YYIGroupUserDefaults *_groupUserDefaults;
-    YYIDataBase *_database;
 }
 
 + (BOOL)isAppExtension;
@@ -112,12 +111,20 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (void)createDB {
-    NSString *commonDBFilePath = [YYIGroupFileManager commonDBURL].path;
+    @autoreleasepool {
+        [self openDatabase];
+    }
+}
 
-    _database = [[YYIDataBase alloc] initWithPath:commonDBFilePath];
-
-    // 剪贴板
-    [_database createPasteboardTableIfNeeded];
+/// 每次操作现开现关：键盘扩展挂起时若还握着 SQLite 连接，系统会按 0xdead10cc（挂起时持有文件锁）结束进程
+- (YYIDataBase *)openDatabase {
+    NSString *path = [YYIGroupFileManager commonDBURL].path;
+    if (path.length == 0) {
+        return nil;
+    }
+    YYIDataBase *database = [[YYIDataBase alloc] initWithPath:path];
+    [database createPasteboardTableIfNeeded];
+    return database;
 }
 
 - (void)agreeToTheAgreement {
@@ -144,20 +151,34 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 #pragma mark - 剪贴板
 
 - (void)savePasteboardContent:(NSString *)content {
-    NSDate *now = [NSDate date];
-    [_database savePasteboardContent:content createTime:now modifiedTime:now];
+    @autoreleasepool {
+        NSDate *now = [NSDate date];
+        [[self openDatabase] savePasteboardContent:content createTime:now modifiedTime:now];
+    }
 }
 
 - (NSArray *)queryPasteboardHistory {
-    return [_database queryPasteboardHistoryWithLimit:kYYIMaxHistoryCount];
+    NSArray *result = nil;
+    @autoreleasepool {
+        result = [[self openDatabase] queryPasteboardHistoryWithLimit:kYYIMaxHistoryCount] ?: @[];
+    }
+    return result ?: @[];
 }
 
 - (BOOL)deletePasteboardHistory:(NSArray *)contents {
-    return [_database deletePasteboardContents:contents];
+    BOOL success = NO;
+    @autoreleasepool {
+        success = [[self openDatabase] deletePasteboardContents:contents];
+    }
+    return success;
 }
 
 - (BOOL)clearPasteboardHistory {
-    return [_database clearPasteboardHistory];
+    BOOL success = NO;
+    @autoreleasepool {
+        success = [[self openDatabase] clearPasteboardHistory];
+    }
+    return success;
 }
 
 #pragma mark - 设置

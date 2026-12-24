@@ -40,18 +40,19 @@ static BOOL kNeedsInputModeSwitchKey;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    // 首次构建键面前先定下切换键状态，避免首次布局时因状态变化再整套重建键面
+    kNeedsInputModeSwitchKey = self.needsInputModeSwitchKey;
     [self setupData];
     [self setupUIs];
 }
 
 - (void)setupData {
-    
     _keyboardRecoderArray = [NSMutableArray array];
     [YYIGroupFileManager markKeyboardAlive];
     [YYIKeyboardFeedbackManager share].enable = self.hasFullAccess;
     [YYILocalStorageManager share].hasFullAccess = self.hasFullAccess;
     if (self.hasFullAccess) {
-        [[YYILocalStorageManager share] createDB];
+        // 剪贴板数据库改为按读写现开现关（见 YYILocalStorageManager openDatabase），这里不再预先建库
         [[YYIPasteboardMonitor share] start];
         [[YYIPasteboardMonitor share] addDelegate:self];
     }
@@ -94,6 +95,9 @@ static BOOL kNeedsInputModeSwitchKey;
     // 键盘不在屏时停表；本进程还有别的键盘在屏时不能替它关
     if (![[YYIPasteboardMonitor share] hasVisibleKeyboardExcluding:self]) {
         [[YYIPasteboardMonitor share] stop];
+        // 销毁会话释放词库与用户词 leveldb 的文件锁，否则扩展挂起时会被系统按 0xdead10cc 结束，
+        // 下次弹出又变冷进程
+        [YYIRime flushUserData];
     }
 }
 
@@ -181,9 +185,7 @@ static NSString *documentIdentifier = nil;
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-
     [self closeGestureDelay];
-
 }
 
 - (void)viewDidLayoutSubviews {
@@ -196,10 +198,7 @@ static NSString *documentIdentifier = nil;
     [super viewWillLayoutSubviews];
     _inputContentView.keyboardView.returnKeyType = self.textDocumentProxy.returnKeyType;
 
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        kNeedsInputModeSwitchKey = self.needsInputModeSwitchKey;
-    });
+    kNeedsInputModeSwitchKey = self.needsInputModeSwitchKey;
     _inputContentView.needsInputModeSwitchKey = kNeedsInputModeSwitchKey;
     [_inputContentView.keyboardView.nextButton addTarget:self action:@selector(handleInputModeListFromView:withEvent:) forControlEvents:UIControlEventAllTouchEvents];
 }
@@ -351,7 +350,6 @@ static NSString *documentIdentifier = nil;
 }
 
 - (BOOL)handleKeyboardChange:(YYIKeyAction)action {
-
     YYIKeyboardView *keyboard;
 
     switch (action) {
