@@ -65,9 +65,15 @@
 }
 
 - (void)configureWithTitle:(NSString *)title detail:(NSString *)detail accessoryType:(UITableViewCellAccessoryType)accessoryType {
+    [self configureWithTitle:title detail:detail accessoryType:accessoryType enabled:YES];
+}
+
+- (void)configureWithTitle:(NSString *)title detail:(NSString *)detail accessoryType:(UITableViewCellAccessoryType)accessoryType enabled:(BOOL)enabled {
     self.titleTextLabel.text = title;
     self.detailLabel.text = detail;
     self.accessoryType = accessoryType;
+    self.contentView.alpha = enabled ? 1.0 : 0.45;
+    self.selectionStyle = enabled ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
 }
 
 @end

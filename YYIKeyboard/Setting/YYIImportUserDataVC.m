@@ -103,7 +103,7 @@
     detailLabel.textColor = [UIColor yyi_detailColor];
     detailLabel.numberOfLines = 0;
     detailLabel.textAlignment = NSTextAlignmentCenter;
-    detailLabel.text = @"请选择由语燕导出的 .zip 备份文件，\n导入前可选择模块与合并 / 覆盖方式。\n本次备份不含常用语、自造词与键盘布局。";
+    detailLabel.text = @"请选择由语燕导出的 .zip 备份文件，\n导入前可选择模块与合并 / 覆盖方式。";
     [_emptyView addSubview:detailLabel];
 
     _emptySelectButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -299,8 +299,12 @@
             strongSelf.session = session;
             NSMutableSet<NSNumber *> *selected = [NSMutableSet set];
             NSArray<NSNumber *> *defaults = [YYIUserDataBackupManager defaultImportModules];
+            BOOL fullAccess = [YYIUserDataBackupManager hasBackupFullAccess];
             for (NSNumber *module in session.availableModules) {
-                if ([defaults containsObject:module]) {
+                if (![defaults containsObject:module]) {
+                    continue;
+                }
+                if (fullAccess || ![YYIUserDataBackupManager requiresFullAccessForModule:(YYIBackupModule)module.integerValue]) {
                     [selected addObject:module];
                 }
             }
@@ -400,13 +404,25 @@
 - (NSString *)successMessageForModules:(NSSet<NSNumber *> *)modules {
     NSMutableArray<NSString *> *parts = [NSMutableArray array];
     BOOL hasSettings = [modules containsObject:@(YYIBackupModuleSettings)];
+    BOOL hasPhrases = [modules containsObject:@(YYIBackupModulePhrases)];
+    BOOL hasUserDict = [modules containsObject:@(YYIBackupModuleUserDict)];
+    BOOL hasKeyboardLayout = [modules containsObject:@(YYIBackupModuleKeyboardLayout)];
     BOOL hasClipboard = [modules containsObject:@(YYIBackupModuleClipboard)];
-    if (hasSettings && hasClipboard) {
-        [parts addObject:@"设置与剪贴板已立即生效。"];
-    } else if (hasSettings) {
+    if (hasSettings) {
         [parts addObject:@"设置已立即生效。"];
-    } else if (hasClipboard) {
+    }
+    if (hasKeyboardLayout) {
+        [parts addObject:@"键盘布局与大小已保存，键盘下次弹出时生效。"];
+    }
+    if (hasClipboard) {
         [parts addObject:@"剪贴板历史已立即导入。"];
+    }
+    if (hasPhrases && hasUserDict) {
+        [parts addObject:@"常用语与自造词将在键盘下次弹出时加载。"];
+    } else if (hasPhrases) {
+        [parts addObject:@"常用语将在键盘下次弹出时加载。"];
+    } else if (hasUserDict) {
+        [parts addObject:@"自造词将在键盘下次弹出时加载。"];
     }
     if (parts.count == 0) {
         return @"导入完成。";
@@ -446,13 +462,19 @@
     if (indexPath.section == 0) {
         NSNumber *number = self.session.availableModules[indexPath.row];
         YYIBackupModule module = (YYIBackupModule)number.integerValue;
-        BOOL selected = [self.selectedModules containsObject:number];
+        BOOL restricted = ![YYIUserDataBackupManager hasBackupFullAccess] &&
+                          [YYIUserDataBackupManager requiresFullAccessForModule:module];
+        BOOL selected = !restricted && [self.selectedModules containsObject:number];
         NSInteger count = [self.session entryCountForModule:module];
         NSString *detail = [NSString stringWithFormat:@"%@ · %ld 项",
                             [YYIUserDataBackupManager detailForModule:module], (long)count];
+        if (restricted) {
+            detail = [detail stringByAppendingFormat:@"\n%@", [YYIUserDataBackupManager fullAccessRequiredReason]];
+        }
         [cell configureWithTitle:[YYIUserDataBackupManager titleForModule:module]
                           detail:detail
-                   accessoryType:selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone];
+                   accessoryType:selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone
+                         enabled:!restricted];
     } else if (indexPath.section == 1) {
         YYIImportMode mode = indexPath.row == 0 ? YYIImportModeMerge : YYIImportModeOverwrite;
         BOOL selected = self.importMode == mode;
@@ -479,6 +501,11 @@
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     if (indexPath.section == 0) {
         NSNumber *number = self.session.availableModules[indexPath.row];
+        if (![YYIUserDataBackupManager hasBackupFullAccess] &&
+            [YYIUserDataBackupManager requiresFullAccessForModule:(YYIBackupModule)number.integerValue]) {
+            [self showAlertWithTitle:@"暂不可用" message:[YYIUserDataBackupManager fullAccessRequiredReason]];
+            return;
+        }
         if ([self.selectedModules containsObject:number]) {
             [self.selectedModules removeObject:number];
         } else {
@@ -530,13 +557,18 @@
 
 - (NSString *)footerTextForSection:(NSInteger)section {
     if (section == 0) {
-        return @"设置与剪贴板在导入后立即生效。本次备份不含常用语、自造词与键盘布局。";
+        NSString *text = @"设置、剪贴板与键盘布局在导入后立即落盘；常用语与自造词在键盘下次弹出时加载。";
+        if (![YYIUserDataBackupManager hasBackupFullAccess]) {
+            text = [text stringByAppendingFormat:@"\n未开启完全访问：当前仅可导入设置模块；%@。",
+                    [YYIUserDataBackupManager fullAccessRequiredReason]];
+        }
+        return text;
     }
     if (section == 1) {
         if (self.importMode == YYIImportModeOverwrite) {
             return @"覆盖：清空本机所选模块的原有数据后写入备份。";
         }
-        return @"合并：保留本机数据，只补充备份中的条目。";
+        return @"合并：保留本机数据，只补充备份中的条目；自造词按方案整套替换同名词库。";
     }
     return @"";
 }

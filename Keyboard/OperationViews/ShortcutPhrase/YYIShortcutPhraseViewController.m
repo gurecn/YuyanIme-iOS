@@ -13,6 +13,7 @@
 #import "UIColor+YYIColorStandard.h"
 #import "YYIEmptyView.h"
 #import "YYIPrivacyManager.h"
+#import "YYILocalStorageManager.h"
 #import "YYIKeyboardLocalStorage.h"
 #import "YYIInputView.h"
 
@@ -136,6 +137,10 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 }
 
 - (void)beginAddingPhrase:(YYIPhrase *)phrase {
+    if (![YYILocalStorageManager share].hasFullAccess) {
+        [self showMessage:@"请先在系统设置中开启语燕的「允许完全访问」"];
+        return;
+    }
     if ([YYIPrivacyManager isIncognito]) {
         [self showMessage:@"无痕模式下已禁用常用语"];
         return;
@@ -220,6 +225,10 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 }
 
 - (void)saveDraft {
+    if (![YYILocalStorageManager share].hasFullAccess) {
+        [self showMessage:@"请先在系统设置中开启语燕的「允许完全访问」"];
+        return;
+    }
     NSString *content = [_draftContent stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     if (content.length == 0) {
         [self showMessage:@"请输入常用语内容"];
@@ -675,7 +684,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
 // 与 Android 一致：左滑单条露出「编辑 / 删除」
 - (UISwipeActionsConfiguration *)tableView:(UITableView *)tableView trailingSwipeActionsConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (_isAdding || indexPath.row >= (NSInteger)_dataArray.count) {
+    if (_isAdding || indexPath.row >= (NSInteger)_dataArray.count || ![YYILocalStorageManager share].hasFullAccess) {
         return nil;
     }
     YYIPhrase *phrase = _dataArray[indexPath.row];

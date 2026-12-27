@@ -6,12 +6,15 @@
 
 #import "YYIGroupFileManager.h"
 #import "YYICommonHeader.h"
+#import "YYILocalStorageManager.h"
 
 static NSString *kDBName = @"YYIDB.db";
 
 @interface YYIGroupFileManager ()
-+ (NSURL *)cachesURL;
++ (NSURL *)rimeBaseURL;
++ (NSURL *)legacyCommonDBURL;
 + (NSURL *)keyboardAliveURL;
++ (NSURL *)keyboardFullAccessURL;
 @end
 
 @implementation YYIGroupFileManager
@@ -20,31 +23,62 @@ static NSString *kDBName = @"YYIDB.db";
     return [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:YYI_GROUP_IDENTIFER];
 }
 
++ (NSURL *)rimeBaseURL {
+    return [[[[self rootDirURL] URLByAppendingPathComponent:@"Library"] URLByAppendingPathComponent:@"Application Support"] URLByAppendingPathComponent:@"Rime"];
+}
+
++ (NSURL *)keyboardFullAccessURL {
+    return [[self rootDirURL] URLByAppendingPathComponent:@"keyboard_full_access"];
+}
+
++ (NSURL *)legacyCommonDBURL {
+    NSURL *caches = [[[self rootDirURL] URLByAppendingPathComponent:@"Library"] URLByAppendingPathComponent:@"Caches"];
+    return [[caches URLByAppendingPathComponent:@"common"] URLByAppendingPathComponent:kDBName];
+}
+
 + (NSURL *)commonDBURL {
-    return [[self cachesURL] URLByAppendingPathComponent:[NSString stringWithFormat:@"common/%@", kDBName]];
+    return [[[self rimeBaseURL] URLByAppendingPathComponent:@"common"] URLByAppendingPathComponent:kDBName];
+}
+
++ (void)migrateLegacyCommonDBIfNeeded {
+    NSURL *newURL = [self commonDBURL];
+    NSURL *oldURL = [self legacyCommonDBURL];
+    if (newURL.path.length == 0 || oldURL.path.length == 0) {
+        return;
+    }
+    NSFileManager *fm = [NSFileManager defaultManager];
+    if ([fm fileExistsAtPath:newURL.path] || ![fm fileExistsAtPath:oldURL.path]) {
+        return;
+    }
+    [fm createDirectoryAtURL:[newURL URLByDeletingLastPathComponent] withIntermediateDirectories:YES attributes:nil error:nil];
+    // 宿主与扩展可能并发迁移：失败时多半是对方已完成复制
+    [fm copyItemAtURL:oldURL toURL:newURL error:nil];
 }
 
 + (NSURL *)rimeUserDataPath {
-    return [[self cachesURL] URLByAppendingPathComponent:@"UserData"];
+    return [[self rimeBaseURL] URLByAppendingPathComponent:@"UserData"];
 }
 
-+ (NSURL *)imeUserDataPath {
-    // 引擎只在键盘扩展里跑，可写状态放扩展自己的沙盒：
-    // 不开「允许完全访问」也拿得到，词库则始终从 bundle 的 prebuilt 目录读
-    if ([NSBundle.mainBundle.bundlePath hasSuffix:@".appex"]) {
-        NSString *path = [[NSHomeDirectory() stringByAppendingPathComponent:@"Documents"] stringByAppendingPathComponent:@"UserData"];
-        return [NSURL fileURLWithPath:path];
++ (nullable NSURL *)legacySandboxUserDataURL {
+    if (![[[NSBundle mainBundle] bundlePath] hasSuffix:@".appex"]) {
+        return nil;
+    }
+    NSString *path = [[NSHomeDirectory() stringByAppendingPathComponent:@"Documents"] stringByAppendingPathComponent:@"UserData"];
+    return [NSURL fileURLWithPath:path];
+}
+
++ (NSURL *)imeUserDataPathWithFullAccess:(BOOL)fullAccess {
+    if (!fullAccess) {
+        NSURL *sandboxURL = [self legacySandboxUserDataURL];
+        if (sandboxURL) {
+            return sandboxURL;
+        }
     }
     return [self rimeUserDataPath];
 }
 
-+ (NSURL *)cachesURL {
-    NSURL *url = [[[self rootDirURL] URLByAppendingPathComponent:@"Library"] URLByAppendingPathComponent:@"Caches"];
-    BOOL isDirectory;
-    if (![[NSFileManager defaultManager] fileExistsAtPath:url.path isDirectory:&isDirectory]) {
-        [[NSFileManager defaultManager] createDirectoryAtURL:url withIntermediateDirectories:YES attributes:nil error:nil];
-    }
-    return url;
++ (NSURL *)imeUserDataPath {
+    return [self imeUserDataPathWithFullAccess:[YYILocalStorageManager share].hasFullAccess];
 }
 
 + (NSURL *)keyboardAliveURL {
@@ -67,6 +101,28 @@ static NSString *kDBName = @"YYIDB.db";
         return nil;
     }
     return [[NSFileManager defaultManager] attributesOfItemAtPath:url.path error:nil][NSFileModificationDate];
+}
+
++ (void)markKeyboardFullAccess:(BOOL)fullAccess {
+    NSURL *url = [self keyboardFullAccessURL];
+    if (!url) {
+        return;
+    }
+    NSFileManager *fm = [NSFileManager defaultManager];
+    if (fullAccess) {
+        [fm createFileAtPath:url.path contents:[NSData data] attributes:nil];
+    } else {
+        // 关闭完全访问后容器多半已不可写，这里尽力删除；删不掉时宿主可能仍读到旧标记
+        [fm removeItemAtURL:url error:nil];
+    }
+}
+
++ (BOOL)isKeyboardFullAccessMarked {
+    NSURL *url = [self keyboardFullAccessURL];
+    if (!url) {
+        return NO;
+    }
+    return [[NSFileManager defaultManager] fileExistsAtPath:url.path];
 }
 
 @end

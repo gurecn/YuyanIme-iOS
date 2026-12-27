@@ -97,6 +97,11 @@ static NSString *const kPrivacyAppliedTokenKey = @"YYIPrivacyCleanupAppliedToken
     if (root.length > 0) {
         [self removeUserDbEntriesAtPath:root];
     }
+    // 上收前留在扩展沙盒的旧副本同样要清，避免降级或残留把已清除的用户词带回来
+    NSURL *legacyURL = [YYIGroupFileManager legacySandboxUserDataURL];
+    if (legacyURL.path.length > 0 && ![legacyURL.path isEqualToString:root ?: @""]) {
+        [self removeUserDbEntriesAtPath:legacyURL.path];
+    }
 }
 
 + (void)removeUserDbEntriesAtPath:(NSString *)path {

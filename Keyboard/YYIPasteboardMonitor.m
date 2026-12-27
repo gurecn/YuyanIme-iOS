@@ -9,6 +9,7 @@
 #import "YYITimerManager.h"
 #import "YYIKeyboardViewController.h"
 #import "YYIPrivacyManager.h"
+#import "YYILocalStorageManager.h"
 @interface YYIPasteboardMonitor ()
 @property (nonatomic, copy) NSString *pasteString;
 @property (nonatomic, strong) NSTimer *timer;
@@ -112,7 +113,11 @@ static YYIPasteboardMonitor *pasteboardMonitor;
 
 - (BOOL)syncPasteboardIfNeeded {
     // 后台轮询与打开剪贴板面板时都会调用；用户开启系统设置「从其他 App 粘贴 → 允许」后读取不再弹窗。
-    // 无痕模式下完全不访问剪贴板。
+    // 未开启「允许完全访问」时不收录剪贴板；无痕模式下完全不访问剪贴板。
+    if (![[YYILocalStorageManager share] hasFullAccess]) {
+        self.pasteString = nil;
+        return NO;
+    }
     if ([YYIPrivacyManager isIncognito]) {
         self.pasteString = nil;
         return NO;

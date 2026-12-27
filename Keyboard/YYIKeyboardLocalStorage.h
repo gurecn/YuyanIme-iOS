@@ -32,7 +32,7 @@ extern NSString *const YYIMenuItemCustom;
 @property (nonatomic, assign) NSInteger keyboardType;
 @property (nonatomic, assign) NSInteger chineseKeyboardType;
 
-/// 菜单定制：设置面板顺序（全部菜单项）与工具栏项目（可为空），存在键盘扩展本地，不进备份
+/// 菜单定制：设置面板顺序（全部菜单项）与工具栏项目（可为空），存 App Group 共享 defaults，不进备份
 @property (nonatomic, copy, readonly) NSArray<NSString *> *menuOrderItems;
 @property (nonatomic, copy, readonly) NSArray<NSString *> *menuBarItems;
 + (NSArray<NSString *> *)allMenuItemIDs;
@@ -53,6 +53,8 @@ extern NSString *const YYIMenuItemCustom;
 @property (nonatomic, assign) CGFloat oneHandedOffsetXRatio;
 /// 把当前几何写入本地存储
 - (void)saveGeometry;
+/// 重新选择存储并读回最新值（键盘扩展每次出现时调用，用于感知完全访问切换与宿主写入）
+- (void)reloadFromDefaults;
 
 /// 粘贴板内容
 @property (nonatomic, copy) NSString *lastPasteboardContent;

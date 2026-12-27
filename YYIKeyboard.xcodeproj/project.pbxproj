@@ -50,6 +50,9 @@
 		15343B2F262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 15343B2E262ACC4A00E40AE3 /* YYIEnglishFullKeyboardView.m */; };
 		15343B33262ACD2400E40AE3 /* FullEnglish.plist in Resources */ = {isa = PBXBuildFile; fileRef = 15343B32262ACD2400E40AE3 /* FullEnglish.plist */; };
 		1537254927CF58A600E8D965 /* YYIKeyboardLocalStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1537254827CF58A600E8D965 /* YYIKeyboardLocalStorage.m */; };
+		EBCB50012F60000000000001 /* YYIKeyboardLocalStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 1537254827CF58A600E8D965 /* YYIKeyboardLocalStorage.m */; };
+		EBCB60012F61000000000001 /* YYIPhraseFileStore.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB60032F61000000000001 /* YYIPhraseFileStore.m */; };
+		EBCB70012F62000000000001 /* YYIUserDataLockProbe.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB70032F62000000000001 /* YYIUserDataLockProbe.m */; };
 		15378B272649101B009CD969 /* YYISettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 15378B252649101B009CD969 /* YYISettingVC.m */; };
 		15378B282649101B009CD969 /* YYISettingVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 15378B262649101B009CD969 /* YYISettingVC.xib */; };
 		15378B3526491A35009CD969 /* YYISettingCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 15378B3326491A35009CD969 /* YYISettingCell.m */; };
@@ -160,7 +163,7 @@
 		EBCB30082F60000000000001 /* YYIPreviewViews.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB30042F60000000000001 /* YYIPreviewViews.m */; };
 		EBCB30092F60000000000001 /* YYIKeyboardFeedbackSettingVC.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB30062F60000000000001 /* YYIKeyboardFeedbackSettingVC.m */; };
 		EBCB10122F5F000000000001 /* YYIUserDataBackupManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB10112F5F000000000001 /* YYIUserDataBackupManager.m */; };
-		EBCB10132F5F000000000001 /* YYIUserDataBackupManager.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB10112F5F000000000001 /* YYIUserDataBackupManager.m */; };
+		EBCB40032F5F000000000001 /* YYIUserDataMigration.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB40022F5F000000000001 /* YYIUserDataMigration.m */; };
 		EBCB10162F5F000000000001 /* YYIExportUserDataVC.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB10152F5F000000000001 /* YYIExportUserDataVC.m */; };
 		EBCB10252F5F000000000001 /* YYIImportUserDataVC.m in Sources */ = {isa = PBXBuildFile; fileRef = EBCB10242F5F000000000001 /* YYIImportUserDataVC.m */; };
 		EBCB10272F5F000000000001 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = EBCB10262F5F000000000001 /* libz.tbd */; };
@@ -434,6 +437,12 @@
 		EBCB30062F60000000000001 /* YYIKeyboardFeedbackSettingVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIKeyboardFeedbackSettingVC.m; sourceTree = "<group>"; };
 		EBCB10102F5F000000000001 /* YYIUserDataBackupManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIUserDataBackupManager.h; sourceTree = "<group>"; };
 		EBCB10112F5F000000000001 /* YYIUserDataBackupManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIUserDataBackupManager.m; sourceTree = "<group>"; };
+		EBCB40012F5F000000000001 /* YYIUserDataMigration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIUserDataMigration.h; sourceTree = "<group>"; };
+		EBCB40022F5F000000000001 /* YYIUserDataMigration.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIUserDataMigration.m; sourceTree = "<group>"; };
+		EBCB60022F61000000000001 /* YYIPhraseFileStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIPhraseFileStore.h; sourceTree = "<group>"; };
+		EBCB60032F61000000000001 /* YYIPhraseFileStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIPhraseFileStore.m; sourceTree = "<group>"; };
+		EBCB70022F62000000000001 /* YYIUserDataLockProbe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIUserDataLockProbe.h; sourceTree = "<group>"; };
+		EBCB70032F62000000000001 /* YYIUserDataLockProbe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIUserDataLockProbe.m; sourceTree = "<group>"; };
 		EBCB10142F5F000000000001 /* YYIExportUserDataVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIExportUserDataVC.h; sourceTree = "<group>"; };
 		EBCB10152F5F000000000001 /* YYIExportUserDataVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYIExportUserDataVC.m; sourceTree = "<group>"; };
 		EBCB10232F5F000000000001 /* YYIImportUserDataVC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYIImportUserDataVC.h; sourceTree = "<group>"; };
@@ -936,6 +945,12 @@
 				EBCA00022F4F013F00548DA8 /* YYIPhraseStore.m */,
 				EBCB10102F5F000000000001 /* YYIUserDataBackupManager.h */,
 				EBCB10112F5F000000000001 /* YYIUserDataBackupManager.m */,
+				EBCB40012F5F000000000001 /* YYIUserDataMigration.h */,
+				EBCB40022F5F000000000001 /* YYIUserDataMigration.m */,
+				EBCB60022F61000000000001 /* YYIPhraseFileStore.h */,
+				EBCB60032F61000000000001 /* YYIPhraseFileStore.m */,
+				EBCB70022F62000000000001 /* YYIUserDataLockProbe.h */,
+				EBCB70032F62000000000001 /* YYIUserDataLockProbe.m */,
 			);
 			path = LocalStorage;
 			sourceTree = "<group>";
@@ -1242,6 +1257,8 @@
 				EBCB30092F60000000000001 /* YYIKeyboardFeedbackSettingVC.m in Sources */,
 				EBCB000C2F4F013F00548DA8 /* YYIOtherSettingVC.m in Sources */,
 				EBCB10122F5F000000000001 /* YYIUserDataBackupManager.m in Sources */,
+				EBCB60012F61000000000001 /* YYIPhraseFileStore.m in Sources */,
+				EBCB70012F62000000000001 /* YYIUserDataLockProbe.m in Sources */,
 				EBCB10162F5F000000000001 /* YYIExportUserDataVC.m in Sources */,
 				EBCB10252F5F000000000001 /* YYIImportUserDataVC.m in Sources */,
 				EBCB00052F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */,
@@ -1255,6 +1272,7 @@
 				EBC97EFA2F4F013F00548DA8 /* YYIKBSettingModel.m in Sources */,
 				EBC97EFB2F4F013F00548DA8 /* YYIEmptyView.m in Sources */,
 				EBC97EFC2F4F013F00548DA8 /* YYILocalStorageManager.m in Sources */,
+				EBCB50012F60000000000001 /* YYIKeyboardLocalStorage.m in Sources */,
 				EBC97F002F4F013F00548DA8 /* YYITimerManager.m in Sources */,
 				EBC97F012F4F013F00548DA8 /* YYIGradientView.m in Sources */,
 				EBC97F032F4F013F00548DA8 /* YYIGradientButton.m in Sources */,
@@ -1288,6 +1306,7 @@
 				EBC97E9B2F4F013F00548DA8 /* YYIGroupFileManager.m in Sources */,
 				EBCA00042F4F013F00548DA8 /* YYIPhraseStore.m in Sources */,
 				EBCB00062F4F013F00548DA8 /* YYIPrivacyManager.m in Sources */,
+				EBCB40032F5F000000000001 /* YYIUserDataMigration.m in Sources */,
 				EBC97E9F2F4F013F00548DA8 /* NSString+YYIHepler.m in Sources */,
 				1565830226466AFD00AEB9E3 /* YYIShortcutPhraseCell.m in Sources */,
 				154278BF26452B9D00675860 /* YYIPasteboardCell.m in Sources */,
@@ -1325,7 +1344,6 @@
 				150C842326DE0117005E1511 /* YYIKeyboardContainer.m in Sources */,
 				155A6035262D287300951DC3 /* YYINumKeyboardView.m in Sources */,
 				1537254927CF58A600E8D965 /* YYIKeyboardLocalStorage.m in Sources */,
-				EBCB10132F5F000000000001 /* YYIUserDataBackupManager.m in Sources */,
 				15D1DEFB2627D43700F97192 /* YYISymbolManager.m in Sources */,
 				150AC81C2625313000307B1D /* YYIChineseFullKeyboardView.m in Sources */,
 				152D69ED26291AF200AF5428 /* YYIChineseNineKeyboardView.m in Sources */,

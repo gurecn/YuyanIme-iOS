@@ -10,6 +10,7 @@
 #import "UIColor+YYIColorStandard.h"
 #import "UIColor+YYIColor.h"
 #import "YYIKeyboardLocalStorage.h"
+#import "YYILocalStorageManager.h"
 #import "YYIInputView.h"
 @interface YYIKeyboardSettingViewController ()<UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UIGestureRecognizerDelegate> {
     NSArray <YYIKeyboardSettingModel *> *_dataArray;
@@ -185,11 +186,18 @@ static NSInteger kNumberForPage = 8;
     }
     YYIKeyboardSettingModel *model = _dataArray[indexPath.row];
     BOOL oneHandedActive = model.operation == YYIKeyboardOperationOneHanded && [YYIKeyboardLocalStorage share].isOneHandedEnabled;
+    // 未开启完全访问时剪贴板 / 常用语入口置灰，点击仍走 delegate，由键盘层提示原因
+    BOOL accessDisabled = (model.operation == YYIKeyboardOperationShortcutPhrase || model.operation == YYIKeyboardOperationClipboard) && ![YYILocalStorageManager share].hasFullAccess;
     cell.titleLabel.text = model.title;
     UIImage *image = [UIImage imageNamed:model.imageName];
     cell.imageView.image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
-    cell.imageView.tintColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_textColor];
-    cell.titleLabel.textColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#878787" darkHexString:@"#A7A7AD"];
+    if (accessDisabled) {
+        cell.imageView.tintColor = [UIColor yyi_colorWithLightHexString:@"#C7C7CC" darkHexString:@"#5A5A5E"];
+        cell.titleLabel.textColor = [UIColor yyi_colorWithLightHexString:@"#C7C7CC" darkHexString:@"#5A5A5E"];
+    } else {
+        cell.imageView.tintColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_textColor];
+        cell.titleLabel.textColor = oneHandedActive ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#878787" darkHexString:@"#A7A7AD"];
+    }
 
     cell.badgeButton.hidden = !_menuEditMode;
     if (_menuEditMode) {

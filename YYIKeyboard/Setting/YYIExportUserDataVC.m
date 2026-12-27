@@ -24,7 +24,14 @@
     self.title = @"导出用户数据";
     self.view.backgroundColor = [UIColor yyi_pageBackgroundColor];
     self.modules = [YYIUserDataBackupManager allModules];
-    self.selectedModules = [NSMutableSet setWithArray:[YYIUserDataBackupManager defaultExportModules]];
+    NSMutableSet<NSNumber *> *selected = [NSMutableSet set];
+    BOOL fullAccess = [YYIUserDataBackupManager hasBackupFullAccess];
+    for (NSNumber *module in [YYIUserDataBackupManager defaultExportModules]) {
+        if (fullAccess || ![YYIUserDataBackupManager requiresFullAccessForModule:(YYIBackupModule)module.integerValue]) {
+            [selected addObject:module];
+        }
+    }
+    self.selectedModules = selected;
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"导出"
                                                                               style:UIBarButtonItemStyleDone
                                                                              target:self
@@ -116,18 +123,29 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     YYIPrivacySettingCell *cell = [tableView dequeueReusableCellWithIdentifier:@"moduleCell" forIndexPath:indexPath];
-    cell.selectionStyle = UITableViewCellSelectionStyleDefault;
     YYIBackupModule module = (YYIBackupModule)self.modules[indexPath.row].integerValue;
-    BOOL selected = [self.selectedModules containsObject:@(module)];
+    BOOL restricted = ![YYIUserDataBackupManager hasBackupFullAccess] &&
+                      [YYIUserDataBackupManager requiresFullAccessForModule:module];
+    BOOL selected = !restricted && [self.selectedModules containsObject:@(module)];
+    NSString *detail = [YYIUserDataBackupManager detailForModule:module];
+    if (restricted) {
+        detail = [detail stringByAppendingFormat:@"\n%@", [YYIUserDataBackupManager fullAccessRequiredReason]];
+    }
     [cell configureWithTitle:[YYIUserDataBackupManager titleForModule:module]
-                      detail:[YYIUserDataBackupManager detailForModule:module]
-               accessoryType:selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone];
+                      detail:detail
+               accessoryType:selected ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone
+                     enabled:!restricted];
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     NSNumber *module = self.modules[indexPath.row];
+    if (![YYIUserDataBackupManager hasBackupFullAccess] &&
+        [YYIUserDataBackupManager requiresFullAccessForModule:(YYIBackupModule)module.integerValue]) {
+        [self showAlertWithTitle:@"暂不可用" message:[YYIUserDataBackupManager fullAccessRequiredReason]];
+        return;
+    }
     if ([self.selectedModules containsObject:module]) {
         [self.selectedModules removeObject:module];
     } else {
@@ -164,7 +182,12 @@
 }
 
 - (NSString *)footerText {
-    return @"系统词库、opencc 与应用资源不会打包进备份。\n本次仅导出主应用可管理的设置与剪贴板；常用语、自造词与键盘布局暂不包含。";
+    NSString *text = @"系统词库、opencc 与应用资源不会打包进备份。\n导出常用语与自造词前请先收起键盘；键盘菜单定制不在备份范围内。";
+    if (![YYIUserDataBackupManager hasBackupFullAccess]) {
+        text = [text stringByAppendingFormat:@"\n未开启完全访问：常用语、自造词、键盘布局与剪贴板不可导出；%@。",
+                [YYIUserDataBackupManager fullAccessRequiredReason]];
+    }
+    return text;
 }
 
 #pragma mark - Export

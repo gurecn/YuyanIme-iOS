@@ -22,6 +22,7 @@
 #import "YYINumKeyboardView.h"
 #import "UIScrollView+YYIScrollEdgeEffect.h"
 #import "YYIPrivacyManager.h"
+#import "YYIUserDataMigration.h"
 #import "YYIPasteboardAllowGuideView.h"
 
 @interface YYIKeyboardViewController ()<YYIPasteboardMonitorDelegate> {
@@ -49,6 +50,7 @@ static BOOL kNeedsInputModeSwitchKey;
 - (void)setupData {
     _keyboardRecoderArray = [NSMutableArray array];
     [YYIGroupFileManager markKeyboardAlive];
+    [YYIGroupFileManager markKeyboardFullAccess:self.hasFullAccess];
     [YYIKeyboardFeedbackManager share].enable = self.hasFullAccess;
     [YYILocalStorageManager share].hasFullAccess = self.hasFullAccess;
     if (self.hasFullAccess) {
@@ -57,6 +59,7 @@ static BOOL kNeedsInputModeSwitchKey;
         [[YYIPasteboardMonitor share] addDelegate:self];
     }
     [[YYILocalStorageManager share] reloadUserDefaults];
+    [[YYIKeyboardLocalStorage share] reloadFromDefaults];
     [self setupRimeWithPrivacy];
 }
 
@@ -65,18 +68,26 @@ static BOOL kNeedsInputModeSwitchKey;
     YYIPrivacyMode mode = [YYIPrivacyManager mode];
     if (hasPending) {
         [YYIRime cleanupRime];
-        [YYIPrivacyManager removeUserDictionaryFiles];
-        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
     } else {
-        [YYIRime setupRimeWithShareDataPath:nil userDataPath:[YYIGroupFileManager imeUserDataPath].path];
+        // 引擎按需建会话；启动引擎前确保旧会话已释放 LevelDB 锁
+        [YYIRime flushUserData];
     }
+    // 旧版用户数据还在扩展沙盒：先一次性上收到共享目录，再按路径交给引擎
+    [YYIUserDataMigration migrateIfNeededWithFullAccess:self.hasFullAccess];
+    NSString *userDataPath = [YYIGroupFileManager imeUserDataPathWithFullAccess:self.hasFullAccess].path;
+    if (hasPending) {
+        [YYIPrivacyManager removeUserDictionaryFiles];
+    }
+    [YYIRime setupRimeWithShareDataPath:nil userDataPath:userDataPath];
     if (hasPending) {
         if (mode == YYIPrivacyModeIncognito) {
             [YYIPhraseStore clearAll];
+            [YYIUserDataMigration removeLegacyPhrasesFile];
         }
         [YYIPrivacyManager markCleanupApplied:[YYIPrivacyManager pendingCleanupToken]];
     }
-    [YYIRime setPrivacyMode:(mode != YYIPrivacyModeNormal)];
+    // 未授权时按隐私档下发：引擎停止学习用户词，*.userdb 不再增长
+    [YYIRime setPrivacyMode:(mode != YYIPrivacyModeNormal) || !self.hasFullAccess];
 }
 
 - (void)setupUIs {
@@ -104,24 +115,29 @@ static BOOL kNeedsInputModeSwitchKey;
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     [_inputContentView collapseOneHandedControls];
+    [YYIGroupFileManager markKeyboardFullAccess:self.hasFullAccess];
+    [YYILocalStorageManager share].hasFullAccess = self.hasFullAccess;
     // 与 viewDidDisappear: 的停表配对；无「允许完全访问」时本来就不轮询
     if (self.hasFullAccess) {
         [[YYIPasteboardMonitor share] start];
         [[YYIPasteboardMonitor share] addDelegate:self];
+    } else {
+        [[YYIPasteboardMonitor share] stop];
     }
     [[YYILocalStorageManager share] reloadUserDefaults];
+    [[YYIKeyboardLocalStorage share] reloadFromDefaults];
     if ([YYIPrivacyManager hasPendingCleanup]) {
         [self setupRimeWithPrivacy];
         [self reloadKeyboard];
         return;
     }
+    // 授权状态或隐私档可能刚变化，先下发再决定是否重建键面
+    [YYIRime setPrivacyMode:[YYIPrivacyManager isPrivacyEnabled] || !self.hasFullAccess];
     // 键盘外修改了双拼方案/按键提示后，重新进入键盘时按需重建，避免沿用旧提示
     NSString *signature = [self layoutSettingSignature];
     if (_layoutSettingSignature.length > 0 && ![signature isEqualToString:_layoutSettingSignature]) {
         [self reloadKeyboard];
-        return;
     }
-    [YYIRime setPrivacyMode:[YYIPrivacyManager isPrivacyEnabled]];
 }
 
 - (NSString *)layoutSettingSignature {
@@ -355,50 +371,39 @@ static NSString *documentIdentifier = nil;
     switch (action) {
         case YYIKeyActionToZh: { // 中文全键盘
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeZh needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullZh;
-                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeFullZh;
-            }
+            // 未授权时 YYIKeyboardLocalStorage 自动回落扩展本地 defaults，不再静默丢弃
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullZh;
+            [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeFullZh;
             break;
         }
 
         case YYIKeyActionToNineZh: { // 中文九键盘
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeNineZh needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeNineZh;
-                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeNineZh;
-            }
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeNineZh;
+            [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeNineZh;
             break;
         }
         case YYIKeyActionToDoublePinyin: { // 双拼全键盘
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeDoublePinyin needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeDoublePinyin;
-                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeDoublePinyin;
-            }
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeDoublePinyin;
+            [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeDoublePinyin;
             break;
         }
         case YYIKeyActionToLx17: { // 乱序17
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeLx17 needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeLx17;
-                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeLx17;
-            }
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeLx17;
+            [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeLx17;
             break;
         }
         case YYIKeyActionToStroke: { // 笔画
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeStroke needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeStroke;
-                [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeStroke;
-            }
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeStroke;
+            [YYIKeyboardLocalStorage share].chineseKeyboardType = YYIDefaultKeyboardTypeStroke;
             break;
         }
         case YYIKeyActionToEn: { // 英文全键盘
             keyboard = [YYIKeyboardView keyboardView:YYIKeyboardTypeEn needsInputModeSwitchKey:kNeedsInputModeSwitchKey];
-            if (self.hasFullAccess) {
-                [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullEn;
-            }
+            [YYIKeyboardLocalStorage share].keyboardType = YYIDefaultKeyboardTypeFullEn;
             break;
         }
         case YYIKeyActionToNum: {// 数字键盘
@@ -437,6 +442,19 @@ static NSString *documentIdentifier = nil;
     switch (action) {
         case YYIKeyboardOperationBackDelete: {
             [self deleteBackward];
+            break;
+        }
+        case YYIKeyboardOperationClipboard:
+        case YYIKeyboardOperationShortcutPhrase: {
+            if (!self.hasFullAccess) {
+                [_inputContentView yyi_showToast:@"请先在系统设置中开启语燕的「允许完全访问」"];
+                break;
+            }
+            if (_inputContentView.operationViewController.operation == action) {
+                [_inputContentView setupOperationViewControllerWithOperation:YYIKeyboardOperationRemove];
+            } else {
+                [_inputContentView setupOperationViewControllerWithOperation:action];
+            }
             break;
         }
         case YYIKeyboardOperationShowMoreSetting: {
@@ -531,6 +549,9 @@ static NSString *documentIdentifier = nil;
 }
 
 - (void)pasteboardDidChanged:(NSString *)string {
+    if (!self.hasFullAccess) {
+        return;
+    }
     if ([YYIPrivacyManager isIncognito]) {
         return;
     }

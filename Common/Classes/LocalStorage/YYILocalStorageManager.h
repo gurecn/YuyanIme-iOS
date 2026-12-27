@@ -35,6 +35,9 @@ extern NSString * const YYISettingKeyKeyPressVibrationLevel;
 
 + (instancetype)share;
 
+/// 当前进程是否为键盘扩展
++ (BOOL)isAppExtension;
+
 - (void)reloadUserDefaults;
 - (void)createDB;
 

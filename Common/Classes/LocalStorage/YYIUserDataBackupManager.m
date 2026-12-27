@@ -10,6 +10,10 @@
 #import "YYIKBSettingModel.h"
 #import "YYIPasteboardStorageModel.h"
 #import "YYIDataBase.h"
+#import "YYIPhraseFileStore.h"
+#import "YYIUserDataLockProbe.h"
+#import "YYIKeyboardLocalStorage.h"
+#import <CoreFoundation/CoreFoundation.h>
 #include <math.h>
 #include <zlib.h>
 
@@ -17,10 +21,79 @@ NSErrorDomain const YYIBackupErrorDomain = @"com.yuyan.pinyin.backup";
 
 static const uint64_t kMaxZipEntryUncompressedSize = 512ULL * 1024 * 1024;
 
+// 键盘几何合法范围：与 YYIInputView 的夹取范围、HarmonyOS 备份校验一致
+static const double kBackupMinKeyboardHeight = 150.0;
+static const double kBackupMaxKeyboardHeight = 320.0;
+static const double kBackupMinKeyboardWidthRatio = 0.65;
+static const double kBackupMinOneHandedWidthRatio = 0.5;
+static const double kBackupMaxWidthRatio = 1.0;
+static const double kBackupMinOffsetRatio = -1.0;
+static const double kBackupMaxOffsetRatio = 1.0;
+
 static NSError *YYIBackupMakeError(YYIBackupError code, NSString *description) {
     return [NSError errorWithDomain:YYIBackupErrorDomain
                                code:code
                            userInfo:@{NSLocalizedDescriptionKey: description ?: @""}];
+}
+
+static BOOL YYIUserDictIsSafeSegment(NSString *name) {
+    if (name.length == 0 || [name containsString:@"/"] || [name isEqualToString:@"."] || [name isEqualToString:@".."]) {
+        return NO;
+    }
+    for (NSUInteger i = 0; i < name.length; i++) {
+        unichar ch = [name characterAtIndex:i];
+        BOOL isAlpha = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z');
+        BOOL isDigit = ch >= '0' && ch <= '9';
+        if (!isAlpha && !isDigit && ch != '.' && ch != '_' && ch != '-') {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+static BOOL YYIJSONNumberValue(id value, double *outValue) {
+    if (![value isKindOfClass:[NSNumber class]]) {
+        return NO;
+    }
+    if (CFGetTypeID((__bridge CFTypeRef)value) == CFBooleanGetTypeID()) {
+        return NO;
+    }
+    double number = [(NSNumber *)value doubleValue];
+    if (!isfinite(number)) {
+        return NO;
+    }
+    if (outValue) {
+        *outValue = number;
+    }
+    return YES;
+}
+
+static BOOL YYIJSONBoolValue(id value, BOOL *outValue) {
+    if (![value isKindOfClass:[NSNumber class]]) {
+        return NO;
+    }
+    if (CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
+        return NO;
+    }
+    if (outValue) {
+        *outValue = [(NSNumber *)value boolValue];
+    }
+    return YES;
+}
+
+static BOOL YYIJSONIntegerValue(id value, NSInteger minValue, NSInteger maxValue, NSInteger *outValue) {
+    double number = 0;
+    if (!YYIJSONNumberValue(value, &number)) {
+        return NO;
+    }
+    double rounded = round(number);
+    if (fabs(number - rounded) >= 0.001 || rounded < (double)minValue || rounded > (double)maxValue) {
+        return NO;
+    }
+    if (outValue) {
+        *outValue = (NSInteger)rounded;
+    }
+    return YES;
 }
 
 #pragma mark - ZIP 写入（仅 Store，不压缩）
@@ -252,11 +325,26 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
 
 #pragma mark - 导出管理
 
+@interface YYIUserDataBackupManager ()
++ (NSArray<NSDictionary *> *)phrasesPayloadWithError:(NSError * _Nullable * _Nullable)error;
++ (NSDictionary<NSString *, id> *)keyboardLayoutPayload;
++ (NSArray<NSString *> *)userDictUnitNamesAtRoot:(NSString *)root;
++ (BOOL)addUserDictToWriter:(YYIBackupZipWriter *)writer error:(NSError * _Nullable * _Nullable)error;
++ (BOOL)addDirectoryContentsAtPath:(NSString *)directory
+                         zipPrefix:(NSString *)zipPrefix
+                            writer:(YYIBackupZipWriter *)writer
+                             error:(NSError * _Nullable * _Nullable)error;
++ (BOOL)validateFullAccessForModules:(NSSet<NSNumber *> *)modules error:(NSError * _Nullable * _Nullable)error;
+@end
+
 @implementation YYIUserDataBackupManager
 
 + (NSArray<NSNumber *> *)allModules {
     return @[
         @(YYIBackupModuleSettings),
+        @(YYIBackupModulePhrases),
+        @(YYIBackupModuleUserDict),
+        @(YYIBackupModuleKeyboardLayout),
         @(YYIBackupModuleClipboard),
     ];
 }
@@ -264,12 +352,18 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
 + (NSArray<NSNumber *> *)defaultExportModules {
     return @[
         @(YYIBackupModuleSettings),
+        @(YYIBackupModulePhrases),
+        @(YYIBackupModuleUserDict),
+        @(YYIBackupModuleKeyboardLayout),
     ];
 }
 
 + (NSArray<NSNumber *> *)defaultImportModules {
     return @[
         @(YYIBackupModuleSettings),
+        @(YYIBackupModulePhrases),
+        @(YYIBackupModuleUserDict),
+        @(YYIBackupModuleKeyboardLayout),
     ];
 }
 
@@ -277,6 +371,12 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
     switch (module) {
         case YYIBackupModuleSettings:
             return @"settings";
+        case YYIBackupModulePhrases:
+            return @"phrases";
+        case YYIBackupModuleUserDict:
+            return @"user_dict";
+        case YYIBackupModuleKeyboardLayout:
+            return @"keyboard_layout";
         case YYIBackupModuleClipboard:
             return @"clipboard";
     }
@@ -287,6 +387,12 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
     switch (module) {
         case YYIBackupModuleSettings:
             return @"设置";
+        case YYIBackupModulePhrases:
+            return @"常用语";
+        case YYIBackupModuleUserDict:
+            return @"自造词";
+        case YYIBackupModuleKeyboardLayout:
+            return @"键盘布局与大小";
         case YYIBackupModuleClipboard:
             return @"剪贴板历史";
     }
@@ -297,10 +403,57 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
     switch (module) {
         case YYIBackupModuleSettings:
             return @"输入设置、按键音效与候选词字号";
+        case YYIBackupModulePhrases:
+            return @"自定义短语与快捷编码";
+        case YYIBackupModuleUserDict:
+            return @"输入学习得到的词与词频";
+        case YYIBackupModuleKeyboardLayout:
+            return @"键盘类型、高度、宽度与位置";
         case YYIBackupModuleClipboard:
             return @"剪贴板历史（最多 150 条）";
     }
     return @"";
+}
+
++ (NSArray<NSNumber *> *)fullAccessRequiredModules {
+    return @[
+        @(YYIBackupModulePhrases),
+        @(YYIBackupModuleUserDict),
+        @(YYIBackupModuleKeyboardLayout),
+        @(YYIBackupModuleClipboard),
+    ];
+}
+
++ (BOOL)requiresFullAccessForModule:(YYIBackupModule)module {
+    return [[self fullAccessRequiredModules] containsObject:@(module)];
+}
+
++ (BOOL)hasBackupFullAccess {
+    return [YYIGroupFileManager isKeyboardFullAccessMarked];
+}
+
++ (NSString *)fullAccessRequiredReason {
+    return @"需在系统设置中开启语燕的「允许完全访问」并打开一次键盘";
+}
+
++ (BOOL)validateFullAccessForModules:(NSSet<NSNumber *> *)modules error:(NSError * _Nullable * _Nullable)error {
+    if ([self hasBackupFullAccess]) {
+        return YES;
+    }
+    for (NSNumber *number in [self fullAccessRequiredModules]) {
+        if (![modules containsObject:number]) {
+            continue;
+        }
+        YYIBackupModule module = (YYIBackupModule)number.integerValue;
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorFullAccessRequired,
+                                        [NSString stringWithFormat:@"使用「%@」%@，当前仅「设置」模块可用",
+                                         [self titleForModule:module],
+                                         [self fullAccessRequiredReason]]);
+        }
+        return NO;
+    }
+    return YES;
 }
 
 #pragma mark - 导出
@@ -373,12 +526,146 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
     return @{@"entries": entries};
 }
 
++ (NSArray<NSDictionary *> *)phrasesPayloadWithError:(NSError * _Nullable * _Nullable)error {
+    NSString *path = [YYIPhraseFileStore defaultFilePath];
+    if (path.length == 0) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorReadFailed, @"无法访问共享用户数据目录");
+        }
+        return nil;
+    }
+    NSError *readError = nil;
+    NSArray<YYIPhraseFileEntry *> *entries = [YYIPhraseFileStore readEntriesAtPath:path error:&readError];
+    if (!entries) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorReadFailed,
+                                        readError.localizedDescription ?: @"读取常用语失败");
+        }
+        return nil;
+    }
+    NSMutableArray<NSDictionary *> *result = [NSMutableArray arrayWithCapacity:entries.count];
+    for (YYIPhraseFileEntry *entry in entries) {
+        [result addObject:@{
+            @"codes": entry.codes ?: @[],
+            @"content": entry.content ?: @"",
+            @"keep": @(entry.keep),
+            @"updatedAt": @(entry.updatedAt),
+        }];
+    }
+    return result;
+}
+
++ (NSDictionary<NSString *, id> *)keyboardLayoutPayload {
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    [storage reloadFromDefaults];
+    return @{
+        @"keyboardType": @(storage.keyboardType),
+        @"chineseKeyboardType": @(storage.chineseKeyboardType),
+        @"keyboardHeight": @(storage.keyboardHeight),
+        @"keyboardWidthRatio": @(storage.keyboardWidthRatio),
+        @"keyboardOffsetRatio": @(storage.keyboardOffsetXRatio),
+        @"oneHandedEnabled": @(storage.isOneHandedEnabled),
+        @"oneHandedKeyboardHeight": @(storage.oneHandedKeyboardHeight),
+        @"oneHandedWidthRatio": @(storage.oneHandedWidthRatio),
+        @"oneHandedOffsetRatio": @(storage.oneHandedOffsetXRatio),
+    };
+}
+
++ (NSArray<NSString *> *)userDictUnitNamesAtRoot:(NSString *)root {
+    NSMutableArray<NSString *> *units = [NSMutableArray array];
+    if (root.length == 0) {
+        return units;
+    }
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSArray<NSString *> *names = [fm contentsOfDirectoryAtPath:root error:nil] ?: @[];
+    for (NSString *name in names) {
+        if ([name rangeOfString:@".userdb"].location == NSNotFound || !YYIUserDictIsSafeSegment(name)) {
+            continue;
+        }
+        BOOL isDirectory = NO;
+        if ([fm fileExistsAtPath:[root stringByAppendingPathComponent:name] isDirectory:&isDirectory] && isDirectory) {
+            [units addObject:name];
+        }
+    }
+    return [units sortedArrayUsingSelector:@selector(compare:)];
+}
+
++ (BOOL)addUserDictToWriter:(YYIBackupZipWriter *)writer error:(NSError * _Nullable * _Nullable)error {
+    NSString *root = [YYIGroupFileManager rimeUserDataPath].path;
+    if (root.length == 0) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorReadFailed, @"无法访问共享用户数据目录");
+        }
+        return NO;
+    }
+    NSArray<NSString *> *units = [self userDictUnitNamesAtRoot:root];
+    for (NSString *unit in units) {
+        NSString *unitRoot = [root stringByAppendingPathComponent:unit];
+        NSString *zipPrefix = [NSString stringWithFormat:@"user_dict/rime/%@", unit];
+        if (![self addDirectoryContentsAtPath:unitRoot zipPrefix:zipPrefix writer:writer error:error]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
++ (BOOL)addDirectoryContentsAtPath:(NSString *)directory
+                         zipPrefix:(NSString *)zipPrefix
+                            writer:(YYIBackupZipWriter *)writer
+                             error:(NSError * _Nullable * _Nullable)error {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSArray<NSString *> *names = [fm contentsOfDirectoryAtPath:directory error:nil] ?: @[];
+    names = [names sortedArrayUsingSelector:@selector(compare:)];
+    for (NSString *name in names) {
+        if (!YYIUserDictIsSafeSegment(name)) {
+            continue;
+        }
+        NSString *itemPath = [directory stringByAppendingPathComponent:name];
+        BOOL isDirectory = NO;
+        if (![fm fileExistsAtPath:itemPath isDirectory:&isDirectory]) {
+            continue;
+        }
+        NSString *entryName = [zipPrefix stringByAppendingFormat:@"/%@", name];
+        if (isDirectory) {
+            if (![self addDirectoryContentsAtPath:itemPath zipPrefix:entryName writer:writer error:error]) {
+                return NO;
+            }
+            continue;
+        }
+        NSError *readError = nil;
+        NSData *data = [NSData dataWithContentsOfFile:itemPath options:NSDataReadingMappedIfSafe error:&readError];
+        if (!data) {
+            if (error) {
+                *error = YYIBackupMakeError(YYIBackupErrorReadFailed,
+                                            [NSString stringWithFormat:@"读取用户词库文件失败：%@ %@",
+                                                                       name, readError.localizedDescription ?: @""]);
+            }
+            return NO;
+        }
+        if (![writer addData:data name:entryName error:error]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
 + (BOOL)exportToURL:(NSURL *)destinationURL
             modules:(NSSet<NSNumber *> *)modules
               error:(NSError * _Nullable * _Nullable)error {
     if (modules.count == 0) {
         if (error) {
             *error = YYIBackupMakeError(YYIBackupErrorNothingSelected, @"请至少选择一项");
+        }
+        return NO;
+    }
+    if (![self validateFullAccessForModules:modules error:error]) {
+        return NO;
+    }
+    BOOL needsEngineFiles = [modules containsObject:@(YYIBackupModulePhrases)] ||
+                            [modules containsObject:@(YYIBackupModuleUserDict)];
+    if (needsEngineFiles && [YYIUserDataLockProbe isBusy]) {
+        if (error) {
+            *error = [YYIUserDataLockProbe busyError];
         }
         return NO;
     }
@@ -404,6 +691,30 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
             case YYIBackupModuleSettings: {
                 NSData *data = [self jsonDataForObject:[self settingsPayload] error:&localError];
                 if (!data || ![writer addData:data name:@"settings.json" error:&localError]) {
+                    break;
+                }
+                continue;
+            }
+            case YYIBackupModulePhrases: {
+                NSArray<NSDictionary *> *entries = [self phrasesPayloadWithError:&localError];
+                if (!entries) {
+                    break;
+                }
+                NSData *data = [self jsonDataForObject:@{@"entries": entries} error:&localError];
+                if (!data || ![writer addData:data name:@"phrases.json" error:&localError]) {
+                    break;
+                }
+                continue;
+            }
+            case YYIBackupModuleUserDict: {
+                if (![self addUserDictToWriter:writer error:&localError]) {
+                    break;
+                }
+                continue;
+            }
+            case YYIBackupModuleKeyboardLayout: {
+                NSData *data = [self jsonDataForObject:[self keyboardLayoutPayload] error:&localError];
+                if (!data || ![writer addData:data name:@"keyboard_layout.json" error:&localError]) {
                     break;
                 }
                 continue;
@@ -979,6 +1290,131 @@ static NSArray<NSDictionary *> *YYINormalizedClipboardEntries(id payload) {
     return result;
 }
 
+static NSArray<YYIPhraseFileEntry *> *YYINormalizedPhraseEntries(id payload) {
+    if (![payload isKindOfClass:[NSDictionary class]]) {
+        return @[];
+    }
+    id rawEntries = ((NSDictionary *)payload)[@"entries"];
+    if (![rawEntries isKindOfClass:[NSArray class]]) {
+        return @[];
+    }
+    NSMutableArray<YYIPhraseFileEntry *> *rawList = [NSMutableArray array];
+    for (id raw in (NSArray *)rawEntries) {
+        if (![raw isKindOfClass:[NSDictionary class]]) {
+            continue;
+        }
+        NSDictionary *item = raw;
+        id content = item[@"content"];
+        id codes = item[@"codes"];
+        if (![content isKindOfClass:[NSString class]] || ![codes isKindOfClass:[NSArray class]]) {
+            continue;
+        }
+        YYIPhraseFileEntry *entry = [YYIPhraseFileEntry new];
+        entry.content = content;
+        entry.codes = codes;
+        BOOL keep = NO;
+        if (!YYIJSONBoolValue(item[@"keep"], &keep)) {
+            keep = NO;
+        }
+        entry.keep = keep;
+        double updatedAt = 0;
+        if (YYIJSONNumberValue(item[@"updatedAt"], &updatedAt) && updatedAt > 0) {
+            entry.updatedAt = (long long)llround(updatedAt);
+        }
+        [rawList addObject:entry];
+    }
+    return [YYIPhraseFileStore normalizedEntries:rawList];
+}
+
+static NSDictionary<NSString *, id> *YYIValidatedKeyboardLayout(id payload) {
+    NSMutableDictionary<NSString *, id> *result = [NSMutableDictionary dictionary];
+    if (![payload isKindOfClass:[NSDictionary class]]) {
+        return result;
+    }
+    NSDictionary *dict = payload;
+    NSInteger integerValue = 0;
+    if (YYIJSONIntegerValue(dict[@"keyboardType"],
+                            YYIDefaultKeyboardTypeNineZh,
+                            YYIDefaultKeyboardTypeStroke,
+                            &integerValue)) {
+        result[@"keyboardType"] = @(integerValue);
+    }
+    if (YYIJSONIntegerValue(dict[@"chineseKeyboardType"],
+                            YYIDefaultKeyboardTypeNineZh,
+                            YYIDefaultKeyboardTypeStroke,
+                            &integerValue)) {
+        result[@"chineseKeyboardType"] = @(integerValue);
+    }
+    double number = 0;
+    if (YYIJSONNumberValue(dict[@"keyboardHeight"], &number)) {
+        result[@"keyboardHeight"] = @(MIN(MAX(number, kBackupMinKeyboardHeight), kBackupMaxKeyboardHeight));
+    }
+    if (YYIJSONNumberValue(dict[@"keyboardWidthRatio"], &number)) {
+        result[@"keyboardWidthRatio"] = @(MIN(MAX(number, kBackupMinKeyboardWidthRatio), kBackupMaxWidthRatio));
+    }
+    if (YYIJSONNumberValue(dict[@"keyboardOffsetRatio"], &number)) {
+        result[@"keyboardOffsetRatio"] = @(MIN(MAX(number, kBackupMinOffsetRatio), kBackupMaxOffsetRatio));
+    }
+    BOOL flag = NO;
+    if (YYIJSONBoolValue(dict[@"oneHandedEnabled"], &flag)) {
+        result[@"oneHandedEnabled"] = @(flag);
+    }
+    if (YYIJSONNumberValue(dict[@"oneHandedKeyboardHeight"], &number)) {
+        result[@"oneHandedKeyboardHeight"] = @(MIN(MAX(number, kBackupMinKeyboardHeight), kBackupMaxKeyboardHeight));
+    }
+    if (YYIJSONNumberValue(dict[@"oneHandedWidthRatio"], &number)) {
+        result[@"oneHandedWidthRatio"] = @(MIN(MAX(number, kBackupMinOneHandedWidthRatio), kBackupMaxWidthRatio));
+    }
+    if (YYIJSONNumberValue(dict[@"oneHandedOffsetRatio"], &number)) {
+        result[@"oneHandedOffsetRatio"] = @(MIN(MAX(number, kBackupMinOffsetRatio), kBackupMaxOffsetRatio));
+    }
+    return result;
+}
+
+static NSDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *YYIUserDictZipUnits(YYIBackupZipReader *reader) {
+    NSString *prefix = @"user_dict/rime/";
+    NSMutableDictionary<NSString *, NSMutableArray<YYIBackupZipEntry *> *> *groups = [NSMutableDictionary dictionary];
+    for (YYIBackupZipEntry *entry in reader.entries) {
+        if (![entry.name hasPrefix:prefix]) {
+            continue;
+        }
+        NSString *rest = [entry.name substringFromIndex:prefix.length];
+        NSRange slashRange = [rest rangeOfString:@"/"];
+        if (slashRange.location == NSNotFound) {
+            continue;
+        }
+        NSString *unit = [rest substringToIndex:slashRange.location];
+        NSString *relative = [rest substringFromIndex:slashRange.location + 1];
+        if (relative.length == 0 ||
+            [unit rangeOfString:@".userdb"].location == NSNotFound ||
+            !YYIUserDictIsSafeSegment(unit)) {
+            continue;
+        }
+        BOOL safe = YES;
+        for (NSString *component in [relative componentsSeparatedByString:@"/"]) {
+            if (!YYIUserDictIsSafeSegment(component)) {
+                safe = NO;
+                break;
+            }
+        }
+        if (!safe) {
+            continue;
+        }
+        NSMutableArray<YYIBackupZipEntry *> *list = groups[unit];
+        if (!list) {
+            list = [NSMutableArray array];
+            groups[unit] = list;
+        }
+        [list addObject:entry];
+    }
+    NSMutableDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *result =
+        [NSMutableDictionary dictionaryWithCapacity:groups.count];
+    for (NSString *unit in groups) {
+        result[unit] = [groups[unit] copy];
+    }
+    return [result copy];
+}
+
 static id YYIJSONObjectFromEntry(YYIBackupZipReader *reader, NSString *name, NSError * _Nullable * _Nullable error) {
     YYIBackupZipEntry *entry = reader.entriesByName[name];
     if (!entry) {
@@ -1023,8 +1459,20 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
 @property (nonatomic, strong) YYIBackupZipReader *reader;
 @property (nonatomic, strong) NSDictionary<NSNumber *, NSNumber *> *moduleCounts;
 @property (nonatomic, strong) NSDictionary<NSString *, id> *validatedSettings;
+@property (nonatomic, strong) NSArray<YYIPhraseFileEntry *> *validatedPhrases;
+@property (nonatomic, strong) NSDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *userDictEntries;
+@property (nonatomic, copy) NSArray<NSString *> *userDictUnitOrder;
+@property (nonatomic, strong) NSDictionary<NSString *, id> *validatedKeyboardLayout;
 @property (nonatomic, strong) NSArray<NSDictionary *> *normalizedClipboard;
 - (void)applyValidatedSettings;
+- (void)applyValidatedKeyboardLayout;
+- (BOOL)importPhrasesWithEntries:(NSArray<YYIPhraseFileEntry *> *)entries
+                       overwrite:(BOOL)overwrite
+                           error:(NSError * _Nullable * _Nullable)error;
+- (BOOL)importUserDictWithEntries:(NSDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *)entries
+                            order:(NSArray<NSString *> *)order
+                        overwrite:(BOOL)overwrite
+                            error:(NSError * _Nullable * _Nullable)error;
 - (BOOL)importClipboardWithEntries:(NSArray<NSDictionary *> *)entries mode:(YYIImportMode)mode error:(NSError * _Nullable * _Nullable)error;
 @end
 
@@ -1117,6 +1565,33 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
                 }
                 break;
             }
+            case YYIBackupModulePhrases: {
+                NSDictionary<NSString *, id> *payload = YYIJSONDictionaryFromEntry(reader, @"phrases.json", NULL);
+                NSArray<YYIPhraseFileEntry *> *entries = YYINormalizedPhraseEntries(payload);
+                if (entries.count > 0) {
+                    session.validatedPhrases = entries;
+                    count = (NSInteger)entries.count;
+                }
+                break;
+            }
+            case YYIBackupModuleUserDict: {
+                NSDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *units = YYIUserDictZipUnits(reader);
+                if (units.count > 0) {
+                    session.userDictEntries = units;
+                    session.userDictUnitOrder = [[units allKeys] sortedArrayUsingSelector:@selector(compare:)];
+                    count = (NSInteger)session.userDictUnitOrder.count;
+                }
+                break;
+            }
+            case YYIBackupModuleKeyboardLayout: {
+                NSDictionary<NSString *, id> *payload = YYIJSONDictionaryFromEntry(reader, @"keyboard_layout.json", NULL);
+                NSDictionary<NSString *, id> *validated = YYIValidatedKeyboardLayout(payload);
+                if (validated.count > 0) {
+                    session.validatedKeyboardLayout = validated;
+                    count = 1;
+                }
+                break;
+            }
             case YYIBackupModuleClipboard: {
                 NSDictionary<NSString *, id> *payload = YYIJSONDictionaryFromEntry(reader, @"clipboard.json", NULL);
                 NSArray<NSDictionary *> *entries = YYINormalizedClipboardEntries(payload);
@@ -1156,9 +1631,23 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
         }
         return NO;
     }
+    if (![YYIUserDataBackupManager validateFullAccessForModules:selected error:error]) {
+        return NO;
+    }
 
     BOOL needsSettings = [selected containsObject:@(YYIBackupModuleSettings)];
+    BOOL needsPhrases = [selected containsObject:@(YYIBackupModulePhrases)];
+    BOOL needsUserDict = [selected containsObject:@(YYIBackupModuleUserDict)];
+    BOOL needsKeyboardLayout = [selected containsObject:@(YYIBackupModuleKeyboardLayout)];
     BOOL needsClipboard = [selected containsObject:@(YYIBackupModuleClipboard)];
+
+    // 先探锁再写任何模块，避免设置已落盘而用户词库被占用导致部分导入
+    if ((needsPhrases || needsUserDict) && [YYIUserDataLockProbe isBusy]) {
+        if (error) {
+            *error = [YYIUserDataLockProbe busyError];
+        }
+        return NO;
+    }
 
     NSError *localError = nil;
     if (needsSettings) {
@@ -1169,6 +1658,51 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
             return NO;
         }
         [self applyValidatedSettings];
+    }
+
+    if (needsPhrases) {
+        if (self.validatedPhrases.count == 0) {
+            if (error) {
+                *error = YYIBackupMakeError(YYIBackupErrorInvalidArchive, @"phrases.json 数据缺失");
+            }
+            return NO;
+        }
+        if (![self importPhrasesWithEntries:self.validatedPhrases
+                                  overwrite:mode == YYIImportModeOverwrite
+                                      error:&localError]) {
+            if (error) {
+                *error = localError ?: YYIBackupMakeError(YYIBackupErrorWriteFailed, @"导入常用语失败");
+            }
+            return NO;
+        }
+    }
+
+    if (needsUserDict) {
+        if (self.userDictUnitOrder.count == 0) {
+            if (error) {
+                *error = YYIBackupMakeError(YYIBackupErrorInvalidArchive, @"user_dict 数据缺失");
+            }
+            return NO;
+        }
+        if (![self importUserDictWithEntries:self.userDictEntries
+                                       order:self.userDictUnitOrder
+                                   overwrite:mode == YYIImportModeOverwrite
+                                       error:&localError]) {
+            if (error) {
+                *error = localError ?: YYIBackupMakeError(YYIBackupErrorWriteFailed, @"导入自造词失败");
+            }
+            return NO;
+        }
+    }
+
+    if (needsKeyboardLayout) {
+        if (self.validatedKeyboardLayout.count == 0) {
+            if (error) {
+                *error = YYIBackupMakeError(YYIBackupErrorInvalidArchive, @"keyboard_layout.json 数据缺失");
+            }
+            return NO;
+        }
+        [self applyValidatedKeyboardLayout];
     }
 
     if (needsClipboard) {
@@ -1268,10 +1802,220 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
     }
 }
 
+- (void)applyValidatedKeyboardLayout {
+    NSDictionary<NSString *, id> *values = self.validatedKeyboardLayout ?: @{};
+    if (values.count == 0) {
+        return;
+    }
+    YYIKeyboardLocalStorage *storage = [YYIKeyboardLocalStorage share];
+    // 先读回共享 defaults 的最新值，备份里缺失的字段保持本机当前值
+    [storage reloadFromDefaults];
+    BOOL needsGeometrySave = NO;
+    id value = values[@"keyboardType"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.keyboardType = [(NSNumber *)value integerValue];
+    }
+    value = values[@"chineseKeyboardType"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.chineseKeyboardType = [(NSNumber *)value integerValue];
+    }
+    value = values[@"keyboardHeight"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.keyboardHeight = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"keyboardWidthRatio"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.keyboardWidthRatio = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"keyboardOffsetRatio"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.keyboardOffsetXRatio = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"oneHandedEnabled"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.oneHandedEnabled = [(NSNumber *)value boolValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"oneHandedKeyboardHeight"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.oneHandedKeyboardHeight = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"oneHandedWidthRatio"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.oneHandedWidthRatio = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    value = values[@"oneHandedOffsetRatio"];
+    if ([value isKindOfClass:[NSNumber class]]) {
+        storage.oneHandedOffsetXRatio = (CGFloat)[(NSNumber *)value doubleValue];
+        needsGeometrySave = YES;
+    }
+    if (needsGeometrySave) {
+        [storage saveGeometry];
+    }
+}
+
+- (BOOL)importPhrasesWithEntries:(NSArray<YYIPhraseFileEntry *> *)entries
+                       overwrite:(BOOL)overwrite
+                           error:(NSError * _Nullable * _Nullable)error {
+    if (entries.count == 0) {
+        return YES;
+    }
+    NSString *path = [YYIPhraseFileStore defaultFilePath];
+    if (path.length == 0) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorWriteFailed, @"无法访问共享用户数据目录");
+        }
+        return NO;
+    }
+    NSError *applyError = nil;
+    NSInteger written = [YYIPhraseFileStore applyEntries:entries
+                                                   toPath:path
+                                                overwrite:overwrite
+                                                    error:&applyError];
+    if (written < 0) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorWriteFailed,
+                                        applyError.localizedDescription ?: @"写入常用语失败");
+        }
+        return NO;
+    }
+    return YES;
+}
+
+- (BOOL)importUserDictWithEntries:(NSDictionary<NSString *, NSArray<YYIBackupZipEntry *> *> *)entries
+                            order:(NSArray<NSString *> *)order
+                        overwrite:(BOOL)overwrite
+                            error:(NSError * _Nullable * _Nullable)error {
+    if (order.count == 0) {
+        return YES;
+    }
+    NSString *destRoot = [YYIGroupFileManager rimeUserDataPath].path;
+    if (destRoot.length == 0) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorWriteFailed, @"无法访问共享用户数据目录");
+        }
+        return NO;
+    }
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSError *opError = nil;
+    if (![fm createDirectoryAtPath:destRoot withIntermediateDirectories:YES attributes:nil error:&opError]) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorWriteFailed,
+                                        [NSString stringWithFormat:@"创建用户数据目录失败：%@",
+                                                                   opError.localizedDescription ?: @""]);
+        }
+        return NO;
+    }
+    // 暂存目录与 UserData 同级，整套解完再改名进位，中途失败不影响本机词库
+    NSString *stageRoot = [destRoot stringByAppendingString:@"_stage"];
+    [fm removeItemAtPath:stageRoot error:nil];
+    if (![fm createDirectoryAtPath:stageRoot withIntermediateDirectories:YES attributes:nil error:&opError]) {
+        if (error) {
+            *error = YYIBackupMakeError(YYIBackupErrorWriteFailed,
+                                        [NSString stringWithFormat:@"创建自造词暂存目录失败：%@",
+                                                                   opError.localizedDescription ?: @""]);
+        }
+        return NO;
+    }
+
+    NSString *prefix = @"user_dict/rime/";
+    BOOL ok = YES;
+    NSString *failureMessage = nil;
+    NSError *failureError = nil;
+    for (NSString *unit in order) {
+        if (!ok) {
+            break;
+        }
+        NSString *stageUnit = [stageRoot stringByAppendingPathComponent:unit];
+        if (![fm createDirectoryAtPath:stageUnit withIntermediateDirectories:YES attributes:nil error:&opError]) {
+            ok = NO;
+            failureMessage = [NSString stringWithFormat:@"创建自造词目录失败：%@",
+                                                        opError.localizedDescription ?: unit];
+            break;
+        }
+        for (YYIBackupZipEntry *entry in entries[unit] ?: @[]) {
+            NSString *relative = [entry.name substringFromIndex:prefix.length + unit.length + 1];
+            NSString *destPath = [stageUnit stringByAppendingPathComponent:relative];
+            NSString *parent = [destPath stringByDeletingLastPathComponent];
+            if (![fm createDirectoryAtPath:parent withIntermediateDirectories:YES attributes:nil error:&opError]) {
+                ok = NO;
+                failureMessage = [NSString stringWithFormat:@"创建自造词子目录失败：%@",
+                                                            opError.localizedDescription ?: relative];
+                break;
+            }
+            NSError *entryError = nil;
+            NSData *data = [self.reader dataForEntry:entry error:&entryError];
+            if (!data) {
+                ok = NO;
+                failureError = entryError;
+                failureMessage = entryError.localizedDescription ?:
+                    [NSString stringWithFormat:@"读取自造词条目失败：%@", entry.name];
+                break;
+            }
+            if (![data writeToFile:destPath options:NSDataWritingAtomic error:&opError]) {
+                ok = NO;
+                failureMessage = [NSString stringWithFormat:@"写入自造词文件失败：%@",
+                                                            opError.localizedDescription ?: relative];
+                break;
+            }
+        }
+    }
+
+    if (ok && overwrite) {
+        NSArray<NSString *> *localUnits = [YYIUserDataBackupManager userDictUnitNamesAtRoot:destRoot];
+        for (NSString *local in localUnits) {
+            NSString *localPath = [destRoot stringByAppendingPathComponent:local];
+            NSError *removeError = nil;
+            if (![fm removeItemAtPath:localPath error:&removeError] && [fm fileExistsAtPath:localPath]) {
+                ok = NO;
+                failureMessage = [NSString stringWithFormat:@"删除本机自造词失败：%@",
+                                                            removeError.localizedDescription ?: local];
+                break;
+            }
+        }
+    }
+
+    if (ok) {
+        for (NSString *unit in order) {
+            NSString *stageUnit = [stageRoot stringByAppendingPathComponent:unit];
+            NSString *destUnit = [destRoot stringByAppendingPathComponent:unit];
+            // 合并模式也整套替换同名方案：LevelDB 的 MANIFEST 与 SST 不能混用两份
+            [fm removeItemAtPath:destUnit error:nil];
+            NSError *moveError = nil;
+            if ([fm moveItemAtPath:stageUnit toPath:destUnit error:&moveError]) {
+                continue;
+            }
+            NSError *copyError = nil;
+            if (![fm copyItemAtPath:stageUnit toPath:destUnit error:&copyError]) {
+                ok = NO;
+                failureMessage = [NSString stringWithFormat:@"写入自造词失败：%@",
+                                                            copyError.localizedDescription ?: unit];
+                break;
+            }
+        }
+    }
+
+    [fm removeItemAtPath:stageRoot error:nil];
+    if (!ok) {
+        if (error) {
+            *error = failureError ?: YYIBackupMakeError(YYIBackupErrorWriteFailed,
+                                                        failureMessage ?: @"导入自造词失败");
+        }
+        return NO;
+    }
+    return YES;
+}
+
 - (BOOL)importClipboardWithEntries:(NSArray<NSDictionary *> *)entries mode:(YYIImportMode)mode error:(NSError * _Nullable * _Nullable)error {
     if (entries.count == 0) {
         return YES;
     }
+    [YYIGroupFileManager migrateLegacyCommonDBIfNeeded];
     YYIDataBase *db = [[YYIDataBase alloc] initWithPath:[YYIGroupFileManager commonDBURL].path];
     if (!db || ![db createPasteboardTableIfNeeded]) {
         if (error) {

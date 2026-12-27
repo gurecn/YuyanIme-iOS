@@ -7,6 +7,7 @@
 #import "YYIInputViewToolBar.h"
 #import "YYIKeyboardLocalStorage.h"
 #import "YYIKeyboardSettingModel.h"
+#import "YYILocalStorageManager.h"
 #import "UIColor+YYIColor.h"
 #import "UIColor+YYIColorStandard.h"
 
@@ -149,6 +150,9 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
 
 - (void)layoutSubviews {
     [super layoutSubviews];
+    // 嵌套 xib 的子视图（settingButton / separatorView 等）约束要到 mainContentView 本次布局才生效，
+    // 不先布局会读到 xib 原始 745pt 宽度下的旧 frame，菜单按钮被排到可视区外
+    [self.mainContentView layoutIfNeeded];
     UIBezierPath *path = [UIBezierPath bezierPath];
     [path moveToPoint:CGPointMake(0, CGRectGetHeight(self.bounds))];
     [path addLineToPoint:CGPointMake(CGRectGetMidX(_settingButton.frame) - 4, CGRectGetHeight(self.bounds))];
@@ -273,10 +277,17 @@ static UIImage *YYIMenuBarIconImage(NSString *name) {
 }
 
 - (void)updateMenuItemStates {
+    BOOL hasFullAccess = [YYILocalStorageManager share].hasFullAccess;
     for (YYIMenuBarButton *button in self.menuButtons) {
         BOOL selected = [self isMenuSelected:button.menuID];
+        YYIKeyboardOperation operation = [YYIKeyboardSettingModel modelWithMenuID:button.menuID].operation;
+        BOOL accessDisabled = (operation == YYIKeyboardOperationShortcutPhrase || operation == YYIKeyboardOperationClipboard) && !hasFullAccess;
         button.backgroundColor = YYIMenuBarItemBackgroundColor();
-        button.tintColor = selected ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
+        if (accessDisabled) {
+            button.tintColor = [UIColor yyi_colorWithLightHexString:@"#C7C7CC" darkHexString:@"#5A5A5E"];
+        } else {
+            button.tintColor = selected ? [UIColor blue_1] : [UIColor yyi_colorWithLightHexString:@"#5D5D5D" darkHexString:@"#A7A7AD"];
+        }
         button.badgeView.hidden = !self.isMenuEditMode;
     }
 }

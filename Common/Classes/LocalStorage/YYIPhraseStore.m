@@ -6,6 +6,7 @@
 
 #import "YYIPhraseStore.h"
 #import "YYIRime.h"
+#import "YYILocalStorageManager.h"
 
 @implementation YYIPhrase
 @end
@@ -47,10 +48,17 @@
 #pragma mark - 存储
 
 + (NSArray<YYIPhrase *> *)allPhrases {
+    // 未授权不展示常用语；读通道与写通道同步关闭
+    if (![YYILocalStorageManager share].hasFullAccess) {
+        return @[];
+    }
     return [self phrasesFromText:[YYIRime phraseText]];
 }
 
 + (BOOL)addContent:(NSString *)content codes:(NSString *)codes {
+    if (![YYILocalStorageManager share].hasFullAccess) {
+        return NO;
+    }
     NSString *trimmedContent = [self trim:content];
     NSString *trimmedCodes = [self trim:codes];
     if (trimmedContent.length == 0 || trimmedCodes.length == 0) {
@@ -68,6 +76,9 @@
 }
 
 + (BOOL)removeContent:(NSString *)content {
+    if (![YYILocalStorageManager share].hasFullAccess) {
+        return NO;
+    }
     if ([self trim:content].length == 0) {
         return NO;
     }

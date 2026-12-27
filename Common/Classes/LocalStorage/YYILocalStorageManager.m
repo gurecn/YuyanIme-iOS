@@ -39,24 +39,38 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     return @[@"18", @"21", @"24", @"30", @"40"];
 }
 
-@interface YYIGroupUserDefaults : NSUserDefaults
-@end
+static NSString *kSettingsPrefsMigratedToGroupKey = @"kSettingsPrefsMigratedToGroup";
+
+/// 设置项全部键；迁移时只补 App Group 中缺失的键
+static NSArray<NSString *> *YYIAllSettingKeys(void) {
+    return @[
+        YYISettingKeyChineseJianFanEnable,
+        YYISettingKeyChineseAssociationEnable,
+        YYISettingKeyChineseAssociationDateEnable,
+        YYISettingKeySpaceThinkEnable,
+        YYISettingKeyCnEnInputEnable,
+        YYISettingKeyAutoShiftEnable,
+        YYISettingKeyEmojiInputEnable,
+        YYISettingKeyDoublePinyinSchemaMode,
+        YYISettingKeyKeyboardMnemonicShowEnable,
+        YYISettingKeySpaceSwipeMoveCursor,
+        YYISettingKeySwipeMoveCursorSpeed,
+        YYISettingKeyKeyboardBalloonShowEnable,
+        YYISettingKeyLongPressTimeout,
+        YYISettingKeyLx17WithLeftPrefixEnable,
+        YYISettingKeyCandidateSize,
+        YYISettingKeyKeyPressSoundEnable,
+        YYISettingKeyKeyPressSoundLevel,
+        YYISettingKeyKeyPressVibrationEnable,
+        YYISettingKeyKeyPressVibrationLevel,
+    ];
+}
 
 @interface YYILocalStorageManager () {
-    YYIGroupUserDefaults *_groupUserDefaults;
+    NSUserDefaults *_groupUserDefaults;
+    NSUserDefaults *_activeDefaults;
 }
 
-+ (BOOL)isAppExtension;
-
-@end
-
-@implementation YYIGroupUserDefaults
-- (void)setObject:(id)value forKey:(NSString *)defaultName {
-    if (![YYILocalStorageManager share].hasFullAccess) {
-        return;
-    }
-    [super setObject:value forKey:defaultName];
-}
 @end
 
 @implementation YYILocalStorageManager
@@ -73,7 +87,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 - (instancetype)init {
     self = [super init];
     if (self) {
-        _groupUserDefaults = [[YYIGroupUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
+        _groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
 
         NSString *filePath = [YYIGroupFileManager commonDBURL].path;
 
@@ -88,14 +102,45 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
             }
         }
 
+        [self migrateLocalSettingsToGroupIfNeeded];
+        _activeDefaults = [self activeDefaults];
         [self initForAPP];
     }
     return self;
 }
 
 - (void)reloadUserDefaults {
-    _groupUserDefaults = [[YYIGroupUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
+    _groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
+    [self migrateLocalSettingsToGroupIfNeeded];
+    _activeDefaults = [self activeDefaults];
     [self initForAPP];
+}
+
+- (NSUserDefaults *)activeDefaults {
+    // 未开启「允许完全访问」的键盘扩展读不到 App Group，退回扩展本地 defaults，设置写入不再静默丢弃
+    if (self.hasFullAccess) {
+        return _groupUserDefaults;
+    }
+    return [NSUserDefaults standardUserDefaults];
+}
+
+/// 扩展在开启完全访问后一次性把旧扩展本地设置补进 App Group，旧副本保留以便降级
+- (void)migrateLocalSettingsToGroupIfNeeded {
+    if (![YYILocalStorageManager isAppExtension] || !self.hasFullAccess) {
+        return;
+    }
+    NSUserDefaults *group = _groupUserDefaults;
+    if ([group boolForKey:kSettingsPrefsMigratedToGroupKey]) {
+        return;
+    }
+    NSUserDefaults *local = [NSUserDefaults standardUserDefaults];
+    for (NSString *key in YYIAllSettingKeys()) {
+        id value = [local objectForKey:key];
+        if (value != nil && [group objectForKey:key] == nil) {
+            [group setObject:value forKey:key];
+        }
+    }
+    [group setBool:YES forKey:kSettingsPrefsMigratedToGroupKey];
 }
 
 - (void)initForAPP {
@@ -118,6 +163,11 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 
 /// 每次操作现开现关：键盘扩展挂起时若还握着 SQLite 连接，系统会按 0xdead10cc（挂起时持有文件锁）结束进程
 - (YYIDataBase *)openDatabase {
+    // 未授权时既不打开也不建库，剪贴板历史读写一律不发生
+    if (!self.hasFullAccess) {
+        return nil;
+    }
+    [YYIGroupFileManager migrateLegacyCommonDBIfNeeded];
     NSString *path = [YYIGroupFileManager commonDBURL].path;
     if (path.length == 0) {
         return nil;
@@ -151,6 +201,9 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 #pragma mark - 剪贴板
 
 - (void)savePasteboardContent:(NSString *)content {
+    if (!self.hasFullAccess) {
+        return;
+    }
     @autoreleasepool {
         NSDate *now = [NSDate date];
         [[self openDatabase] savePasteboardContent:content createTime:now modifiedTime:now];
@@ -158,6 +211,9 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (NSArray *)queryPasteboardHistory {
+    if (!self.hasFullAccess) {
+        return @[];
+    }
     NSArray *result = nil;
     @autoreleasepool {
         result = [[self openDatabase] queryPasteboardHistoryWithLimit:kYYIMaxHistoryCount] ?: @[];
@@ -166,6 +222,9 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (BOOL)deletePasteboardHistory:(NSArray *)contents {
+    if (!self.hasFullAccess) {
+        return NO;
+    }
     BOOL success = NO;
     @autoreleasepool {
         success = [[self openDatabase] deletePasteboardContents:contents];
@@ -174,6 +233,9 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (BOOL)clearPasteboardHistory {
+    if (!self.hasFullAccess) {
+        return NO;
+    }
     BOOL success = NO;
     @autoreleasepool {
         success = [[self openDatabase] clearPasteboardHistory];
@@ -184,7 +246,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 #pragma mark - 设置
 
 - (BOOL)yyi_boolForKey:(NSString *)key defaultValue:(BOOL)defaultValue {
-    id value = [_groupUserDefaults objectForKey:key];
+    id value = [_activeDefaults objectForKey:key];
     if ([value isKindOfClass:[NSNumber class]]) {
         return [(NSNumber *)value boolValue];
     }
@@ -201,7 +263,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     settingModel.autoShift = [self yyi_boolForKey:YYISettingKeyAutoShiftEnable defaultValue:NO];
     settingModel.showEmoji = [self yyi_boolForKey:YYISettingKeyEmojiInputEnable defaultValue:YES];
 
-    id schema = [_groupUserDefaults objectForKey:YYISettingKeyDoublePinyinSchemaMode];
+    id schema = [_activeDefaults objectForKey:YYISettingKeyDoublePinyinSchemaMode];
     if ([schema isKindOfClass:[NSString class]] &&
         [[YYIKBSettingModel doublePinyinSchemaIdentifiers] containsObject:schema]) {
         settingModel.doublePinyinSchema = schema;
@@ -214,7 +276,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     settingModel.spaceSwipeMoveCursor =
         [self yyi_boolForKey:YYISettingKeySpaceSwipeMoveCursor defaultValue:YES];
 
-    NSInteger speed = [_groupUserDefaults integerForKey:YYISettingKeySwipeMoveCursorSpeed];
+    NSInteger speed = [_activeDefaults integerForKey:YYISettingKeySwipeMoveCursorSpeed];
     if (speed < 1 || speed > 50) {
         speed = 10;
     }
@@ -223,7 +285,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     settingModel.keyboardBalloonShow =
         [self yyi_boolForKey:YYISettingKeyKeyboardBalloonShowEnable defaultValue:NO];
     NSInteger longPressTimeout = 400;
-    id timeoutValue = [_groupUserDefaults objectForKey:YYISettingKeyLongPressTimeout];
+    id timeoutValue = [_activeDefaults objectForKey:YYISettingKeyLongPressTimeout];
     if ([timeoutValue isKindOfClass:[NSNumber class]]) {
         longPressTimeout = [(NSNumber *)timeoutValue integerValue];
     } else if ([timeoutValue isKindOfClass:[NSString class]]) {
@@ -246,36 +308,37 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
     if (!setting) {
         return;
     }
-    [_groupUserDefaults setBool:setting.jianFanChange forKey:YYISettingKeyChineseJianFanEnable];
-    [_groupUserDefaults setBool:setting.chineseThink forKey:YYISettingKeyChineseAssociationEnable];
-    [_groupUserDefaults setBool:setting.datePredict forKey:YYISettingKeyChineseAssociationDateEnable];
-    [_groupUserDefaults setBool:(setting.chineseThink ? setting.spaceThink : NO) forKey:YYISettingKeySpaceThinkEnable];
-    [_groupUserDefaults setBool:setting.cnEnInput forKey:YYISettingKeyCnEnInputEnable];
-    [_groupUserDefaults setBool:setting.autoShift forKey:YYISettingKeyAutoShiftEnable];
-    [_groupUserDefaults setBool:setting.showEmoji forKey:YYISettingKeyEmojiInputEnable];
+    NSUserDefaults *defaults = _activeDefaults;
+    [defaults setBool:setting.jianFanChange forKey:YYISettingKeyChineseJianFanEnable];
+    [defaults setBool:setting.chineseThink forKey:YYISettingKeyChineseAssociationEnable];
+    [defaults setBool:setting.datePredict forKey:YYISettingKeyChineseAssociationDateEnable];
+    [defaults setBool:(setting.chineseThink ? setting.spaceThink : NO) forKey:YYISettingKeySpaceThinkEnable];
+    [defaults setBool:setting.cnEnInput forKey:YYISettingKeyCnEnInputEnable];
+    [defaults setBool:setting.autoShift forKey:YYISettingKeyAutoShiftEnable];
+    [defaults setBool:setting.showEmoji forKey:YYISettingKeyEmojiInputEnable];
     NSString *schema = setting.doublePinyinSchema;
     if (schema.length == 0 || ![[YYIKBSettingModel doublePinyinSchemaIdentifiers] containsObject:schema]) {
         schema = @"flypy";
     }
-    [_groupUserDefaults setObject:schema forKey:YYISettingKeyDoublePinyinSchemaMode];
-    [_groupUserDefaults setBool:setting.doublePinyinMnemonic forKey:YYISettingKeyKeyboardMnemonicShowEnable];
-    [_groupUserDefaults setBool:setting.spaceSwipeMoveCursor forKey:YYISettingKeySpaceSwipeMoveCursor];
+    [defaults setObject:schema forKey:YYISettingKeyDoublePinyinSchemaMode];
+    [defaults setBool:setting.doublePinyinMnemonic forKey:YYISettingKeyKeyboardMnemonicShowEnable];
+    [defaults setBool:setting.spaceSwipeMoveCursor forKey:YYISettingKeySpaceSwipeMoveCursor];
     NSInteger speed = setting.spaceSwipeMoveCursorSpeed;
     if (speed < 1 || speed > 50) {
         speed = 10;
     }
-    [_groupUserDefaults setInteger:speed forKey:YYISettingKeySwipeMoveCursorSpeed];
-    [_groupUserDefaults setBool:setting.keyboardBalloonShow forKey:YYISettingKeyKeyboardBalloonShowEnable];
+    [defaults setInteger:speed forKey:YYISettingKeySwipeMoveCursorSpeed];
+    [defaults setBool:setting.keyboardBalloonShow forKey:YYISettingKeyKeyboardBalloonShowEnable];
     NSInteger longPressTimeout = setting.longPressTimeout;
     if (longPressTimeout < 100 || longPressTimeout > 700) {
         longPressTimeout = 400;
     }
-    [_groupUserDefaults setInteger:longPressTimeout forKey:YYISettingKeyLongPressTimeout];
-    [_groupUserDefaults setBool:setting.lx17WithLeftPrefix forKey:YYISettingKeyLx17WithLeftPrefixEnable];
+    [defaults setInteger:longPressTimeout forKey:YYISettingKeyLongPressTimeout];
+    [defaults setBool:setting.lx17WithLeftPrefix forKey:YYISettingKeyLx17WithLeftPrefixEnable];
 }
 
 - (float)candidateFontSize {
-    id raw = [_groupUserDefaults objectForKey:YYISettingKeyCandidateSize];
+    id raw = [_activeDefaults objectForKey:YYISettingKeyCandidateSize];
     NSString *text = nil;
     if ([raw isKindOfClass:[NSString class]]) {
         text = [(NSString *)raw stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
@@ -308,7 +371,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
             }
         }
     }
-    [_groupUserDefaults setObject:matched forKey:YYISettingKeyCandidateSize];
+    [_activeDefaults setObject:matched forKey:YYISettingKeyCandidateSize];
 }
 
 - (BOOL)keyPressSoundEnable {
@@ -316,11 +379,11 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (void)setKeyPressSoundEnable:(BOOL)keyPressSoundEnable {
-    [_groupUserDefaults setBool:keyPressSoundEnable forKey:YYISettingKeyKeyPressSoundEnable];
+    [_activeDefaults setBool:keyPressSoundEnable forKey:YYISettingKeyKeyPressSoundEnable];
 }
 
 - (NSInteger)keyPressSoundLevel {
-    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressSoundLevel];
+    id raw = [_activeDefaults objectForKey:YYISettingKeyKeyPressSoundLevel];
     NSInteger value = 50;
     if ([raw isKindOfClass:[NSNumber class]]) {
         value = [(NSNumber *)raw integerValue];
@@ -335,7 +398,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 
 - (void)setKeyPressSoundLevel:(NSInteger)keyPressSoundLevel {
     NSInteger value = MIN(MAX(keyPressSoundLevel, 0), 100);
-    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressSoundLevel];
+    [_activeDefaults setInteger:value forKey:YYISettingKeyKeyPressSoundLevel];
 }
 
 - (BOOL)keyPressVibrationEnable {
@@ -343,11 +406,11 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 }
 
 - (void)setKeyPressVibrationEnable:(BOOL)keyPressVibrationEnable {
-    [_groupUserDefaults setBool:keyPressVibrationEnable forKey:YYISettingKeyKeyPressVibrationEnable];
+    [_activeDefaults setBool:keyPressVibrationEnable forKey:YYISettingKeyKeyPressVibrationEnable];
 }
 
 - (NSInteger)keyPressVibrationLevel {
-    id raw = [_groupUserDefaults objectForKey:YYISettingKeyKeyPressVibrationLevel];
+    id raw = [_activeDefaults objectForKey:YYISettingKeyKeyPressVibrationLevel];
     NSInteger value = 1;
     if ([raw isKindOfClass:[NSNumber class]]) {
         value = [(NSNumber *)raw integerValue];
@@ -359,7 +422,7 @@ static NSArray<NSString *> *YYICandidateSizeStrings(void) {
 
 - (void)setKeyPressVibrationLevel:(NSInteger)keyPressVibrationLevel {
     NSInteger value = MIN(MAX(keyPressVibrationLevel, 1), 6);
-    [_groupUserDefaults setInteger:value forKey:YYISettingKeyKeyPressVibrationLevel];
+    [_activeDefaults setInteger:value forKey:YYISettingKeyKeyPressVibrationLevel];
 }
 
 - (BOOL)hasFullAccess {
