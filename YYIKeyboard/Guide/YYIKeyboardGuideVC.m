@@ -68,8 +68,10 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     if (_type == YYIKeyboardGuideTypeIMESelect) {
-        [_textField becomeFirstResponder];
-    } else {
+        if (!self.textField.isFirstResponder) {
+            [_textField becomeFirstResponder];
+        }
+    } else if (self.textField.isFirstResponder) {
         [self.textField resignFirstResponder];
     }
 }
@@ -101,15 +103,24 @@ static NSString *KSettingOpenedKey = @"YYIKeyboardSettingOpenedInThisInstall";
 
 #pragma mark - UIs
 - (void)updateContent:(YYIKeyboardGuideType)type {
+    BOOL typeChanged = (_type != type);
     _type = type;
     if (_type == YYIKeyboardGuideTypeIMEAdd) {
-        [self.textField resignFirstResponder];
-        [self stepIMEAdd];
-        self.imageView.frame = CGRectMake(38, CGRectGetMaxY(self.titleLabel.frame) + 30, CGRectGetWidth(self.view.bounds) -  38 * 2, CGRectGetHeight(self.view.bounds) - CGRectGetMaxY(self.titleLabel.frame) - self.view.safeAreaInsets.top - self.view.safeAreaInsets.bottom - 66);
+        if (self.textField.isFirstResponder) {
+            [self.textField resignFirstResponder];
+        }
+        if (typeChanged) {
+            [self stepIMEAdd];
+            self.imageView.frame = CGRectMake(38, CGRectGetMaxY(self.titleLabel.frame) + 30, CGRectGetWidth(self.view.bounds) -  38 * 2, CGRectGetHeight(self.view.bounds) - CGRectGetMaxY(self.titleLabel.frame) - self.view.safeAreaInsets.top - self.view.safeAreaInsets.bottom - 66);
+        }
     } else {
-        [_textField becomeFirstResponder];
-        [self stepIMEAddSelect];
-        self.imageView.frame = CGRectMake((CGRectGetWidth(self.view.bounds) - 220)/2.0, CGRectGetMaxY(self.cancelButton.frame) + 30, 220, 220);
+        if (typeChanged) {
+            [self stepIMEAddSelect];
+            self.imageView.frame = CGRectMake((CGRectGetWidth(self.view.bounds) - 220)/2.0, CGRectGetMaxY(self.cancelButton.frame) + 30, 220, 220);
+        }
+        if (!self.textField.isFirstResponder) {
+            [_textField becomeFirstResponder];
+        }
     }
 }
 
