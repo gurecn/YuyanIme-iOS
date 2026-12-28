@@ -23,6 +23,8 @@
     YYIKeyButton *_sendButton;
 
     BOOL _alwaysCapsLock;
+    // 单击 Shift 的首字母大写对整个词生效：打后续字母时键面复位，但候选与上屏仍保持首字母大写，直到单词上屏
+    BOOL _wordCapital;
     YYIRime *_engine;
 
     NSString *_previewText;
@@ -85,10 +87,15 @@
 
 - (void)reset {
     [_engine reset];
+    [self finishWordCapital];
 }
 
 - (void)backDelete {
     [_engine backspace];
+    // 退格把编码删空说明当前词已放弃，临时 Shift 复位
+    if (_previewText.length == 0) {
+        [self finishWordCapital];
+    }
 }
 
 #pragma mark - Data
@@ -96,6 +103,9 @@
     _engine = [[YYIRime alloc] initWithSchema:YYIRimeSchemaEnglish];
     _engine.delegate = self;
     _isCapsLock = NO;
+    _alwaysCapsLock = NO;
+    _wordCapital = NO;
+    [self updateEngineCharCase];
 
     [self setupUI];
     // App 里切换英文设置时，App Group defaults 变化会发通知，键盘在屏时立即同步模式与图标
@@ -159,6 +169,7 @@
         [_engine selectCandidateAtIndex:0];
     } else if (_previewText.length > 0) {
         [_engine reset];
+        [self finishWordCapital];
         _previewText = @"";
         _candidateWords = @[];
         [self.delegate keyboardView:self candidateWords:@[] pinyin:nil confirmingPinyin:@"" underLineRange:NSMakeRange(0, 0)];
@@ -167,6 +178,28 @@
     [[YYILocalStorageManager share] setSearchEnglishCellEnabled:enabled];
     self.searchEnglishCell = enabled;
     [self refreshShiftIcon];
+}
+
+#pragma mark - Case
+
+/// 把 Shift / 锁定 / 临时首字母大写状态同步给引擎，候选词、预输入与上屏文本据此改写大小写
+- (void)updateEngineCharCase {
+    if (_alwaysCapsLock) {
+        _engine.charCase = YYIRimeCharCaseUpper;
+    } else if (_isCapsLock || _wordCapital) {
+        _engine.charCase = YYIRimeCharCaseCapitalize;
+    } else {
+        _engine.charCase = YYIRimeCharCaseLower;
+    }
+}
+
+/// 当前词结束（上屏 / 清空编码 / 切换模式）：临时 Shift 复位，锁定大写保持
+- (void)finishWordCapital {
+    if (!_wordCapital) {
+        return;
+    }
+    _wordCapital = NO;
+    [self updateEngineCharCase];
 }
 
 #pragma mark - UIs
@@ -217,7 +250,11 @@
 - (void)doubleClick:(UITapGestureRecognizer *)tap {
     if (tap.state == UIGestureRecognizerStateEnded) {
         _alwaysCapsLock = YES;
+        _wordCapital = YES;
         self.isCapsLock = YES;
+        [self updateEngineCharCase];
+        // 立即按新状态刷新候选与预输入大小写
+        [_engine fetchResult];
     }
     [self refreshShiftIcon];
 }
@@ -228,6 +265,11 @@
     YYISymbolsModel *model = button.model;
     if (model.keyAction == YYIKeyActionShift) {
         self.isCapsLock = !self.isCapsLock;
+        // 打开 Shift 时临时首字母大写对整词生效，关闭（含解锁）时一起复位
+        _wordCapital = self.isCapsLock;
+        [self updateEngineCharCase];
+        // 立即按新状态刷新候选与预输入大小写，不等下一次按键
+        [_engine fetchResult];
         return;
     }
     switch (model.keyAction) {
@@ -294,6 +336,9 @@
         case YYIKeyActionDelete:
             if (_previewText.length > 0) {
                 [_engine backspace];
+                if (_previewText.length == 0) {
+                    [self finishWordCapital];
+                }
             } else {
                 [self.delegate keyboardView:self shouldDoAction:YYIKeyActionDelete];
             }
@@ -366,6 +411,10 @@
     if (onScreenText != nil && [self.delegate respondsToSelector:@selector(keyboardView:confirmText:)]) {
         [self.delegate keyboardView:self confirmEnglishWord:onScreenText];
     }
+    if (onScreenText.length > 0) {
+        // 单词上屏即当前词结束：临时 Shift 复位，锁定大写保持
+        [self finishWordCapital];
+    }
 
 }
 
@@ -437,6 +486,7 @@
     if (!_isCapsLock) {
         _alwaysCapsLock = NO;
     }
+    [self updateEngineCharCase];
     [_keyboardView reloadData];
 }
 
@@ -465,6 +515,8 @@
     if (changed) {
         // 拼写/直输切换时清掉未上屏的组词与候选，并刷新 Shift 图标与长按菜单
         [_engine reset];
+        _wordCapital = NO;
+        [self updateEngineCharCase];
         _previewText = @"";
         _candidateWords = @[];
         [self.delegate keyboardView:self candidateWords:@[] pinyin:nil confirmingPinyin:@"" underLineRange:NSMakeRange(0, 0)];

@@ -42,10 +42,20 @@ typedef NS_ENUM (NSInteger, YYIRimeDeployStatus) {
     YYIRimeDeployFailure,
 };
 
+/// 英文大小写：控制候选词 / 预输入 / 上屏文本的字母大小写（仅 english 方案生效
+typedef NS_ENUM (NSInteger, YYIRimeCharCase) {
+    YYIRimeCharCaseLower = 0,      // 小写（默认）
+    YYIRimeCharCaseCapitalize = 1, // 首字母大写（单击 Shift）
+    YYIRimeCharCaseUpper = 2,      // 全大写（双击 Shift 锁定）
+};
+
 
 @interface YYIRime : NSObject
 
 @property (nonatomic, weak) id<YYIRimeDelegate>delegate;
+
+/// 英文候选 / 预输入 / 上屏文本的大小写，默认 YYIRimeCharCaseLower
+@property (nonatomic, assign) YYIRimeCharCase charCase;
 
 @property (nonatomic, assign) BOOL showAssociateWords;
 
@@ -138,4 +148,7 @@ typedef NS_ENUM (NSInteger, YYIRimeDeployStatus) {
 
 /// 重置
 - (void)reset;
+
+/// 重新读取当前上下文与提交结果并回调，不写入按键；用于宿主状态（如 Shift 大小写）变化后刷新候选
+- (void)fetchResult;
 @end

@@ -504,6 +504,33 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
     [self fetchResult];
 }
 
+/// 候选词 / 输入串 / 上屏文本的大小写变换
+- (NSString *)candidateCaseText:(NSString *)text {
+    if (text.length == 0 || _schema != YYIRimeSchemaEnglish) {
+        return text;
+    }
+    for (NSUInteger i = 0; i < text.length; i++) {
+        if ([text characterAtIndex:i] > 0x7F) {
+            return text;
+        }
+    }
+    NSString *lower = [text lowercaseString];
+    switch (_charCase) {
+        case YYIRimeCharCaseUpper:
+            return [lower uppercaseString];
+        case YYIRimeCharCaseCapitalize: {
+            if (lower.length == 0) {
+                return lower;
+            }
+            NSString *head = [[lower substringToIndex:1] uppercaseString];
+            return [head stringByAppendingString:[lower substringFromIndex:1]];
+        }
+        case YYIRimeCharCaseLower:
+        default:
+            return lower;
+    }
+}
+
 - (void)fetchResult {
     [self fetchResult:NO];
 }
@@ -522,7 +549,7 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
     RIME_STRUCT(RimeCommit, commit);
     if (RimeGetCommit(kSessionID, &commit)) {
         if (commit.text != NULL) {
-            onScreenText = [NSString stringWithUTF8String:commit.text];
+            onScreenText = [self candidateCaseText:[NSString stringWithUTF8String:commit.text]];
         }
         RimeFreeCommit(&commit);
     }
@@ -552,7 +579,7 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
         if (ite.index > index + kMaxCandidateListCount) {
             break;
         }
-        s = [NSString stringWithUTF8String:ite.candidate.text];
+        s = [self candidateCaseText:[NSString stringWithUTF8String:ite.candidate.text]];
         [candidates addObject:s];
     }
 
@@ -583,8 +610,9 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
     RIME_STRUCT(RimeContext, ctx);
     if (RimeGetContext(sessiodId, &ctx)) {
         xCtx = [[YYIRimeContext alloc] init];
-        if (rime_get_api()->get_input(sessiodId) != NULL) {
-            xCtx.input = [[NSString alloc] initWithCString:rime_get_api()->get_input(sessiodId) encoding:NSUTF8StringEncoding];
+        const char *input = rime_get_api()->get_input(sessiodId);
+        if (input != NULL) {
+            xCtx.input = [self candidateCaseText:[[NSString alloc] initWithCString:input encoding:NSUTF8StringEncoding]];
         }
 
         YYIRimeComposition *xComp = [[YYIRimeComposition alloc] init];
