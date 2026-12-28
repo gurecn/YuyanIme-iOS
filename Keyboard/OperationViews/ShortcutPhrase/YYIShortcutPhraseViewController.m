@@ -138,7 +138,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
 - (void)beginAddingPhrase:(YYIPhrase *)phrase {
     if (![YYILocalStorageManager share].hasFullAccess) {
-        [self showMessage:@"请先在系统设置中开启语燕的「允许完全访问」"];
+        [self showMessage:@"请在“语燕输入法-其他”中开启「允许完全访问」"];
         return;
     }
     if ([YYIPrivacyManager isIncognito]) {
@@ -226,7 +226,7 @@ typedef NS_ENUM(NSUInteger, YYIPhraseEditorField) {
 
 - (void)saveDraft {
     if (![YYILocalStorageManager share].hasFullAccess) {
-        [self showMessage:@"请先在系统设置中开启语燕的「允许完全访问」"];
+        [self showMessage:@"请在“语燕输入法-其他”中开启「允许完全访问」"];
         return;
     }
     NSString *content = [_draftContent stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];

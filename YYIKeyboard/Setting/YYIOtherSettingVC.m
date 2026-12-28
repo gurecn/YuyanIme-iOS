@@ -20,6 +20,16 @@
     self.title = @"其他";
     __weak typeof(self) weakSelf = self;
 
+    YYINavRowView *fullAccessRow = [[YYINavRowView alloc] initWithTitle:@"开启「允许完全访问」"
+                                                               subtitle:@"前往系统设置开启，剪贴板、常用语和更多设置才可使用"
+                                                                  value:nil
+                                                           showsChevron:YES
+                                                                  onTap:^{
+        NSURL *url = [NSURL URLWithString:UIApplicationOpenSettingsURLString];
+        if (url && [[UIApplication sharedApplication] canOpenURL:url]) {
+            [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
+        }
+    }];
     self.privacyRow = [[YYINavRowView alloc] initWithTitle:@"隐私模式"
                                                   subtitle:[YYIPrivacyManager detailForMode:[YYIPrivacyManager mode]]
                                                      value:nil
@@ -42,10 +52,16 @@
         [weakSelf.navigationController pushViewController:[YYIImportUserDataVC new] animated:YES];
     }];
 
-    UIStackView *card = [self addCard];
-    [self addRow:self.privacyRow toCard:card];
-    [self addRow:exportRow toCard:card];
-    [self addRow:importRow toCard:card];
+    [self addSectionTitle:@"隐私"];
+    UIStackView *privacyCard = [self addCard];
+    [self addRow:self.privacyRow toCard:privacyCard];
+    [self addRow:fullAccessRow toCard:privacyCard];
+    [self addFootnote:@"开启路径：设置 → 语燕输入法 → 键盘 → 允许完全访问。"];
+
+    [self addSectionTitle:@"备份"];
+    UIStackView *backupCard = [self addCard];
+    [self addRow:exportRow toCard:backupCard];
+    [self addRow:importRow toCard:backupCard];
 }
 
 - (void)viewWillAppear:(BOOL)animated {

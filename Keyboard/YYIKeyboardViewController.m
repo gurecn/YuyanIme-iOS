@@ -451,7 +451,7 @@ static NSString *documentIdentifier = nil;
         case YYIKeyboardOperationClipboard:
         case YYIKeyboardOperationShortcutPhrase: {
             if (!self.hasFullAccess) {
-                [_inputContentView yyi_showToast:@"请先在系统设置中开启语燕的「允许完全访问」"];
+                [_inputContentView yyi_showToast:@"请在“语燕输入法-其他”中开启「允许完全访问」"];
                 break;
             }
             if (_inputContentView.operationViewController.operation == action) {
@@ -463,7 +463,7 @@ static NSString *documentIdentifier = nil;
         }
         case YYIKeyboardOperationShowMoreSetting: {
             if (!self.hasFullAccess) {
-                [_inputContentView yyi_showToast:@"请先在系统设置中开启语燕的「允许完全访问」"];
+                [_inputContentView yyi_showToast:@"请在“语燕输入法-其他”中开启「允许完全访问」"];
                 break;
             }
             [self openMoreSetting];
