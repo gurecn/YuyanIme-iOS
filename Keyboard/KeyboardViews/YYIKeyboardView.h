@@ -74,8 +74,11 @@
 /// 中文联想显示时间
 @property (nonatomic, assign) BOOL datePredict;
 
-/// 首字母自动大写
-@property (nonatomic, assign) BOOL autoCapsLock;
+/// 英文拼写模式（关闭时为直输模式，按键直接上屏）
+@property (nonatomic, assign) BOOL searchEnglishCell;
+
+/// 英文单词自动追加空格
+@property (nonatomic, assign) BOOL spaceAuto;
 
 /// 滑动空格键移动光标
 @property (nonatomic, assign) BOOL spaceSwipeMoveCursor;

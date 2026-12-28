@@ -1022,6 +1022,210 @@ static NSString *YYILetterOf(NSInteger code) {
 
 @end
 
+#pragma mark - YYIEnglishInputPreviewView
+
+static NSString * const kYYIEnglishPreviewWord = @"hello";
+static NSString * const kYYIEnglishPreviewPrefix = @"hel";
+static const NSTimeInterval kYYIEnglishPreviewTypingStart = 200.0;
+static const NSTimeInterval kYYIEnglishPreviewCharInterval = 240.0;
+static const NSTimeInterval kYYIEnglishPreviewCandidatesAt = 1000.0;
+static const NSTimeInterval kYYIEnglishPreviewSelectAt = 1600.0;
+static const NSTimeInterval kYYIEnglishPreviewCommitAt = 2100.0;
+
+static NSInteger YYIEnglishPreviewTypedCount(NSTimeInterval elapsed, NSInteger total) {
+    if (elapsed < kYYIEnglishPreviewTypingStart) {
+        return 0;
+    }
+    NSInteger count = (NSInteger)((elapsed - kYYIEnglishPreviewTypingStart) / kYYIEnglishPreviewCharInterval) + 1;
+    return MIN(MAX(count, 0), total);
+}
+
+@implementation YYIEnglishInputPreviewView
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (self) {
+        _completionEnabled = YES;
+        _spaceAuto = NO;
+        self.accessibilityLabel = @"点击预览播放动画";
+    }
+    return self;
+}
+
+- (NSTimeInterval)previewCycleDurationMs {
+    return 4800.0;
+}
+
+- (NSTimeInterval)idleTimeMs {
+    return 1800.0;
+}
+
+- (CGFloat)previewHeight {
+    return 132.0;
+}
+
+- (void)setCompletionEnabled:(BOOL)completionEnabled {
+    if (_completionEnabled != completionEnabled) {
+        _completionEnabled = completionEnabled;
+        [self restart];
+    }
+}
+
+- (void)setSpaceAuto:(BOOL)spaceAuto {
+    if (_spaceAuto != spaceAuto) {
+        _spaceAuto = spaceAuto;
+        [self restart];
+    }
+}
+
+- (void)drawPreviewInContext:(CGContextRef)ctx size:(CGSize)size elapsed:(NSTimeInterval)elapsed {
+    CGFloat width = size.width;
+    CGFloat height = size.height;
+    UIColor *accent = YYIColorForView(self, [UIColor yyi_accentColor]);
+    UIColor *fieldColor = YYIColorForView(self, [UIColor yyi_fieldBackgroundColor]);
+    UIColor *cardColor = YYIColorForView(self, [UIColor yyi_cardBackgroundColor]);
+    UIColor *labelColor = YYIColorForView(self, [UIColor yyi_detailColor]);
+    UIColor *barColor = YYIColorForView(self, [UIColor yyi_grayColor]);
+    UIColor *textColor = YYIColorForView(self, [UIColor yyi_textColor]);
+
+    CGFloat padding = 12.0;
+    YYIFillRoundedRect(ctx, CGRectMake(0, 0, width, height), 10.0, fieldColor);
+
+    CGFloat fieldTop = padding;
+    CGFloat fieldBottom = fieldTop + 34.0;
+    YYIFillRoundedRect(ctx, CGRectMake(padding, fieldTop, width - padding * 2.0, fieldBottom - fieldTop), 8.0, cardColor);
+
+    CGFloat barTop = fieldBottom + 8.0;
+    CGFloat barBottom = barTop + 42.0;
+    YYIFillRoundedRect(ctx, CGRectMake(padding, barTop, width - padding * 2.0, barBottom - barTop), 8.0, barColor);
+
+    NSString *committed = @"";
+    NSString *composing = @"";
+    if (self.completionEnabled) {
+        if (elapsed >= kYYIEnglishPreviewCommitAt) {
+            committed = kYYIEnglishPreviewWord;
+        } else {
+            composing = [kYYIEnglishPreviewWord substringToIndex:
+                YYIEnglishPreviewTypedCount(elapsed, (NSInteger)kYYIEnglishPreviewPrefix.length)];
+        }
+    } else {
+        committed = [kYYIEnglishPreviewWord substringToIndex:
+            YYIEnglishPreviewTypedCount(elapsed, (NSInteger)kYYIEnglishPreviewWord.length)];
+    }
+
+    UIFont *committedFont = [UIFont systemFontOfSize:15.0];
+    CGFloat textCenterY = (fieldTop + fieldBottom) / 2.0;
+    CGFloat committedBaseline = YYIBaselineForCenter(committedFont, textCenterY);
+    CGFloat cursorX = padding + 10.0;
+    if (committed.length > 0) {
+        YYIDrawText(ctx, committed, cursorX, committedBaseline, YYITextAlignmentLeft, committedFont, textColor, 0);
+        cursorX += YYITextWidth(committed, committedFont);
+    }
+
+    if (self.completionEnabled && elapsed >= kYYIEnglishPreviewCommitAt && self.spaceAuto) {
+        CGFloat spaceAlpha = YYIProgress(elapsed, kYYIEnglishPreviewCommitAt, 220.0) * 70.0 / 255.0;
+        CGFloat spaceWidth = YYITextWidth(@" ", committedFont);
+        YYIFillRoundedRect(ctx, CGRectMake(cursorX, textCenterY - 9.0, spaceWidth, 18.0), 3.0,
+                           [accent colorWithAlphaComponent:spaceAlpha]);
+        cursorX += spaceWidth;
+    }
+
+    UIFont *composingFont = [UIFont systemFontOfSize:13.0];
+    if (composing.length > 0) {
+        YYIDrawText(ctx, composing, cursorX, YYIBaselineForCenter(composingFont, textCenterY),
+                    YYITextAlignmentLeft, composingFont, accent, 0);
+        cursorX += YYITextWidth(composing, composingFont);
+    }
+    if (((NSInteger)(elapsed / 480.0)) % 2 == 0) {
+        YYIFillRect(ctx, CGRectMake(cursorX + 1.5, textCenterY - 8.0, 1.6, 16.0), accent);
+    }
+
+    if (!self.completionEnabled) {
+        UIFont *modeFont = [UIFont systemFontOfSize:13.0];
+        CGFloat modeBaseline = YYIBaselineForCenter(modeFont, (barTop + barBottom) / 2.0);
+        YYIDrawText(ctx, @"直输模式", padding + 12.0, modeBaseline, YYITextAlignmentLeft, modeFont,
+                    [textColor colorWithAlphaComponent:150.0 / 255.0], width - padding * 2.0 - 24.0);
+    } else if (elapsed >= kYYIEnglishPreviewCandidatesAt) {
+        NSArray<NSString *> *candidates = @[@"hello", @"help", @"hell", @"helmet"];
+        CGFloat appear = YYIProgress(elapsed, kYYIEnglishPreviewCandidatesAt, 160.0);
+        CGFloat selectProgress = YYIProgress(elapsed, kYYIEnglishPreviewSelectAt, 180.0);
+        BOOL committedNow = elapsed >= kYYIEnglishPreviewCommitAt;
+        NSString *tagText = committedNow ? nil : @"补全";
+        UIFont *candidateFont = [UIFont systemFontOfSize:17.0];
+        UIFont *tagFont = [UIFont systemFontOfSize:10.0];
+        CGFloat candidateBaseline = YYIBaselineForCenter(candidateFont, (barTop + barBottom) / 2.0);
+        CGFloat tagPad = 7.0;
+        CGFloat tagHeight = 18.0;
+        CGFloat tagWidth = tagText ? (YYITextWidth(tagText, tagFont) + tagPad * 2.0) : 0.0;
+        CGFloat tagLeft = width - padding - 8.0 - tagWidth;
+        CGFloat rightLimit = tagText ? tagLeft - 8.0 : width - padding - 8.0;
+
+        CGFloat x = padding + 12.0;
+        for (NSInteger index = 0; index < (NSInteger)candidates.count; index++) {
+            NSString *word = candidates[index];
+            BOOL selected = (index == 0 && selectProgress > 0 && !committedNow);
+            CGFloat textWidth = YYITextWidth(word, candidateFont);
+            if (x + textWidth > rightLimit && index > 0) {
+                break;
+            }
+            if (selected) {
+                UIColor *highlight = [accent colorWithAlphaComponent:selectProgress * 235.0 / 255.0];
+                CGFloat padH = 8.0;
+                CGFloat left = x - padH;
+                CGFloat right = MIN(x + textWidth + padH, rightLimit + padH);
+                CGFloat highlightBottom = barBottom - 6.0;
+                CGFloat highlightTop = barTop + 6.0;
+                YYIFillRoundedRect(ctx, CGRectMake(left, highlightTop, right - left, highlightBottom - highlightTop),
+                                   6.0, highlight);
+                YYIDrawText(ctx, word, x, candidateBaseline, YYITextAlignmentLeft, candidateFont,
+                            [UIColor whiteColor], 0);
+            } else {
+                CGFloat fadeOut = committedNow ? 1.0 - YYIProgress(elapsed, kYYIEnglishPreviewCommitAt, 260.0) : 1.0;
+                CGFloat alpha = (index == 0 ? 1.0 : appear) * fadeOut;
+                YYIDrawText(ctx, word, x, candidateBaseline, YYITextAlignmentLeft, candidateFont,
+                            [textColor colorWithAlphaComponent:alpha], 0);
+            }
+            x += textWidth + 14.0;
+        }
+        if (tagText) {
+            CGFloat alpha = YYIProgress(elapsed, kYYIEnglishPreviewCandidatesAt, 160.0);
+            CGFloat tagTop = (barTop + barBottom) / 2.0 - tagHeight / 2.0;
+            YYIFillRoundedRect(ctx, CGRectMake(tagLeft, tagTop, tagWidth, tagHeight), tagHeight / 2.0,
+                               [accent colorWithAlphaComponent:alpha]);
+            YYIDrawText(ctx, tagText, tagLeft + tagWidth / 2.0,
+                        YYIBaselineForCenter(tagFont, (barTop + barBottom) / 2.0),
+                        YYITextAlignmentCenter, tagFont, [UIColor whiteColor], 0);
+        }
+    }
+
+    UIFont *captionFont = [UIFont systemFontOfSize:10.5];
+    CGFloat captionBaseline = height - padding - 1.0;
+    NSString *caption;
+    if (!self.completionEnabled) {
+        caption = @"拼写模式已关闭：按键直接上屏";
+    } else if (elapsed < kYYIEnglishPreviewCandidatesAt) {
+        caption = [NSString stringWithFormat:@"输入 %@", kYYIEnglishPreviewPrefix];
+    } else if (elapsed < kYYIEnglishPreviewCommitAt) {
+        caption = [NSString stringWithFormat:@"选择候选「%@」", kYYIEnglishPreviewWord];
+    } else if (self.spaceAuto) {
+        caption = @"选择候选后自动追加空格";
+    } else {
+        caption = @"选择候选后不追加空格";
+    }
+    YYIDrawText(ctx, caption, padding, captionBaseline, YYITextAlignmentLeft, captionFont, labelColor,
+                width - padding * 2.0);
+}
+
+- (BOOL)onPreviewClickAtPoint:(CGPoint)point elapsed:(NSTimeInterval)elapsed {
+    if (self.completionEnabled && elapsed < kYYIEnglishPreviewCommitAt) {
+        [self seekTo:kYYIEnglishPreviewCommitAt + 60.0];
+        return YES;
+    }
+    return NO;
+}
+
+@end
+
 #pragma mark - YYIEmojiInputPreviewView
 
 @implementation YYIEmojiInputPreviewView

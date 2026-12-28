@@ -20,7 +20,8 @@ NSString * const YYISettingKeyChineseAssociationEnable = @"chinese_association_e
 NSString * const YYISettingKeyChineseAssociationDateEnable = @"chinese_association_date_enable";
 NSString * const YYISettingKeySpaceThinkEnable = @"space_think_enable";
 NSString * const YYISettingKeyCnEnInputEnable = @"cn_en_input_enable";
-NSString * const YYISettingKeyAutoShiftEnable = @"auto_shift_enable";
+NSString * const YYISettingKeySearchEnglishCellEnable = @"search_english_cell_enable";
+NSString * const YYISettingKeyAbcSpaceAutoEnable = @"abc_space_auto_enable";
 NSString * const YYISettingKeyEmojiInputEnable = @"emoji_input_enable";
 NSString * const YYISettingKeyDoublePinyinSchemaMode = @"double_pinyin_schema_mode";
 NSString * const YYISettingKeyKeyboardMnemonicShowEnable = @"keyboard_mnemonic_show_enable";
@@ -49,7 +50,8 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
         YYISettingKeyChineseAssociationDateEnable,
         YYISettingKeySpaceThinkEnable,
         YYISettingKeyCnEnInputEnable,
-        YYISettingKeyAutoShiftEnable,
+        YYISettingKeySearchEnglishCellEnable,
+        YYISettingKeyAbcSpaceAutoEnable,
         YYISettingKeyEmojiInputEnable,
         YYISettingKeyDoublePinyinSchemaMode,
         YYISettingKeyKeyboardMnemonicShowEnable,
@@ -110,7 +112,10 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
 }
 
 - (void)reloadUserDefaults {
+    // 宿主与键盘扩展是两个进程：写入方落盘后重建实例，避免读到本进程缓存的旧值
+    [_groupUserDefaults synchronize];
     _groupUserDefaults = [[NSUserDefaults alloc] initWithSuiteName:YYI_GROUP_IDENTIFER];
+    [_groupUserDefaults synchronize];
     [self migrateLocalSettingsToGroupIfNeeded];
     _activeDefaults = [self activeDefaults];
     [self initForAPP];
@@ -260,7 +265,8 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
     settingModel.datePredict = [self yyi_boolForKey:YYISettingKeyChineseAssociationDateEnable defaultValue:YES];
     settingModel.spaceThink = [self yyi_boolForKey:YYISettingKeySpaceThinkEnable defaultValue:NO];
     settingModel.cnEnInput = [self yyi_boolForKey:YYISettingKeyCnEnInputEnable defaultValue:YES];
-    settingModel.autoShift = [self yyi_boolForKey:YYISettingKeyAutoShiftEnable defaultValue:NO];
+    settingModel.searchEnglishCell = [self searchEnglishCellEnabled];
+    settingModel.abcSpaceAuto = [self yyi_boolForKey:YYISettingKeyAbcSpaceAutoEnable defaultValue:NO];
     settingModel.showEmoji = [self yyi_boolForKey:YYISettingKeyEmojiInputEnable defaultValue:YES];
 
     id schema = [_activeDefaults objectForKey:YYISettingKeyDoublePinyinSchemaMode];
@@ -304,6 +310,16 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
     return settingModel;
 }
 
+- (BOOL)searchEnglishCellEnabled {
+    return [self yyi_boolForKey:YYISettingKeySearchEnglishCellEnable defaultValue:YES];
+}
+
+- (void)setSearchEnglishCellEnabled:(BOOL)enabled {
+    [_activeDefaults setBool:enabled forKey:YYISettingKeySearchEnglishCellEnable];
+    // 扩展可能在切换后立刻被挂起，落盘保证主 App 返回前台时能读到
+    [_activeDefaults synchronize];
+}
+
 - (void)saveInputSetting:(YYIKBSettingModel *)setting {
     if (!setting) {
         return;
@@ -314,7 +330,8 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
     [defaults setBool:setting.datePredict forKey:YYISettingKeyChineseAssociationDateEnable];
     [defaults setBool:(setting.chineseThink ? setting.spaceThink : NO) forKey:YYISettingKeySpaceThinkEnable];
     [defaults setBool:setting.cnEnInput forKey:YYISettingKeyCnEnInputEnable];
-    [defaults setBool:setting.autoShift forKey:YYISettingKeyAutoShiftEnable];
+    [defaults setBool:setting.searchEnglishCell forKey:YYISettingKeySearchEnglishCellEnable];
+    [defaults setBool:setting.abcSpaceAuto forKey:YYISettingKeyAbcSpaceAutoEnable];
     [defaults setBool:setting.showEmoji forKey:YYISettingKeyEmojiInputEnable];
     NSString *schema = setting.doublePinyinSchema;
     if (schema.length == 0 || ![[YYIKBSettingModel doublePinyinSchemaIdentifiers] containsObject:schema]) {
@@ -335,6 +352,7 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
     }
     [defaults setInteger:longPressTimeout forKey:YYISettingKeyLongPressTimeout];
     [defaults setBool:setting.lx17WithLeftPrefix forKey:YYISettingKeyLx17WithLeftPrefixEnable];
+    [defaults synchronize];
 }
 
 - (float)candidateFontSize {

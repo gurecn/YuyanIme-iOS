@@ -49,10 +49,26 @@ static CGFloat kIndicatorViewWidth = 33;
     }
 
     if (selectedLabel) {
-        self.indicatorView.frame = CGRectMake(CGRectGetMinX(selectedLabel.frame) + (CGRectGetWidth(selectedLabel.bounds) - kIndicatorViewWidth) / 2.0, 5, kIndicatorViewWidth, CGRectGetHeight(self.bounds) - 10);
+        self.indicatorView.frame = [self indicatorFrameForLabel:selectedLabel];
         selectedLabel.textColor = [UIColor whiteColor];
         selectedLabel.font = [UIFont systemFontOfSize:25 weight:UIFontWeightMedium];
     }
+}
+
+/// 单条目（如长按 Shift 的「直输模式/拼写模式」）让高亮胶囊覆盖整段文字，避免白字落在白底上
+- (CGFloat)indicatorWidthForLabel:(UILabel *)label {
+    if (_labels.count == 1) {
+        return MAX(kIndicatorViewWidth, CGRectGetWidth(label.frame) - 16);
+    }
+    return kIndicatorViewWidth;
+}
+
+- (CGRect)indicatorFrameForLabel:(UILabel *)label {
+    CGFloat width = [self indicatorWidthForLabel:label];
+    return CGRectMake(CGRectGetMinX(label.frame) + (CGRectGetWidth(label.frame) - width) / 2.0,
+                      5,
+                      width,
+                      CGRectGetHeight(self.bounds) - 10);
 }
 
 - (CGSize)sizeThatFits:(CGSize)size {
@@ -98,7 +114,7 @@ static CGFloat kIndicatorViewWidth = 33;
     
     selectedLabel.textColor = [UIColor whiteColor];
     _selectedIndex = selectedLabel.tag;
-    self.indicatorView.frame = CGRectMake(CGRectGetMinX(selectedLabel.frame) + (CGRectGetWidth(selectedLabel.bounds) - kIndicatorViewWidth) / 2.0, 5, kIndicatorViewWidth, CGRectGetHeight(self.bounds) - 10);
+    self.indicatorView.frame = [self indicatorFrameForLabel:selectedLabel];
     return _selectedIndex;
 }
 

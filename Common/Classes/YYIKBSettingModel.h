@@ -31,8 +31,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// 中文联想显示时间
 @property (nonatomic, assign) BOOL datePredict;
 
-/// 首字母大写
-@property (nonatomic, assign) BOOL autoShift;
+/// 英文拼写模式（单词自动补全，对应 long_press Shift 菜单的拼写/直输模式）
+@property (nonatomic, assign) BOOL searchEnglishCell;
+
+/// 英文单词自动追加空格（依赖拼写模式）
+@property (nonatomic, assign) BOOL abcSpaceAuto;
 
 /// 双拼方案（flypy/natural/abc/mspy/sogou/ziguang）
 @property (nonatomic, copy) NSString *doublePinyinSchema;

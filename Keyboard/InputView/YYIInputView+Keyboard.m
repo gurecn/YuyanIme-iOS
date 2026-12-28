@@ -33,7 +33,8 @@ static char kYYIUserDictConfirmHandlerKey;
     keyboardView.datePredict = setting.datePredict;
     keyboardView.showAssociateWords = setting.chineseThink;
     keyboardView.spaceSelectedCandidateWords = setting.spaceThink;
-    keyboardView.autoCapsLock = setting.autoShift;
+    keyboardView.searchEnglishCell = setting.searchEnglishCell;
+    keyboardView.spaceAuto = setting.abcSpaceAuto;
     keyboardView.spaceSwipeMoveCursor = setting.spaceSwipeMoveCursor;
     keyboardView.spaceSwipeCursorSpeed = setting.spaceSwipeMoveCursorSpeed > 0 ? setting.spaceSwipeMoveCursorSpeed : 10;
     keyboardView.keyboardBalloonShow = setting.keyboardBalloonShow;
@@ -80,7 +81,11 @@ static char kYYIUserDictConfirmHandlerKey;
             }
         }
        
-        self.keyButtonClick(word, YYIKeyActionCharacter);
+        NSString *output = word;
+        if (keyboardView.spaceAuto) {
+            output = [output stringByAppendingString:@" "];
+        }
+        self.keyButtonClick(output, YYIKeyActionCharacter);
     }
 }
 

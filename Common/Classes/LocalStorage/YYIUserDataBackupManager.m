@@ -492,7 +492,8 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
         YYISettingKeyChineseAssociationDateEnable: @{@"type": @"boolean", @"value": @(setting.datePredict)},
         YYISettingKeySpaceThinkEnable: @{@"type": @"boolean", @"value": @(setting.spaceThink)},
         YYISettingKeyCnEnInputEnable: @{@"type": @"boolean", @"value": @(setting.cnEnInput)},
-        YYISettingKeyAutoShiftEnable: @{@"type": @"boolean", @"value": @(setting.autoShift)},
+        YYISettingKeySearchEnglishCellEnable: @{@"type": @"boolean", @"value": @(setting.searchEnglishCell)},
+        YYISettingKeyAbcSpaceAutoEnable: @{@"type": @"boolean", @"value": @(setting.abcSpaceAuto)},
         YYISettingKeyEmojiInputEnable: @{@"type": @"boolean", @"value": @(setting.showEmoji)},
         YYISettingKeyDoublePinyinSchemaMode: @{@"type": @"string", @"value": schema},
         YYISettingKeyKeyboardMnemonicShowEnable: @{@"type": @"boolean", @"value": @(setting.doublePinyinMnemonic)},
@@ -1193,7 +1194,8 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
         YYISettingKeyChineseAssociationDateEnable,
         YYISettingKeySpaceThinkEnable,
         YYISettingKeyCnEnInputEnable,
-        YYISettingKeyAutoShiftEnable,
+        YYISettingKeySearchEnglishCellEnable,
+        YYISettingKeyAbcSpaceAutoEnable,
         YYISettingKeyEmojiInputEnable,
         YYISettingKeyKeyboardMnemonicShowEnable,
         YYISettingKeySpaceSwipeMoveCursor,
@@ -1742,9 +1744,13 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
         if ([value isKindOfClass:[NSNumber class]]) {
             model.cnEnInput = [(NSNumber *)value boolValue];
         }
-        value = values[YYISettingKeyAutoShiftEnable];
+        value = values[YYISettingKeySearchEnglishCellEnable];
         if ([value isKindOfClass:[NSNumber class]]) {
-            model.autoShift = [(NSNumber *)value boolValue];
+            model.searchEnglishCell = [(NSNumber *)value boolValue];
+        }
+        value = values[YYISettingKeyAbcSpaceAutoEnable];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            model.abcSpaceAuto = [(NSNumber *)value boolValue];
         }
         value = values[YYISettingKeyEmojiInputEnable];
         if ([value isKindOfClass:[NSNumber class]]) {

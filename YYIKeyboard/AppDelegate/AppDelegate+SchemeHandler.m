@@ -8,6 +8,7 @@
 #import "UIApplication+Navigation.h"
 #import <objc/runtime.h>
 #import "YYISettingVC.h"
+#import "YYILocalStorageManager.h"
 
 @implementation AppDelegate (SchemeHandler)
 
@@ -50,6 +51,8 @@ UIBackgroundTaskIdentifier  taskID = 0 ;
         [[UIApplication sharedApplication] endBackgroundTask:taskID];
         taskID = UIBackgroundTaskInvalid;
     }
+    // 键盘扩展可能已改写 App Group 设置，回到前台时重建 defaults 实例以读到最新值
+    [[YYILocalStorageManager share] reloadUserDefaults];
 }
 
 @end

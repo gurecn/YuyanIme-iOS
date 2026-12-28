@@ -34,6 +34,8 @@
     _keyboardBalloonShow = NO;
     _longPressTimeout = 400;
     _lx17WithLeftPrefix = YES;
+    _searchEnglishCell = YES;
+    _spaceAuto = NO;
 }
 
 - (void)setLongPressTimeout:(NSInteger)longPressTimeout {

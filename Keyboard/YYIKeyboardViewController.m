@@ -142,13 +142,15 @@ static BOOL kNeedsInputModeSwitchKey;
 
 - (NSString *)layoutSettingSignature {
     YYIKBSettingModel *setting = [[YYILocalStorageManager share] inputSetting];
-    return [NSString stringWithFormat:@"%@-%d-%ld-%d-%ld-%d",
+    return [NSString stringWithFormat:@"%@-%d-%ld-%d-%ld-%d-%d-%d",
             setting.doublePinyinSchema ?: @"",
             setting.doublePinyinMnemonic,
             (long)[YYIKeyboardLocalStorage share].keyboardType,
             setting.keyboardBalloonShow,
             (long)setting.longPressTimeout,
-            setting.lx17WithLeftPrefix];
+            setting.lx17WithLeftPrefix,
+            setting.searchEnglishCell,
+            setting.abcSpaceAuto];
 }
 
 static NSString *documentIdentifier = nil;
@@ -249,6 +251,8 @@ static NSString *documentIdentifier = nil;
 
 - (void)reloadKeyboard {
     [_inputContentView exitKeyboardAdjustMode];
+    // 先移除旧输入视图，避免切换设置重建键盘后新旧键盘叠加
+    [_inputContentView removeFromSuperview];
     _inputContentView = [[YYIInputView alloc] init];
     _inputContentView.inputVC = self;
 

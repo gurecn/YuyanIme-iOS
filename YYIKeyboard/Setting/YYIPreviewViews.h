@@ -58,6 +58,14 @@ typedef NS_ENUM(NSInteger, YYIChinesePreviewScenario) {
 
 @end
 
+/// 英文输入预览：拼写模式（候选补全）/ 直输模式切换与候选上屏追加空格
+@interface YYIEnglishInputPreviewView : YYIAnimatedPreviewView
+
+@property (nonatomic, assign) BOOL completionEnabled;
+@property (nonatomic, assign) BOOL spaceAuto;
+
+@end
+
 /// 表情输入预览：候选栏追加 Emoji
 @interface YYIEmojiInputPreviewView : YYIAnimatedPreviewView
 

@@ -16,7 +16,8 @@ extern NSString * const YYISettingKeyChineseAssociationEnable;
 extern NSString * const YYISettingKeyChineseAssociationDateEnable;
 extern NSString * const YYISettingKeySpaceThinkEnable;
 extern NSString * const YYISettingKeyCnEnInputEnable;
-extern NSString * const YYISettingKeyAutoShiftEnable;
+extern NSString * const YYISettingKeySearchEnglishCellEnable;
+extern NSString * const YYISettingKeyAbcSpaceAutoEnable;
 extern NSString * const YYISettingKeyEmojiInputEnable;
 extern NSString * const YYISettingKeyDoublePinyinSchemaMode;
 extern NSString * const YYISettingKeyKeyboardMnemonicShowEnable;
@@ -55,6 +56,10 @@ extern NSString * const YYISettingKeyKeyPressVibrationLevel;
 
 - (YYIKBSettingModel *)inputSetting;
 - (void)saveInputSetting:(YYIKBSettingModel *)setting;
+
+/// 英文拼写模式开关（默认 YES；NO 为直输模式）。轻量读写，供键盘按键时实时同步
+- (BOOL)searchEnglishCellEnabled;
+- (void)setSearchEnglishCellEnabled:(BOOL)enabled;
 
 /// 候选词字号（18/21/24/30/40，默认 24，持久化键 candidate_size）
 @property (nonatomic, assign) float candidateFontSize;

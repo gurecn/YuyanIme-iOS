@@ -169,6 +169,12 @@
 
 #pragma mark - Apply
 
+- (void)saveSetting {
+    // 键盘内长按 Shift 可能已切换拼写/直输，保存前以存储为准，避免被本页旧快照覆盖
+    self.settingModel.searchEnglishCell = [[YYILocalStorageManager share] searchEnglishCellEnabled];
+    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+}
+
 - (void)applyCandidateFontSizeIndex:(NSInteger)index {
     if (index < 0 || index >= (NSInteger)self.fontSizeArray.count) {
         return;
@@ -182,7 +188,7 @@
 - (void)applySpaceSwipeMoveCursor:(BOOL)isOn {
     self.settingModel.spaceSwipeMoveCursor = isOn;
     self.spaceSwipeRow.on = isOn;
-    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    [self saveSetting];
     self.swipeSpeedRow.rowEnabled = isOn;
     self.assistPreview.spaceSwipeEnabled = isOn;
     [self activatePreview:self.assistPreview];
@@ -191,7 +197,7 @@
 - (void)commitSwipeSpeed:(NSInteger)value {
     NSInteger speed = MIN(MAX(value, 1), 50);
     self.settingModel.spaceSwipeMoveCursorSpeed = speed;
-    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    [self saveSetting];
     self.assistPreview.swipeSpeed = speed;
 }
 
@@ -203,7 +209,7 @@
 - (void)applyKeyboardBalloonShow:(BOOL)isOn {
     self.settingModel.keyboardBalloonShow = isOn;
     self.balloonRow.on = isOn;
-    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    [self saveSetting];
     self.keyPreview.balloonShow = isOn;
     [self.keyPreview showScenario:YYIKeyPressPreviewScenarioTap];
     [self activatePreview:self.keyPreview];
@@ -212,7 +218,7 @@
 - (void)commitLongPressTimeout:(NSInteger)value {
     NSInteger timeout = MIN(MAX(value, 100), 700);
     self.settingModel.longPressTimeout = timeout;
-    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    [self saveSetting];
     self.keyPreview.longPressTimeout = timeout;
 }
 
@@ -225,7 +231,7 @@
 - (void)applyLx17WithLeftPrefix:(BOOL)isOn {
     self.settingModel.lx17WithLeftPrefix = isOn;
     self.lx17PrefixRow.on = isOn;
-    [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
+    [self saveSetting];
     self.layoutPreview.leftPrefix = isOn;
     [self activatePreview:self.layoutPreview];
 }

@@ -14,6 +14,7 @@
 @property (nonatomic, strong) YYIKBSettingModel *settingModel;
 @property (nonatomic, strong) YYIChineseInputPreviewView *chinesePreview;
 @property (nonatomic, strong) YYIDoublePinyinPreviewView *doublePinyinPreview;
+@property (nonatomic, strong) YYIEnglishInputPreviewView *englishPreview;
 @property (nonatomic, strong) YYIEmojiInputPreviewView *emojiPreview;
 @property (nonatomic, strong) YYISwitchRowView *traditionalRow;
 @property (nonatomic, strong) YYISwitchRowView *chineseThinkRow;
@@ -22,7 +23,8 @@
 @property (nonatomic, strong) YYISwitchRowView *cnEnRow;
 @property (nonatomic, strong) YYINavRowView *schemaRow;
 @property (nonatomic, strong) YYISwitchRowView *mnemonicRow;
-@property (nonatomic, strong) YYISwitchRowView *autoShiftRow;
+@property (nonatomic, strong) YYISwitchRowView *spellModeRow;
+@property (nonatomic, strong) YYISwitchRowView *spaceAutoRow;
 @property (nonatomic, strong) YYISwitchRowView *showEmojiRow;
 @end
 
@@ -31,11 +33,65 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"输入设置";
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(handleWillEnterForeground:)
+                                                 name:UIApplicationWillEnterForegroundNotification
+                                               object:nil];
+    [[YYILocalStorageManager share] reloadUserDefaults];
     self.settingModel = [[YYILocalStorageManager share] inputSetting];
     [self buildPage];
 }
 
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self refreshSettingsFromStorage];
+}
+
+- (void)handleWillEnterForeground:(NSNotification *)notification {
+    // 键盘扩展可能已通过长按 Shift 修改同一键，回到前台时同步页面与存储快照
+    [self refreshSettingsFromStorage];
+}
+
+- (void)refreshSettingsFromStorage {
+    [[YYILocalStorageManager share] reloadUserDefaults];
+    self.settingModel = [[YYILocalStorageManager share] inputSetting];
+    [self syncUIWithModel:self.settingModel];
+}
+
+- (void)syncUIWithModel:(YYIKBSettingModel *)model {
+    self.chinesePreview.traditional = model.jianFanChange;
+    self.chinesePreview.association = model.chineseThink;
+    self.chinesePreview.associationDate = model.datePredict;
+    self.chinesePreview.cnEnInput = model.cnEnInput;
+    self.traditionalRow.on = model.jianFanChange;
+    self.chineseThinkRow.on = model.chineseThink;
+    self.dateRow.on = model.datePredict;
+    self.spaceThinkRow.on = model.spaceThink;
+    self.spaceThinkRow.rowEnabled = model.chineseThink;
+    self.cnEnRow.on = model.cnEnInput;
+
+    self.doublePinyinPreview.schemaIdentifier = model.doublePinyinSchema;
+    self.doublePinyinPreview.showMnemonic = model.doublePinyinMnemonic;
+    self.schemaRow.value = [YYIKBSettingModel doublePinyinDisplayNameForSchema:model.doublePinyinSchema];
+    self.mnemonicRow.on = model.doublePinyinMnemonic;
+
+    self.englishPreview.completionEnabled = model.searchEnglishCell;
+    self.englishPreview.spaceAuto = model.abcSpaceAuto;
+    self.spellModeRow.on = model.searchEnglishCell;
+    self.spaceAutoRow.on = model.abcSpaceAuto;
+    self.spaceAutoRow.rowEnabled = model.searchEnglishCell;
+
+    self.emojiPreview.showEmoji = model.showEmoji;
+    self.showEmojiRow.on = model.showEmoji;
+}
+
 - (void)saveData {
+    // 键盘内长按 Shift 可能已切换拼写/直输，保存前以存储为准，避免被本页旧快照覆盖
+    self.settingModel.searchEnglishCell = [[YYILocalStorageManager share] searchEnglishCellEnabled];
     [[YYILocalStorageManager share] saveInputSetting:self.settingModel];
 }
 
@@ -134,19 +190,35 @@
         self.mnemonicRow,
     ]];
 
-    self.autoShiftRow = [[YYISwitchRowView alloc] initWithTitle:@"自动首字母大写"
-                                                        subtitle:nil
-                                                            isOn:model.autoShift
-                                                       defaultOn:NO
-                                                        onToggle:^(BOOL isOn) {
-        [weakSelf applyAutoShift:isOn];
+    self.englishPreview = [[YYIEnglishInputPreviewView alloc] initWithFrame:CGRectZero];
+    self.englishPreview.completionEnabled = model.searchEnglishCell;
+    self.englishPreview.spaceAuto = model.abcSpaceAuto;
+
+    self.spellModeRow = [[YYISwitchRowView alloc] initWithTitle:@"拼写模式（单词自动补全）"
+                                                      subtitle:nil
+                                                          isOn:model.searchEnglishCell
+                                                     defaultOn:YES
+                                                      onToggle:^(BOOL isOn) {
+        [weakSelf applySearchEnglishCell:isOn];
     } onReset:^{
-        [weakSelf applyAutoShift:NO];
+        [weakSelf applySearchEnglishCell:YES];
     }];
+    self.spaceAutoRow = [[YYISwitchRowView alloc] initWithTitle:@"英文单词自动追加空格"
+                                                       subtitle:nil
+                                                           isOn:model.abcSpaceAuto
+                                                      defaultOn:NO
+                                                       onToggle:^(BOOL isOn) {
+        [weakSelf applyAbcSpaceAuto:isOn];
+    } onReset:^{
+        [weakSelf applyAbcSpaceAuto:NO];
+    }];
+    self.spaceAutoRow.rowEnabled = model.searchEnglishCell;
 
     [self addSectionTitle:@"英文"];
-    UIStackView *englishCard = [self addCard];
-    [self addRow:self.autoShiftRow toCard:englishCard];
+    [self addPreviewCardWithPreview:self.englishPreview rows:@[
+        self.spellModeRow,
+        self.spaceAutoRow,
+    ]];
 
     self.emojiPreview = [[YYIEmojiInputPreviewView alloc] initWithFrame:CGRectZero];
     self.emojiPreview.showEmoji = model.showEmoji;
@@ -228,10 +300,27 @@
     [self activatePreview:self.doublePinyinPreview];
 }
 
-- (void)applyAutoShift:(BOOL)isOn {
-    self.settingModel.autoShift = isOn;
-    self.autoShiftRow.on = isOn;
+- (void)applySearchEnglishCell:(BOOL)isOn {
+    self.settingModel.searchEnglishCell = isOn;
+    // 先写存储，saveData 会以存储为准回填同一值
+    [[YYILocalStorageManager share] setSearchEnglishCellEnabled:isOn];
+    self.spellModeRow.on = isOn;
+    self.spaceAutoRow.rowEnabled = isOn;
     [self saveData];
+    self.englishPreview.completionEnabled = isOn;
+    [self activatePreview:self.englishPreview];
+}
+
+- (void)applyAbcSpaceAuto:(BOOL)isOn {
+    if (!self.settingModel.searchEnglishCell) {
+        self.spaceAutoRow.on = self.settingModel.abcSpaceAuto;
+        return;
+    }
+    self.settingModel.abcSpaceAuto = isOn;
+    self.spaceAutoRow.on = isOn;
+    [self saveData];
+    self.englishPreview.spaceAuto = isOn;
+    [self activatePreview:self.englishPreview];
 }
 
 - (void)applyShowEmoji:(BOOL)isOn {
