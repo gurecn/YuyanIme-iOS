@@ -159,6 +159,11 @@ static NSString *YYIStrokeDisplayText(NSString *preedit) {
     _rime.traditionalInput = traditionalInput;
 }
 
+- (void)setExtendedCharset:(BOOL)extendedCharset {
+    _extendedCharset = extendedCharset;
+    _rime.extendedCharset = extendedCharset;
+}
+
 - (void)setCnEnInput:(BOOL)cnEnInput {
     _cnEnInput = cnEnInput;
     _rime.cnEnInput = cnEnInput;

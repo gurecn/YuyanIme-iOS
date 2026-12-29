@@ -16,6 +16,7 @@ static NSString *kHasAgreeAgreementVersions = @"kHasAgreeAgreementVersions";
 static NSString *kEntryCount = @"kEntryCount";
 
 NSString * const YYISettingKeyChineseJianFanEnable = @"chinese_jian_fan_enable";
+NSString * const YYISettingKeyChineseExtendedCharsetEnable = @"chinese_extended_charset_enable";
 NSString * const YYISettingKeyChineseAssociationEnable = @"chinese_association_enable";
 NSString * const YYISettingKeyChineseAssociationDateEnable = @"chinese_association_date_enable";
 NSString * const YYISettingKeySpaceThinkEnable = @"space_think_enable";
@@ -46,6 +47,7 @@ static NSString *kSettingsPrefsMigratedToGroupKey = @"kSettingsPrefsMigratedToGr
 static NSArray<NSString *> *YYIAllSettingKeys(void) {
     return @[
         YYISettingKeyChineseJianFanEnable,
+        YYISettingKeyChineseExtendedCharsetEnable,
         YYISettingKeyChineseAssociationEnable,
         YYISettingKeyChineseAssociationDateEnable,
         YYISettingKeySpaceThinkEnable,
@@ -261,6 +263,7 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
 - (YYIKBSettingModel *)inputSetting {
     YYIKBSettingModel *settingModel = [YYIKBSettingModel new];
     settingModel.jianFanChange = [self yyi_boolForKey:YYISettingKeyChineseJianFanEnable defaultValue:NO];
+    settingModel.extendedCharset = [self yyi_boolForKey:YYISettingKeyChineseExtendedCharsetEnable defaultValue:NO];
     settingModel.chineseThink = [self yyi_boolForKey:YYISettingKeyChineseAssociationEnable defaultValue:YES];
     settingModel.datePredict = [self yyi_boolForKey:YYISettingKeyChineseAssociationDateEnable defaultValue:YES];
     settingModel.spaceThink = [self yyi_boolForKey:YYISettingKeySpaceThinkEnable defaultValue:NO];
@@ -326,6 +329,7 @@ static NSArray<NSString *> *YYIAllSettingKeys(void) {
     }
     NSUserDefaults *defaults = _activeDefaults;
     [defaults setBool:setting.jianFanChange forKey:YYISettingKeyChineseJianFanEnable];
+    [defaults setBool:setting.extendedCharset forKey:YYISettingKeyChineseExtendedCharsetEnable];
     [defaults setBool:setting.chineseThink forKey:YYISettingKeyChineseAssociationEnable];
     [defaults setBool:setting.datePredict forKey:YYISettingKeyChineseAssociationDateEnable];
     [defaults setBool:(setting.chineseThink ? setting.spaceThink : NO) forKey:YYISettingKeySpaceThinkEnable];

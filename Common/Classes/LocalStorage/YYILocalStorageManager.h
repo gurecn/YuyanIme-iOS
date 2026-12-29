@@ -12,6 +12,7 @@ extern NSInteger const kYYIMaxHistoryCount;
 #pragma mark - 设置键（与 Android 统一）
 
 extern NSString * const YYISettingKeyChineseJianFanEnable;
+extern NSString * const YYISettingKeyChineseExtendedCharsetEnable;
 extern NSString * const YYISettingKeyChineseAssociationEnable;
 extern NSString * const YYISettingKeyChineseAssociationDateEnable;
 extern NSString * const YYISettingKeySpaceThinkEnable;

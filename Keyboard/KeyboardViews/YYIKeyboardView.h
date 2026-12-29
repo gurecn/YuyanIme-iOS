@@ -67,6 +67,7 @@
 
 /// 繁体输入
 @property (nonatomic, assign) BOOL traditionalInput;
+@property (nonatomic, assign) BOOL extendedCharset;
 
 /// 中英混输
 @property (nonatomic, assign) BOOL cnEnInput;

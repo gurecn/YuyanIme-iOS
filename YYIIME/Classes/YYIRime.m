@@ -296,6 +296,7 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
 
     [self applyOption:"emoji" value:_showEmoji];
     [self applyOption:"traditionalization" value:_traditionalInput];
+    [self applyOption:"extended_charset" value:_extendedCharset];
     [self applyOption:"echo" value:_cnEnInput];
     [self applyOption:"yuyan_date" value:_datePredict];
 
@@ -705,6 +706,11 @@ void YYIRimeNotificationHandler(void *context_object, RimeSessionId session_id, 
 - (void)setTraditionalInput:(BOOL)traditionalInput {
     _traditionalInput = traditionalInput;
     [self applyOption:"traditionalization" value:_traditionalInput];
+}
+
+- (void)setExtendedCharset:(BOOL)extendedCharset {
+    _extendedCharset = extendedCharset;
+    [self applyOption:"extended_charset" value:_extendedCharset];
 }
 
 - (void)setCnEnInput:(BOOL)cnEnInput {

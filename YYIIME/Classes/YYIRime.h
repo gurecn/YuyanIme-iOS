@@ -63,6 +63,9 @@ typedef NS_ENUM (NSInteger, YYIRimeCharCase) {
 
 @property (nonatomic, assign) BOOL traditionalInput;
 
+/// 生僻字（扩展区汉字，默认关闭）
+@property (nonatomic, assign) BOOL extendedCharset;
+
 @property (nonatomic, assign) BOOL cnEnInput;
 
 @property (nonatomic, assign) BOOL datePredict;

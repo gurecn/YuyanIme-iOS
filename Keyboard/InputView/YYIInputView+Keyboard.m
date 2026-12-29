@@ -29,6 +29,7 @@ static char kYYIUserDictConfirmHandlerKey;
 
     keyboardView.showEmoji = setting.showEmoji;
     keyboardView.traditionalInput = setting.jianFanChange;
+    keyboardView.extendedCharset = setting.extendedCharset;
     keyboardView.cnEnInput = setting.cnEnInput;
     keyboardView.datePredict = setting.datePredict;
     keyboardView.showAssociateWords = setting.chineseThink;

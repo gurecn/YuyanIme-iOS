@@ -488,6 +488,7 @@ static void YYIDOSTimeDate(NSDate *date, uint16_t *outTime, uint16_t *outDate) {
     NSString *candidateSize = [NSString stringWithFormat:@"%.0f", storage.candidateFontSize];
     return @{
         YYISettingKeyChineseJianFanEnable: @{@"type": @"boolean", @"value": @(setting.jianFanChange)},
+        YYISettingKeyChineseExtendedCharsetEnable: @{@"type": @"boolean", @"value": @(setting.extendedCharset)},
         YYISettingKeyChineseAssociationEnable: @{@"type": @"boolean", @"value": @(setting.chineseThink)},
         YYISettingKeyChineseAssociationDateEnable: @{@"type": @"boolean", @"value": @(setting.datePredict)},
         YYISettingKeySpaceThinkEnable: @{@"type": @"boolean", @"value": @(setting.spaceThink)},
@@ -1190,6 +1191,7 @@ static NSDictionary<NSString *, id> *YYIValidatedSettingsPayload(id payload) {
     NSDictionary *dict = payload;
     NSArray<NSString *> *boolKeys = @[
         YYISettingKeyChineseJianFanEnable,
+        YYISettingKeyChineseExtendedCharsetEnable,
         YYISettingKeyChineseAssociationEnable,
         YYISettingKeyChineseAssociationDateEnable,
         YYISettingKeySpaceThinkEnable,
@@ -1727,6 +1729,10 @@ static NSDictionary<NSString *, id> *YYIJSONDictionaryFromEntry(YYIBackupZipRead
         id value = values[YYISettingKeyChineseJianFanEnable];
         if ([value isKindOfClass:[NSNumber class]]) {
             model.jianFanChange = [(NSNumber *)value boolValue];
+        }
+        value = values[YYISettingKeyChineseExtendedCharsetEnable];
+        if ([value isKindOfClass:[NSNumber class]]) {
+            model.extendedCharset = [(NSNumber *)value boolValue];
         }
         value = values[YYISettingKeyChineseAssociationEnable];
         if ([value isKindOfClass:[NSNumber class]]) {

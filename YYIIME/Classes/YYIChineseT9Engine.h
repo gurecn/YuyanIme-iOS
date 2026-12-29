@@ -29,6 +29,7 @@
 @property (nonatomic, assign) BOOL showAssociateWords;
 @property (nonatomic, assign) BOOL showEmoji;
 @property (nonatomic, assign) BOOL traditionalInput;
+@property (nonatomic, assign) BOOL extendedCharset;
 @property (nonatomic, assign) BOOL cnEnInput;
 @property (nonatomic, assign) BOOL datePredict;
 

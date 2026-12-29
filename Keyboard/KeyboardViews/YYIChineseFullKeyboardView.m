@@ -402,6 +402,11 @@ static NSDictionary<NSString *, NSString *> *YYIDoublePinyinMnemonicMap(YYIRimeS
     _engine.traditionalInput = traditionalInput;
 }
 
+- (void)setExtendedCharset:(BOOL)extendedCharset {
+    [super setExtendedCharset:extendedCharset];
+    _engine.extendedCharset = extendedCharset;
+}
+
 - (void)setCnEnInput:(BOOL)cnEnInput {
     [super setCnEnInput:cnEnInput];
     _engine.cnEnInput = cnEnInput;

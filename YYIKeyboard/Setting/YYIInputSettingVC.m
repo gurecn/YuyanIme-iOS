@@ -17,6 +17,7 @@
 @property (nonatomic, strong) YYIEnglishInputPreviewView *englishPreview;
 @property (nonatomic, strong) YYIEmojiInputPreviewView *emojiPreview;
 @property (nonatomic, strong) YYISwitchRowView *traditionalRow;
+@property (nonatomic, strong) YYISwitchRowView *extendedCharsetRow;
 @property (nonatomic, strong) YYISwitchRowView *chineseThinkRow;
 @property (nonatomic, strong) YYISwitchRowView *dateRow;
 @property (nonatomic, strong) YYISwitchRowView *spaceThinkRow;
@@ -68,6 +69,7 @@
     self.chinesePreview.associationDate = model.datePredict;
     self.chinesePreview.cnEnInput = model.cnEnInput;
     self.traditionalRow.on = model.jianFanChange;
+    self.extendedCharsetRow.on = model.extendedCharset;
     self.chineseThinkRow.on = model.chineseThink;
     self.dateRow.on = model.datePredict;
     self.spaceThinkRow.on = model.spaceThink;
@@ -116,6 +118,15 @@
     } onReset:^{
         [weakSelf applyTraditional:NO];
     }];
+    self.extendedCharsetRow = [[YYISwitchRowView alloc] initWithTitle:@"生僻字"
+                                                             subtitle:@"显示扩展区生僻字"
+                                                                 isOn:model.extendedCharset
+                                                            defaultOn:NO
+                                                             onToggle:^(BOOL isOn) {
+        [weakSelf applyExtendedCharset:isOn];
+    } onReset:^{
+        [weakSelf applyExtendedCharset:NO];
+    }];
     self.chineseThinkRow = [[YYISwitchRowView alloc] initWithTitle:@"中文联想"
                                                           subtitle:nil
                                                               isOn:model.chineseThink
@@ -157,6 +168,7 @@
     [self addSectionTitle:@"中文"];
     [self addPreviewCardWithPreview:self.chinesePreview rows:@[
         self.traditionalRow,
+        self.extendedCharsetRow,
         self.chineseThinkRow,
         self.dateRow,
         self.spaceThinkRow,
@@ -247,6 +259,12 @@
     self.chinesePreview.traditional = isOn;
     [self.chinesePreview showScenario:YYIChinesePreviewScenarioShijian];
     [self activatePreview:self.chinesePreview];
+}
+
+- (void)applyExtendedCharset:(BOOL)isOn {
+    self.settingModel.extendedCharset = isOn;
+    self.extendedCharsetRow.on = isOn;
+    [self saveData];
 }
 
 - (void)applyChineseThink:(BOOL)isOn {

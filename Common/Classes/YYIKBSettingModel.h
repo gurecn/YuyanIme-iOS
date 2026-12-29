@@ -25,6 +25,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 繁体
 @property (nonatomic, assign) BOOL jianFanChange;
 
+/// 生僻字（扩展区汉字，默认关闭）
+@property (nonatomic, assign) BOOL extendedCharset;
+
 /// 中英混输
 @property (nonatomic, assign) BOOL cnEnInput;
 
