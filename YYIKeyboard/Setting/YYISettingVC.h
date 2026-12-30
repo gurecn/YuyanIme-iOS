@@ -8,7 +8,7 @@
 #import "YYISettingsUI.h"
 
 @interface YYISettingVC : YYISettingsPageVC
-+ (UIViewController *)foceShow:(void(^)(void))complete;
++ (UIViewController *)foceShow;
 @end
 
 

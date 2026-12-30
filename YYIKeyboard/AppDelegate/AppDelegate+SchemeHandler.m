@@ -21,13 +21,7 @@
     }
 
     if ([url.host isEqualToString:@"moreSetting"]) {
-        self.presentedViewController = [YYISettingVC foceShow:^{
-            if ([url.scheme isEqualToString:@"YYIInAPP"]) {
-                return;
-            }
-
-            [UIApplication backToLatestApplication];
-        }];
+        self.presentedViewController = [YYISettingVC foceShow];
         return YES;
     }
 

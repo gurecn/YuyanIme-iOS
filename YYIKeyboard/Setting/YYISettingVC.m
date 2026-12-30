@@ -13,17 +13,12 @@
 #import "YYIOtherSettingVC.h"
 #import "UIApplication+Navigation.h"
 
-@interface YYISettingVC ()
-@property (nonatomic, assign) BOOL isPresent;
-@property (nonatomic, copy) void(^complate)(void);
-@end
-
 @implementation YYISettingVC
 
-+ (UIViewController *)foceShow:(void(^)(void))complete {
++ (UIViewController *)foceShow {
 
     UIViewController *rootViewController = [UIApplication keyWindow].rootViewController;
-    UIViewController *viewController = [self settingVC:complete];
+    UIViewController *viewController = [self settingVC];
     
     if (rootViewController.presentedViewController) {
         [rootViewController.presentedViewController dismissViewControllerAnimated:NO completion:^{
@@ -34,10 +29,8 @@
     }
     return viewController;
 }
-+ (UIViewController *)settingVC:(void(^)(void))complete {
++ (UIViewController *)settingVC {
     YYISettingVC *vc = [[YYISettingVC alloc] init];
-    vc.complate = complete;
-    vc.isPresent = YES;
     YYINavViewController *nav = [[YYINavViewController alloc] initWithRootViewController:vc];
     nav.modalPresentationStyle = UIModalPresentationFullScreen;
     return nav;
@@ -45,11 +38,6 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"设置";
-    
-    if (_isPresent) {
-        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage imageNamed:@"ic_menu_back"] style:UIBarButtonItemStylePlain target:self action:@selector(dismiss)];
-    }
-
     [self addSectionTitle:@"输入"];
     UIStackView *inputCard = [self addCard];
     [self addRow:[self navRowWithTitle:@"输入设置" onTap:^{
@@ -84,17 +72,6 @@
                                           value:nil
                                    showsChevron:YES
                                           onTap:onTap];
-}
-
-#pragma mark - Actions
-
-- (void)dismiss {
-    [self.navigationController dismissViewControllerAnimated:NO completion:^{
-        if (self.complate) {
-            self.complate();
-        }
-    }];
-   
 }
 
 @end
