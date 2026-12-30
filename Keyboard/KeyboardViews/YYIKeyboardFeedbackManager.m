@@ -16,6 +16,7 @@ static YYIKeyboardFeedbackManager *manager;
 @property (nonatomic, strong) UIImpactFeedbackGenerator *systemHaptic;
 @property (nonatomic, strong) UIImpactFeedbackGenerator *levelHaptic;
 @property (nonatomic, strong) dispatch_queue_t soundQueue;
+@property (nonatomic, assign) BOOL audioSessionConfigured;
 @end
 
 @implementation YYIKeyboardFeedbackManager
@@ -57,6 +58,7 @@ static YYIKeyboardFeedbackManager *manager;
     if (level <= 0) {
         return;
     }
+    [self ensureMixableAudioSession];
     AVAudioPlayer *player = [self soundPlayerForEffect:effect];
     if (!player) {
         return;
@@ -67,6 +69,24 @@ static YYIKeyboardFeedbackManager *manager;
         player.currentTime = 0;
         [player play];
     });
+}
+
+- (void)ensureMixableAudioSession {
+    @synchronized (self) {
+        if (_audioSessionConfigured) {
+            return;
+        }
+        AVAudioSession *session = [AVAudioSession sharedInstance];
+        NSError *error = nil;
+        BOOL ok = [session setCategory:AVAudioSessionCategoryAmbient
+                           withOptions:AVAudioSessionCategoryOptionMixWithOthers
+                                 error:&error];
+        if (ok) ok = [session setActive:YES error:&error];
+        _audioSessionConfigured = ok;
+        if (!ok) {
+            NSLog(@"[YYIKeyboardFeedbackManager] configure mixable audio session failed: %@", error);
+        }
+    }
 }
 
 - (AVAudioPlayer *)soundPlayerForEffect:(YYIKeySoundEffect)effect {
